@@ -114,7 +114,7 @@ Contiene, por entidad y corte mensual, los saldos del **Catálogo Único de Info
 | **9998** Identificación | Datos de la entidad, incluido el **tipo de organización** | Selecciona la columna de PI |
 | Catálogo Único (CUC) | Estados financieros mensuales | Validación cruzada: la suma de 9027/9083 debe igualar la cuenta 140000 y las de deterioro |
 
-Fuentes de apoyo: [instructivo SICSES IN-GSTI-003](https://www.supersolidaria.gov.co/sites/default/files/public/in-gsti-003_reporte_formulario_oficial_de_rendicion_de_cuentas_v3.pdf) (agosto 2022) y [documento técnico de los modelos de referencia](https://www.supersolidaria.gov.co/sites/default/files/public/data/documento_tecnico.pdf) (junio 2022, con ejemplos resueltos por modalidad que sirven para **validar** el cálculo en DAX o Power Query).
+Fuentes de apoyo: [instructivo SICSES IN-GSTI-003](https://www.supersolidaria.gov.co/sites/default/files/public/in-gsti-003_reporte_formulario_oficial_de_rendicion_de_cuentas_v3.pdf) (agosto 2022) y [documento técnico de los modelos de referencia](https://www.supersolidaria.gov.co/sites/default/files/public/data/documento_tecnico.pdf) (junio 2022). **Ojo:** sus ejemplos resueltos usan un modelo anterior, más largo y con otros puntos de corte, que el Anexo 2 de la CE 68 de 2024 reemplazó. No sirven para validar el cálculo vigente; para eso hay que pedir ejemplos o una base de prueba a la Supersolidaria.
 
 Advertencia: el instructivo que leí es de 2022. La Supersolidaria modificó los campos 15 a 20 del 9083 y lo ajustó con la CE 68 de 2024 (aplicable desde agosto de 2024). **Hay que bajar la versión vigente del formato** antes de diseñar el modelo.
 
