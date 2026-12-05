@@ -238,7 +238,38 @@ El número de columnas varía entre cortes (47, 48, 55 y 56). En los 36 cortes n
 | `dim_PI`, `dim_Coeficientes`, `pdi_al_dia` | Parámetros | Tablas de la norma, versionadas por circular |
 | `calc_PE` | Cálculo | PI × VEA × PDI por crédito |
 
-### 9.9 Pendientes
-1. Confirmar si los anexos de la CE 100 de 2026 cambian el Anexo 2 de enero de 2025 (PDI y coeficientes).
+### 9.9 CE 100 de 2026: verificación de anexos
+Anexos oficiales descargados de <https://supersolidaria.gov.co/es/content/circulares-externas-2026>:
+- `20260513_circ_100_anexo_1.pdf` (2 páginas): numeral 2 del Capítulo II, ámbito de aplicación del SARC.
+- `20260513_circ_100_anexo_2.pdf` (2 páginas): **solo** las tablas de PI de los numerales 4.1.1 a 4.1.3 (elimina columnas de tipos de organización sin sección de ahorro) y el nuevo 4.1.4 (PI voluntaria).
+- `20260513_circ_100_anexo_3.pdf` (3 páginas): cronograma de implementación.
+
+**Conclusión:** la CE 100 no modifica los coeficientes de los modelos (numeral 3 del Anexo 2) ni la PDI (numeral 4.3). Las PI de las columnas que siguen vigentes (mutuales, especializada de ahorro y crédito, fondos de categoría plena y multiactiva con ahorro y crédito) son idénticas a las del Anexo 2 de enero de 2025.
+
+### 9.10 Tipo de organización de Cooprudea
+El archivo público de la Supersolidaria (hoja `Entidades` del balance PUC de julio de 2022) clasifica a Cooprudea (código 1477, NIT 890‑985‑032‑1) como **Multiactiva con ahorro y crédito**. Su PI se toma de esa columna, no de la de especializada. Parámetro en `datos/perdida-esperada/parametros/dim_entidad.csv`.
+
+### 9.11 Pérdidas acumuladas y descuento de aportes en el VEA
+Regla (Anexo 1, numeral 5.1, y documento técnico, numeral 3.2, punto 9): los aportes se restan del VEA **siempre que la organización no registre pérdidas acumuladas, ni en el ejercicio en curso, al corte del mes inmediatamente anterior**.
+
+Cuentas del catálogo vigente (balance PUC público, grupo 3):
+
+| Cuenta | Nombre | Qué indica |
+|---|---|---|
+| 3510 | Pérdidas del ejercicio (DB) | Pérdida del ejercicio en curso |
+| 3910 | Resultados de ejercicios anteriores – pérdidas (DB) | Pérdidas acumuladas de años anteriores |
+| 3610 | Resultados acumulados por adopción por primera vez – pérdidas (DB) | Pérdida reconocida al pasar a NIIF (2015‑2016) |
+
+Se usan las subcuentas de pérdidas y no el neto de cada grupo porque la norma habla de "registrar pérdidas", no de resultado neto. Las cuentas de excedentes (3505, 3905, 3605) y de pérdidas son excluyentes en la práctica para el ejercicio, pero no necesariamente entre grupos.
+
+Cooprudea al 31‑jul‑2022 (mes anterior al corte): 3510 = 0 (excedentes del ejercicio por $1.687 millones), 3910 = 0, **3610 = $248 millones**.
+
+Decisión de interpretación (parámetro por entidad):
+- **Lectura literal:** 3610 es un resultado acumulado con pérdida, así que hay pérdidas acumuladas y los aportes **no** se descuentan.
+- **Lectura económica:** 3610 es un ajuste contable de transición a NIIF, no una pérdida de operación, así que solo cuentan 3510 y 3910 y los aportes **sí** se descuentan.
+
+Impacto en Cooprudea (ago‑2022, sin empleados): saldo expuesto bruto $181.623 millones; aportes descontables $25.804 millones (14 %). La interpretación cambia el VEA en ese monto.
+
+### 9.12 Pendientes
+1. Elegir la interpretación de la cuenta 3610 o consultarla a la Supersolidaria.
 2. `EA` real con el formato 9999 y validación del cálculo con el formato 9083 cuando haya un cliente de backtesting.
-3. Confirmar si la cooperativa tenía pérdidas acumuladas al corte (afecta el descuento de aportes en el VEA).
