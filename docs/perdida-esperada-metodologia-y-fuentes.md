@@ -57,7 +57,7 @@ En consumo, antes de asignar la PI se **alinean** las obligaciones con y sin lib
 | E | 22,73 % | 22,63 % | 41,71 % | 44,51 % | 52,81 % | 60,50 % |
 | Incumplimiento | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % |
 
-El anexo trae además columnas para asociaciones mutuales, cooperativas de trabajo asociado, fondos de empleados, integrales y especializadas/multiactivas sin sección de ahorro; la dimensión de PI del modelo debe incluirlas todas.
+Tras la CE 100 de 2026 el anexo conserva además columnas para asociaciones mutuales y fondos de empleados, y una tabla voluntaria para no obligadas (numeral 4.1.4). Las columnas de cooperativas de trabajo asociado y de organizaciones sin sección de ahorro se eliminaron.
 
 ### 1.5 PDI por garantía (Anexo 2, num. 4.3; leída de la imagen de la página 8)
 Formato: PDI inicial → a los X días pasa a PDI 2 → a los Y días pasa a 100 %.
@@ -91,7 +91,11 @@ Para estados financieros y reportes, la calificación del modelo se **homologa**
 - El deterioro por PE se compara contra lo ya constituido; la diferencia se difiere en **alícuotas mensuales iguales hasta 36 meses**.
 - **Cronograma para CAC** (anexo de la CE 93 de 2025, que repite el de 2024): CAC con cartera ≥ $470.000 millones (oct. 2022): reporte pedagógico jun–dic 2022 y **reconocimiento desde 1-ene-2023**. Demás CAC: pedagógico hasta jun-2024 y **reconocimiento desde 1-jul-2024**.
 - **CE 93 (18-nov-2025)** amplió plazos solo para organizaciones de primer nivel **excepto CAC y fondos de empleados**. Las CAC no recibieron prórroga.
-- **CE 100 (12-may-2026)** ajusta la aplicación de los modelos. Los resúmenes y el proyecto publicado indican que **mantiene el modelo obligatorio para CAC** (y multiactivas/integrales con sección de ahorro, fondos plenos y mutuales con ahorro y crédito) y lo relaja para las demás. **No pude leer el texto final** (confecoop.coop está bloqueado en este entorno y no lo hallé en supersolidaria.gov.co): hay que confirmarlo.
+- **CE 100 (12-may-2026), verificada en el [texto oficial](https://www.supersolidaria.gov.co/sites/default/files/data/20260513_circular_externa_100.pdf):**
+  - Mantiene el modelo obligatorio para CAC, multiactivas e integrales con sección de ahorro y crédito, fondos de empleados plenos y mutuales con ahorro y crédito. Las demás de nivel 1 y 2 vuelven a altura de mora, con opción de aplicar el modelo de forma voluntaria (aprobación del órgano de administración y aviso a la Supersolidaria 15 días antes).
+  - **No cambia ninguna PI de las CAC.** Retira las columnas de PI de cooperativas de trabajo asociado y de organizaciones sin sección de ahorro (especializada, integral y multiactiva) en consumo, y de las tres sin sección de ahorro en comercial PN. Mutuales y fondos de empleados conservan sus columnas.
+  - Agrega el numeral 4.1.4, con una tabla de PI para quienes aplican el modelo voluntariamente: consumo con libranza A 0,95 / B 2,02 / C 4,07 / D 4,50 / E 22,89 %; consumo sin libranza 2,78 / 8,10 / 13,50 / 19,08 / 40,50 %; comercial PN 3,00 / 7,06 / 21,59 / 20,50 / 60,70 %.
+  - Lo que no pude revisar: sus anexos (hojas modificadas y Anexo 2 consolidado) no están en el PDF de la circular, y el sitio solo muestra el Anexo 2 de enero de 2025, cuyas tablas de PI son idénticas a las de julio de 2024.
 
 ## 2. De dónde sale la información que reportan las cooperativas
 
@@ -131,10 +135,10 @@ Advertencia: el instructivo que leí es de 2022. La Supersolidaria modificó los
 - **Hechos (B):** `fct_Credito` (una fila por crédito y corte, del 9027), `fct_HistoriaMora` (36 meses por deudor), `dim_Asociado` (del 9999).
 - **Parámetros del modelo (constantes de la norma):** `dim_PI` (tipo de organización × modalidad × calificación), `dim_PDI` (garantía × tramo de días), `dim_Coeficientes` (coeficientes Z y puntos de corte), `dim_Homologacion`.
 - **Dimensiones:** `dm_Entidades` (con tipo de organización), `dm_Cuentas`, `Calendario`, y `dim_ClaseGarantia` (códigos 1 a 15 del 9027).
-- **Control de versión de norma:** una fecha de vigencia en las tablas de parámetros, porque PI y PDI cambiaron con CE 68 (2024) y pueden haber cambiado con CE 93 y CE 100.
+- **Control de versión de norma:** una fecha de vigencia en las tablas de parámetros, porque PI y PDI cambiaron con CE 68 (2024) y la CE 100 de 2026 retiró columnas de PI para otros tipos de organización.
 
 ## 5. Pendientes por verificar
-1. Texto final de la CE 100 de 2026 y si cambió las tablas de PI o PDI del Anexo 2.
+1. Anexos de la CE 100 de 2026 (hojas modificadas y Anexo 2 consolidado): el texto de la circular no cambia PI ni PDI de las CAC, pero conviene confirmar que sus anexos tampoco cambian coeficientes o PDI. El Anexo 2 de enero de 2025 redefine `MORA3660` como mora de 60 días o más sin mora en los últimos 24 meses (antes: mayor a 60 y sin mora mayor a 60).
 2. Versión vigente de los formatos 9027 y 9083 (campos y validaciones).
 3. Si existe alguna publicación pública del 9083 o de la PE por entidad (no la encontré).
 4. PI aplicable a comercial persona jurídica.
@@ -149,4 +153,4 @@ Advertencia: el instructivo que leí es de 2022. La Supersolidaria modificó los
 - [Cronograma de implementación 2024](https://www.supersolidaria.gov.co/sites/default/files/data/20240312_cronograma_implementacion_sistemas_admon_riesgos_2024.pdf)
 - [Instructivo SICSES](https://www.supersolidaria.gov.co/sites/default/files/public/in-gsti-003_reporte_formulario_oficial_de_rendicion_de_cuentas_v3.pdf) y [documento técnico de modelos](https://www.supersolidaria.gov.co/sites/default/files/public/data/documento_tecnico.pdf)
 - [Estados financieros publicados por la Supersolidaria](https://www.supersolidaria.gov.co/es/content/entidades-vigiladas-que-reportan-informacion)
-- Sobre la CE 100: [NBA Asesores](https://www.nbaasesores.com/post/supersolidaria-modifica-la-aplicaci%C3%B3n-del-modelo-de-p%C3%A9rdida-esperada-para-entidades-solidarias) (resumen, no texto oficial)
+- [Circular Externa 100 de 2026](https://www.supersolidaria.gov.co/sites/default/files/data/20260513_circular_externa_100.pdf) y [Anexo 2, versión de enero de 2025](https://www.supersolidaria.gov.co/sites/default/files/data/20250131_anexo_2_cap_2_tit_4.pdf)
