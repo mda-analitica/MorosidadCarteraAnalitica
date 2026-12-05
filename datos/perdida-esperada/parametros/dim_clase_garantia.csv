@@ -1,0 +1,13 @@
+codigo_clase_garantia,clase_garantia_sicses,tipo_garantia_pdi,pdi_inicial,dias_tramo_1,pdi_tramo_1,dias_tramo_2,pdi_tramo_2,es_idonea
+1,Garantía no idónea,Garantía no idónea,0.60,210,0.70,420,1.00,No
+2,Hipotecaria,Hipotecaria,0.40,360,0.70,720,1.00,Sí
+3,Prendaria (vehículos y maquinaria),Prendarias,0.50,270,0.70,540,1.00,Sí
+6,Contratos de fiducia,Contratos de fiducia,0.50,270,0.70,540,1.00,Sí
+8,Pignoración de rentas,Pignoración de rentas,0.00,,,,,Sí
+9,Otras garantías idóneas,Otras garantías idóneas,0.50,270,0.70,540,1.00,Sí
+10,Depósitos de dinero en garantía,Depósitos de dinero en garantía,0.00,,,,,Sí
+11,Garantía soberana de la nación,Garantía soberana de la nación (Ley 617 de 2000),0.00,,,,,Sí
+12,Garantías de fondos que administran recursos públicos (FNG; FAG),Garantías de fondos de garantías con recursos públicos,0.12,,,,,Sí
+13,Derechos de cobro,Derechos de cobro,0.45,360,0.80,720,1.00,Sí
+14,Fiducia sobre inmuebles,Fiducia sobre bienes inmuebles,0.50,270,0.70,540,1.00,Sí
+15,Sin garantía,Sin garantía,0.75,30,0.85,90,1.00,No

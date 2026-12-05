@@ -159,68 +159,86 @@ Advertencia: el instructivo que leí es de 2022. La Supersolidaria modificó los
 
 ## 9. Datos individuales reales (Cooprudea) y modelo semántico propuesto
 
-Sección añadida tras revisar los archivos individuales de Cooprudea (OneDrive `Documentos de trabajo/IndCartera`, `IndAportes`, `IndDepositos`). Los archivos traen documento de identidad de deudores: **no se versionan en el repo**; solo se conservan agregados y esquemas.
+Sección basada en los archivos individuales de Cooprudea (OneDrive `Documentos de trabajo/IndCartera`, `IndAportes`, `IndDepositos`). Los datos se suben al repositorio **anonimizados** (ver 9.7).
 
 ### 9.1 Decisiones de alcance
 - El informe muestra **siempre el último corte disponible**. La historia se usa solo para calcular las variables de mora de la PI.
-- Producto para **varias cooperativas**: todo parámetro propio de una cooperativa (homologación de cuentas, tipo de organización, libranza) va en tablas editables, no en el código.
+- Producto para **varias cooperativas**: lo propio de cada cooperativa (tipo de organización, ahorro permanente, pérdidas acumuladas) va en parámetros, no en el código.
 - Último corte disponible de Cooprudea: **31‑ago‑2022**.
 
-### 9.2 Meses necesarios (validado contra el Anexo 2, numerales 3.1–3.3)
+### 9.2 Meses necesarios (Anexo 2, numerales 3.1–3.3, y documento técnico, numeral 3.2)
 Las variables de mora miran máximo **36 meses** (`SINMORA`, `MORA3660`), 24 (`MORA2430N`), 12 (`MORA1230`, `MORA1260`) y 3 (`MORA315`, `MORTRIM`).
-- Para el corte ago‑2022 se necesitan **36 cortes mensuales de cartera: sep‑2019 a ago‑2022**. Los 36 están descargados y tienen las columnas requeridas.
-- **No se necesitan** los cortes de 2017 a ago‑2019.
-- De cada corte histórico solo se usa: `NIT` y `Morosidad` (mora máxima por deudor y mes). Solo el último corte usa el resto de columnas.
-- Aportes y captaciones: solo el corte final, y solo si se usan (ver 9.4).
-- La mora se mide al cierre de cada mes. La norma habla de "mora máxima en los últimos N meses"; con cortes mensuales se pierde la mora intra-mes (aproximación a documentar).
-- Prueba con el corte ago‑2022 (4.272 deudores): `MORA1230`=126, `MORA1260`=169, `MORA2430N`=55, `MORA3660`=3, `SINMORA`=3.810, `MORA315`=221. 1.324 deudores no tienen 36 meses de historia (tratamiento de deudores nuevos: pendiente de definir, ver 9.6).
+- Para el corte ago‑2022 se usan **36 cortes de cartera: sep‑2019 a ago‑2022**. No se usan los cortes de 2017 a ago‑2019.
+- De cada corte histórico solo se toman deudor, crédito, cuenta contable y días de mora.
+- La mora se mide al cierre de cada mes; se pierde la mora intra‑mes (aproximación a documentar en el informe).
+- **Deudores nuevos** (menos de 36 meses de historia; 1.324 de 4.272 en ago‑2022): el documento técnico, numeral 3.2 punto 3, ordena calcular las variables **desde la fecha de desembolso hasta la fecha de evaluación** y calcular todas las ventanas que alcance la historia. Por eso no se excluyen: se calculan con la historia que tengan.
+- **Créditos desembolsados, novados o reestructurados en el mes del corte** (numeral 3.2, puntos 5 a 7): su calificación es la asignada por la cooperativa al otorgarlos; el modelo se aplica desde el segundo mes. Como esa calificación no está en el 9027, se usa la categoría contable de la cuenta (`CodigoContable`) como aproximación.
+- Prueba con el corte ago‑2022: `MORA1230`=126, `MORA1260`=169, `MORA2430N`=55, `MORA3660`=3, `SINMORA`=3.810, `MORA315`=221.
 
-### 9.3 Diccionario del formato 9027 (instructivo D‑GEIN‑010 v12, sept‑2020)
-Fuente: <https://www.supersolidaria.gov.co/sites/default/files/public/d-gein_010_instructivo_reporte_formulario_oficial_de_rendicion_de_cuentas-sicses_v12_septiembre_2020.pdf>, numeral 6.9. Catálogo de cuentas: <https://www.supersolidaria.gov.co/sites/default/files/public/sicses/catalogo.pdf>.
+### 9.3 Diccionario del formato 9027 vigente para el último corte
+**Fuente principal:** instructivo SICSES **IN‑GSTI‑003 v3, revisión mayo de 2022**, numeral 6.10 (49 campos): <https://www.supersolidaria.gov.co/sites/default/files/public/in-gsti-003_reporte_formulario_oficial_de_rendicion_de_cuentas_v3.pdf>. Es la versión que aplica al corte ago‑2022. La versión anterior (D‑GEIN‑010 v12, sept‑2020) tenía otra codificación de garantías, válida hasta mayo de 2022 según el documento técnico (numeral 3.2, punto 12).
 
-- **`CodigoContable` define modalidad, garantía, libranza y calificación contable.** 1404/1405 vivienda con/sin libranza; 1411/1412 consumo garantía admisible con/sin libranza; 1441/1442 consumo otras garantías con/sin libranza; 1461/1462 comercial admisible/otras; **1469 créditos a empleados**; sufijo 05 a 25 = categoría A a E. Esto permite derivar modalidad, libranza y empleados **sin tablas manuales** (corrige una lectura previa que ubicaba vivienda en 1411/1412).
-- `Modalidad` (campo 29) es la modalidad del plan de amortización (1 anticipada, 2 vencida), **no** el tipo de crédito.
-- `AportesSociales` (campo 22): **la norma exige el prorrateo por saldo entre los créditos del deudor**, por lo que `IndAportes` no es necesario para el cálculo de ninguna cooperativa. Verificado en Cooprudea: la suma por deudor coincide con el saldo del archivo de aportes en 3.861 de 4.057 deudores.
-- `clasegarantia` (campo 45): 1 otras (no admisible), 2 hipotecaria, 3 prendaria, 4 aportes, 5 avales, 6 fiduciaria, 7 pignoración, 8 rentas nación, 9 otra admisible. **Cooprudea usa además 15 y 10, no documentados** en esta versión: el 15 (2.194 créditos, sin valor de garantía) y el 1 (4.134, sin valor de garantía) se comportan igual. Pendiente confirmar con la cooperativa.
-- `TipoCuota`: 1 fija, 2 variable, 3 otra. `TARJCREDCUPROT`: 1 no, 2 cupo rotativo, 3 tarjeta. `Estadocredito`: 0 vigente, 1 cobro prejurídico, 2 cobro jurídico, 3 insolvente. `ModificacionesAlCredito`: 2 reestructurado, 3 novado, 4 ninguna. `TipoVivienda`: 1 nueva, 2 usada, 3 mejoramiento, 4 lote, 5 construcción.
-- `destinocredito` en este archivo trae letras (O, L, G), no CIIU; no afecta la PE.
+- **`clasegarantia` (campo 36, "Clase de garantía 1"):** 1 garantía no idónea, 2 hipotecaria, 3 prendaria (vehículos y maquinaria), 6 contratos de fiducia, 8 pignoración de rentas, 9 otras garantías idóneas, 10 depósitos de dinero en garantía, 11 garantía soberana de la nación, 12 garantías de fondos que administran recursos públicos (FNG, FAG), 13 derechos de cobro, 14 fiducia sobre inmuebles, **15 sin garantía**. Los códigos de Cooprudea en ago‑2022 (1, 2, 3, 10, 15) están todos definidos.
+- **`ModificacionesAlCredito` (campo 6):** 2 reestructurado, 3 novado, 4 ninguna, 5 alivio, 6 otras modificaciones. Cooprudea ago‑2022: 4=6.393, 3=436, 5=403, 2=28.
+- `TARJCREDCUPROT` (campo 8): 1 no, 2 cupo rotativo, 3 tarjeta. `ENTOTORGARANT` (campo 9): 1 Bancóldex, 2 Finagro, 3 Findeter, 4 Fogacoop, 5 establecimiento, 6 otro, 7 ninguno. `Estadocredito` (campo 13): 0 vigente, 1 prejurídico, 2 jurídico, 3 insolvente. `TipoCuota` (campo 18): 1 fija, 2 variable, 3 otra. `Modalidad` (campo 21) es la modalidad de amortización (1 anticipada, 2 vencida), **no** el tipo de crédito.
+- `AportesSociales` (campo 14): la norma exige el prorrateo por saldo entre los créditos del deudor, así que `IndAportes` no es necesario para el cálculo. Verificado en Cooprudea (3.861 de 4.057 deudores cuadran con el archivo de aportes). El documento técnico (punto 9) añade: **si la cooperativa tiene pérdidas acumuladas o del ejercicio al corte del mes anterior, los aportes no se descuentan del VEA** (parámetro por entidad).
+- **`CodigoContable` (campo 5)** define modalidad, libranza, garantía admisible y categoría contable: 1404/1405 vivienda con/sin libranza; 1411/1412 consumo garantía admisible con/sin libranza; 1441/1442 consumo otras garantías con/sin libranza; 1461/1462 comercial admisible/otras; **1469 créditos a empleados** (excluidos del modelo). Catálogo SICSES (<https://www.supersolidaria.gov.co/sites/default/files/public/sicses/catalogo.pdf>, de 2015) contrastado con `docs/referencia/catalogo-cuentas-modelo.csv`, que usa el modelo en producción con datos hasta 2026: coinciden.
 
-### 9.4 Variables de la PE y su fuente
+### 9.4 PDI por clase de garantía (Anexo 2, enero de 2025, numeral 4.3, página 7)
+Tabla verificada sobre la imagen del Anexo 2 y guardada en `datos/perdida-esperada/parametros/dim_clase_garantia.csv`:
+
+| Código 9027 | Tipo de garantía | PDI | Días → PDI | Días → PDI |
+|---|---|---|---|---|
+| 2 | Hipotecaria | 40 % | 360 → 70 % | 720 → 100 % |
+| 3, 6, 9, 14 | Prendaria, fiducia, otras idóneas, fiducia inmuebles | 50 % | 270 → 70 % | 540 → 100 % |
+| 13 | Derechos de cobro | 45 % | 360 → 80 % | 720 → 100 % |
+| 12 | Fondos de garantías (FNG, FAG) | 12 % | | |
+| 8, 10, 11 | Pignoración de rentas, depósitos de dinero, garantía soberana | 0 % | | |
+| 1 | Garantía no idónea | 60 % | 210 → 70 % | 420 → 100 % |
+| 15 | Sin garantía | 75 % | 30 → 85 % | 90 → 100 % |
+
+PDI reducida para créditos al día con garantía no idónea o sin garantía (`pdi_al_dia.csv`): consumo con libranza con mora ≤ 90 días, 45 % y 45 %; consumo sin libranza y comercial persona natural con mora ≤ 30 días, 45 % y 50 %.
+
+Si un crédito tiene varias garantías, se toma primero la de menor PDI (documento técnico, punto 12). El 9027 de mayo de 2022 solo trae una (`Garantía 1`).
+
+### 9.5 Variables de la PE y su fuente
 
 | Variable del modelo | Fuente | Estado |
 |---|---|---|
-| Modalidad y libranza | `CodigoContable` (+ `NombrePatronal`) | Resuelto |
-| Empleados (excluidos) | `CodigoContable` 1469 | Resuelto |
-| Mora actual, historia 36 m | `Morosidad` + `NIT` en 36 cortes | Resuelto |
-| `EA` asociado activo | Formato 9999 (no disponible) | **Aproximación**: `AportesSociales`>0. Documentar |
-| `FE`, `VALCUOTA`, `FONDPLAZO` | No aplican a cooperativas de ahorro y crédito | n/a |
-| VEA | `SaldoCapital` + `SaldoIntereses` + `OtrosSaldos` − `AportesSociales` (+ ahorro permanente si aplica) | Falta definir cuenta de ahorro permanente |
-| PDI | `clasegarantia`, `Garantia`, `FechaAvaluo`, días de mora | Falta mapear 1, 15 y 10 |
-| Reestructurados | `ModificacionesAlCredito`, `NumModificaciones` | Parcial |
+| Modalidad, libranza, empleados | `CodigoContable` → `dim_cuenta.csv` | Resuelto |
+| Mora actual e historia | `fct_mora_historia.csv` (36 cortes) | Resuelto |
+| `EA` asociado activo | Formato 9999 (no disponible) | **Aproximación**: `AportesSociales` > 0 |
+| `FE`, `VALCUOTA`, `FONDPLAZO` | Solo fondos de empleados | No aplica a CAC |
+| VEA | `SaldoCapital` + `SaldoIntereses` + `OtrosSaldos` − `AportesSociales` − ahorro permanente | Resuelto. Cooprudea no tiene ahorro permanente; queda como parámetro para otras cooperativas (formato 9026) |
+| PDI | `clasegarantia`, días de mora → `dim_clase_garantia.csv`, `pdi_al_dia.csv` | Resuelto |
+| Reestructurados | `ModificacionesAlCredito`, `NumModificaciones` | Parcial (sin fecha ni calificación previa en el 9027 de 2022) |
 | Calificación por evaluación | No existe | Se omite del máximo |
-| Deterioro contable | `Deterioro`, `DeterioroInteres` | Para comparar PE vs registrado |
+| Deterioro contable | `Deterioro`, `DeterioroInteres` | Para comparar PE con lo registrado |
 
-### 9.5 Cambios de layout entre versiones del archivo
-El número de columnas varía entre cortes (47, 48, 55 y 56). Entre ene‑2017 y ago‑2022: `Provision`/`ProvisionInteres` pasan a `Deterioro`/`DeterioroInteres`; desaparecen `TasaIntereNominal`, `FechaReestructuracion`, `CategoriaReestr`, `T_MODIFICACION_CREDITO`; aparecen `ModificacionesAlCredito`, `TARJCREDCUPROT`, `ENTOTORGARANT`. Para los 36 cortes necesarios, **todas las columnas que usa el cálculo están presentes** (`NIT`, `NroCredito`, `Morosidad`, `SaldoCapital`, `CodigoContable`, `AportesSociales`, `Garantia`, `clasegarantia`). La carga debe leer por **nombre de columna**, nunca por posición.
+### 9.6 Cambios de layout
+El número de columnas varía entre cortes (47, 48, 55 y 56). En los 36 cortes necesarios están todas las columnas que usa el cálculo. La carga lee **por nombre de columna**, nunca por posición.
 
-### 9.6 Modelo semántico propuesto (multi‑cooperativa)
+### 9.7 Datos anonimizados en el repositorio
+- Script: `scripts/perdida-esperada/anonimizar_cartera.py`. Reemplaza documento del deudor y número de crédito por un identificador HMAC‑SHA256 (12 caracteres) con una **sal secreta que no está en el repositorio**. Con la misma sal, cargas futuras producen los mismos identificadores.
+- `datos/perdida-esperada/cooprudea/fct_credito_ultimo_corte.csv`: 7.260 créditos al 31‑ago‑2022, columnas del 9027 que usa el cálculo.
+- `datos/perdida-esperada/cooprudea/fct_mora_historia.csv`: crédito × corte (sep‑2019 a ago‑2022) con cuenta contable y días de mora.
+- `datos/perdida-esperada/parametros/`: `dim_cuenta.csv`, `dim_clase_garantia.csv`, `pdi_al_dia.csv`.
+- Se verificó que ningún documento ni número de crédito original aparece en los archivos publicados. Se conservan el NIT y el nombre de la deudora patronal (son empresas, no personas).
+
+### 9.8 Modelo semántico propuesto (multi‑cooperativa)
 
 | Tabla | Tipo | Contenido |
 |---|---|---|
-| `dim_Entidad` | Dimensión | Cooperativa, tipo de organización, vigente desde |
-| `dim_Corte` | Dimensión | Fechas de corte; marca del último corte |
-| `dim_Deudor` | Dimensión | Id seudonimizado (hash con sal por entidad), no el documento |
-| `dim_Cuenta` | Dimensión | `CodigoContable` → modalidad, libranza, garantía admisible, categoría, **empleado (sí/no)** |
-| `dim_ClaseGarantia` | Dimensión | Código → tipo de garantía para PDI (editable por entidad) |
-| `fct_Credito` | Hechos | Un registro por crédito en el último corte: saldos, aportes, garantía, mora, deterioro |
-| `fct_MoraDeudor` | Hechos | Deudor × mes × mora máxima (36 meses); de aquí salen las variables de la PI |
-| `dim_PI`, `dim_PDI`, `dim_Coeficientes` | Parámetros | Tablas de la norma, versionadas por circular |
-| `calc_PE` | Cálculo | PI × VEA × PDI por crédito; en DAX o en la capa de carga |
+| `dim_Entidad` | Dimensión | Cooperativa, tipo de organización, pérdidas acumuladas (sí/no), cuentas de ahorro permanente |
+| `dim_Deudor` | Dimensión | `deudor_id` anonimizado |
+| `dim_Cuenta` | Dimensión | `dim_cuenta.csv` |
+| `dim_ClaseGarantia` | Dimensión | `dim_clase_garantia.csv` |
+| `fct_Credito` | Hechos | `fct_credito_ultimo_corte.csv` |
+| `fct_MoraHistoria` | Hechos | `fct_mora_historia.csv`; de aquí salen las variables de la PI por deudor |
+| `dim_PI`, `dim_Coeficientes`, `pdi_al_dia` | Parámetros | Tablas de la norma, versionadas por circular |
+| `calc_PE` | Cálculo | PI × VEA × PDI por crédito |
 
-La seudonimización se hace en la carga, antes de llegar a Power BI.
-
-### 9.7 Pendientes
-1. Confirmar con Cooprudea el significado de `clasegarantia` 15 y 10, y qué parte del saldo es ahorro permanente.
-2. Definir el tratamiento de deudores con menos de 36 meses de historia (la norma no lo precisa en el texto revisado).
-3. Validar el diccionario con la versión vigente del instructivo (el revisado es de sept‑2020; hay un instructivo de 2024 del nuevo cargador sin los códigos de garantía localizados).
-4. `EA` real con el formato 9999 cuando haya un cliente de backtesting; formato 9083 para validar el cálculo.
+### 9.9 Pendientes
+1. Confirmar si los anexos de la CE 100 de 2026 cambian el Anexo 2 de enero de 2025 (PDI y coeficientes).
+2. `EA` real con el formato 9999 y validación del cálculo con el formato 9083 cuando haya un cliente de backtesting.
+3. Confirmar si la cooperativa tenía pérdidas acumuladas al corte (afecta el descuento de aportes en el VEA).

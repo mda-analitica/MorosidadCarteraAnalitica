@@ -1,0 +1,7 @@
+modalidad_modelo,tipo_garantia_pdi,mora_maxima_dias,pdi
+Consumo con libranza,Garantía no idónea,90,0.45
+Consumo con libranza,Sin garantía,90,0.45
+Consumo sin libranza,Garantía no idónea,30,0.45
+Consumo sin libranza,Sin garantía,30,0.50
+Comercial persona natural,Garantía no idónea,30,0.45
+Comercial persona natural,Sin garantía,30,0.50
