@@ -1,0 +1,73 @@
+modelo,tipo_organizacion,calificacion,pi
+Consumo con libranza,Asociaciones mutuales con ahorro y crédito,A,0.0067
+Consumo con libranza,Especializada de ahorro y crédito,A,0.005
+Consumo con libranza,Fondos de empleados de categoría plena,A,0.002
+Consumo con libranza,Multiactiva con ahorro y crédito,A,0.004
+Consumo con libranza,Asociaciones mutuales con ahorro y crédito,B,0.0199
+Consumo con libranza,Especializada de ahorro y crédito,B,0.006
+Consumo con libranza,Fondos de empleados de categoría plena,B,0.017
+Consumo con libranza,Multiactiva con ahorro y crédito,B,0.0217
+Consumo con libranza,Asociaciones mutuales con ahorro y crédito,C,0.0462
+Consumo con libranza,Especializada de ahorro y crédito,C,0.0441
+Consumo con libranza,Fondos de empleados de categoría plena,C,0.044
+Consumo con libranza,Multiactiva con ahorro y crédito,C,0.0406
+Consumo con libranza,Asociaciones mutuales con ahorro y crédito,D,0.0624
+Consumo con libranza,Especializada de ahorro y crédito,D,0.0448
+Consumo con libranza,Fondos de empleados de categoría plena,D,0.0935
+Consumo con libranza,Multiactiva con ahorro y crédito,D,0.1027
+Consumo con libranza,Asociaciones mutuales con ahorro y crédito,E,0.2566
+Consumo con libranza,Especializada de ahorro y crédito,E,0.2273
+Consumo con libranza,Fondos de empleados de categoría plena,E,0.2044
+Consumo con libranza,Multiactiva con ahorro y crédito,E,0.2263
+Consumo con libranza,Asociaciones mutuales con ahorro y crédito,Incumplimiento,1.0
+Consumo con libranza,Especializada de ahorro y crédito,Incumplimiento,1.0
+Consumo con libranza,Fondos de empleados de categoría plena,Incumplimiento,1.0
+Consumo con libranza,Multiactiva con ahorro y crédito,Incumplimiento,1.0
+Consumo sin libranza,Asociaciones mutuales con ahorro y crédito,A,0.0032
+Consumo sin libranza,Especializada de ahorro y crédito,A,0.015
+Consumo sin libranza,Fondos de empleados de categoría plena,A,0.0195
+Consumo sin libranza,Multiactiva con ahorro y crédito,A,0.0186
+Consumo sin libranza,Asociaciones mutuales con ahorro y crédito,B,0.0156
+Consumo sin libranza,Especializada de ahorro y crédito,B,0.0595
+Consumo sin libranza,Fondos de empleados de categoría plena,B,0.1088
+Consumo sin libranza,Multiactiva con ahorro y crédito,B,0.0789
+Consumo sin libranza,Asociaciones mutuales con ahorro y crédito,C,0.0294
+Consumo sin libranza,Especializada de ahorro y crédito,C,0.1382
+Consumo sin libranza,Fondos de empleados de categoría plena,C,0.2313
+Consumo sin libranza,Multiactiva con ahorro y crédito,C,0.2029
+Consumo sin libranza,Asociaciones mutuales con ahorro y crédito,D,0.0981
+Consumo sin libranza,Especializada de ahorro y crédito,D,0.3277
+Consumo sin libranza,Fondos de empleados de categoría plena,D,0.3589
+Consumo sin libranza,Multiactiva con ahorro y crédito,D,0.4052
+Consumo sin libranza,Asociaciones mutuales con ahorro y crédito,E,0.4192
+Consumo sin libranza,Especializada de ahorro y crédito,E,0.4171
+Consumo sin libranza,Fondos de empleados de categoría plena,E,0.5014
+Consumo sin libranza,Multiactiva con ahorro y crédito,E,0.4451
+Consumo sin libranza,Asociaciones mutuales con ahorro y crédito,Incumplimiento,1.0
+Consumo sin libranza,Especializada de ahorro y crédito,Incumplimiento,1.0
+Consumo sin libranza,Fondos de empleados de categoría plena,Incumplimiento,1.0
+Consumo sin libranza,Multiactiva con ahorro y crédito,Incumplimiento,1.0
+Comercial persona natural,Asociaciones mutuales con ahorro y crédito,A,0.0183
+Comercial persona natural,Especializada de ahorro y crédito,A,0.0111
+Comercial persona natural,Fondos de empleados de categoría plena,A,0.0173
+Comercial persona natural,Multiactiva con ahorro y crédito,A,0.0151
+Comercial persona natural,Asociaciones mutuales con ahorro y crédito,B,0.0353
+Comercial persona natural,Especializada de ahorro y crédito,B,0.0499
+Comercial persona natural,Fondos de empleados de categoría plena,B,0.0608
+Comercial persona natural,Multiactiva con ahorro y crédito,B,0.0442
+Comercial persona natural,Asociaciones mutuales con ahorro y crédito,C,0.1258
+Comercial persona natural,Especializada de ahorro y crédito,C,0.1659
+Comercial persona natural,Fondos de empleados de categoría plena,C,0.1958
+Comercial persona natural,Multiactiva con ahorro y crédito,C,0.1765
+Comercial persona natural,Asociaciones mutuales con ahorro y crédito,D,0.1919
+Comercial persona natural,Especializada de ahorro y crédito,D,0.4143
+Comercial persona natural,Fondos de empleados de categoría plena,D,0.3604
+Comercial persona natural,Multiactiva con ahorro y crédito,D,0.2787
+Comercial persona natural,Asociaciones mutuales con ahorro y crédito,E,0.4464
+Comercial persona natural,Especializada de ahorro y crédito,E,0.5281
+Comercial persona natural,Fondos de empleados de categoría plena,E,0.5185
+Comercial persona natural,Multiactiva con ahorro y crédito,E,0.605
+Comercial persona natural,Asociaciones mutuales con ahorro y crédito,Incumplimiento,1.0
+Comercial persona natural,Especializada de ahorro y crédito,Incumplimiento,1.0
+Comercial persona natural,Fondos de empleados de categoría plena,Incumplimiento,1.0
+Comercial persona natural,Multiactiva con ahorro y crédito,Incumplimiento,1.0

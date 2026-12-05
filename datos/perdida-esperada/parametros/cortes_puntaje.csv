@@ -1,0 +1,16 @@
+modelo,calificacion,limite_superior
+Consumo con libranza,A,0.1648
+Consumo con libranza,B,0.2481
+Consumo con libranza,C,0.3677
+Consumo con libranza,D,0.5230
+Consumo con libranza,E,1
+Consumo sin libranza,A,0.0732
+Consumo sin libranza,B,0.2017
+Consumo sin libranza,C,0.3849
+Consumo sin libranza,D,0.5931
+Consumo sin libranza,E,1
+Comercial persona natural,A,0.0208
+Comercial persona natural,B,0.1768
+Comercial persona natural,C,0.5441
+Comercial persona natural,D,0.7626
+Comercial persona natural,E,1

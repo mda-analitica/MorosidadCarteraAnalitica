@@ -1,0 +1,25 @@
+modelo,variable,coeficiente
+Consumo con libranza,INTERCEPTO,-1.523
+Consumo con libranza,EA,-2.081
+Consumo con libranza,FE,-0.916
+Consumo con libranza,VALCUOTA,-0.165
+Consumo con libranza,FONDPLAZO,-0.632
+Consumo con libranza,MORA1230,2.495
+Consumo con libranza,MORA1260,3.062
+Consumo con libranza,SINMORA,-0.575
+Consumo con libranza,MORA2430N,0.319
+Consumo con libranza,MORA3660,1.615
+Consumo sin libranza,INTERCEPTO,-2.189
+Consumo sin libranza,EA,-1.186
+Consumo sin libranza,MORA1230,1.999
+Consumo sin libranza,MORA1260,2.906
+Consumo sin libranza,SINMORA,-0.35
+Consumo sin libranza,MORA2430N,0.18
+Consumo sin libranza,MORA315,0.624
+Comercial persona natural,INTERCEPTO,-3.133
+Comercial persona natural,EA,-0.752
+Comercial persona natural,MORA1230,2.347
+Comercial persona natural,MORA1260,3.722
+Comercial persona natural,SINMORA,-0.234
+Comercial persona natural,MORTRIM,0.449
+Comercial persona natural,MORA2430N,0.881

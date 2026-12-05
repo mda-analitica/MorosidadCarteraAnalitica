@@ -273,3 +273,51 @@ Impacto en Cooprudea (ago‑2022, sin empleados): saldo expuesto bruto $181.623 
 ### 9.12 Pendientes
 1. Elegir la interpretación de la cuenta 3610 o consultarla a la Supersolidaria.
 2. `EA` real con el formato 9999 y validación del cálculo con el formato 9083 cuando haya un cliente de backtesting.
+
+---
+
+## 10. Cálculo de la PI de Cooprudea al 31‑ago‑2022
+
+Script: `scripts/perdida-esperada/calcular_pi.py`. Resultado por crédito: `datos/perdida-esperada/cooprudea/pi_credito.csv`. Parámetros de la norma en `datos/perdida-esperada/parametros/`: `coeficientes_pi.csv`, `cortes_puntaje.csv` y `pi_tabla.csv` (tablas de la CE 100 de 2026, cuatro tipos de organización).
+
+### 10.1 Criterios acordados
+| Tema | Criterio | Nota |
+|---|---|---|
+| Ventanas de mora | 3, 12, 24 y 36 cortes contados hasta el corte de cálculo, inclusive | El documento técnico suma el mes de evaluación (4/13/25/37 meses). Se deja en 36 porque es como lo aplica la mayoría de cooperativas; revisar más adelante |
+| `MORA3660` | Mora ≥ 60 en 36 meses y mora = 0 en los últimos 24 | Texto del Anexo 2 de enero de 2025 |
+| Unidad del puntaje | Deudor y modalidad (consumo o comercial), con la mora máxima de sus créditos en cada corte | Anexo 2: "características particulares de cada deudor" |
+| Deudores nuevos | Ventanas con la historia disponible | Documento técnico, numeral 3.2, punto 3 |
+| Libranza | Cuenta contable (1411/1441 con libranza) | **Provisional**: se reemplaza por la tabla de cuentas que entregará el usuario |
+| `EA` | Tres escenarios: aportes > 0, todos activos, todos inactivos | Sin formato 9999 |
+| `FE`, `VALCUOTA`, `FONDPLAZO` | 0 | Solo fondos de empleados |
+| Una sola cuota | Periodicidad de capital ≥ plazo, o periodicidad reportada = 1 (convención de Cooprudea para "Pago único"); se excluyen cupos rotativos y tarjetas | Heurística a validar con cada cooperativa |
+| Incumplimiento | Consumo > 90 días, comercial PN > 120, una sola cuota > 7 | PI = 100 % |
+| Calificación final | Máximo entre modelo y altura de mora (Anexo 1, numeral 1); luego arrastre por deudor y modalidad, que incluye la alineación entre consumo con y sin libranza | Sin calificación por evaluación. Sin la excepción de arrastre por aportes (depende de la decisión de la cuenta 3610) |
+| Reestructurados | Solo se marcan (24 créditos) | Falta la regla de escalonamiento del numeral 5.2.3.1 |
+| Tabla de PI | Multiactiva con ahorro y crédito | Tipo de entidad según Supersolidaria |
+| Fuera del modelo | Empleados (1469), vivienda, comercial persona jurídica | Se tratan con el Anexo 1 |
+
+### 10.2 Resultados (6.665 créditos con modelo de 7.260)
+Consumo sin libranza 5.303, consumo con libranza 1.360, comercial persona natural 2. Incumplidos: 143. Historia menor a 36 meses: 1.679 créditos.
+
+PI ponderada por saldo de capital, por escenario de `EA`:
+
+| Modelo | Aportes > 0 | Todos activos | Todos inactivos |
+|---|---|---|---|
+| Consumo con libranza | 0,62 % | 0,59 % | 1,12 % |
+| Consumo sin libranza | 4,62 % | 4,53 % | 6,17 % |
+| Comercial persona natural (2 créditos, incumplidos) | 100 % | 100 % | 100 % |
+
+Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento): consumo con libranza 1.330/14/10/1/3/2; consumo sin libranza 4.863/137/109/24/20/150.
+
+### 10.3 Revisión de coherencia
+- El modelo empeora la calificación por mora en 296 créditos: es el efecto esperado de la historia de mora.
+- Contra la categoría contable que reportó Cooprudea (sufijo de la cuenta): de los 6.381 créditos que reportó en A, 6.173 siguen en A; 208 suben, sobre todo por arrastre o historia de mora. 20 créditos reportados en B o C quedan en A (la cooperativa pudo aplicar evaluación o arrastre propio). 9 créditos reportados en D o E quedan en C con mora ≤ 90 días (posible una sola cuota o reestructuración no detectada).
+- `EA` mueve la PI de consumo sin libranza entre 4,5 % y 6,2 %: **el formato 9999 (asociados activos e inactivos) debe pedirse a cada cliente**.
+
+### 10.4 Datos que se deben pedir a cada cooperativa
+1. Formato 9027 mensual de los últimos 36 meses.
+2. **Formato 9999 o una tabla con los asociados activos e inactivos al corte** (variable `EA`).
+3. Tabla de cuentas contables con modalidad y libranza (o confirmación de que el descuento por nómina está activo).
+4. Balance del mes anterior al corte (cuentas 3510, 3610 y 3910) para la regla de aportes.
+5. Cuentas de ahorro permanente, si las tiene.
