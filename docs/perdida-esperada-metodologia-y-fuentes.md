@@ -361,3 +361,40 @@ Script: `scripts/perdida-esperada/calcular_vea.py`. Resultado por crédito: `dat
 | `3610_no_cuenta` (lectura económica) | Sí | 160.403 |
 
 Los aportes prorrateados suman 29.575; solo se restan 25.813, porque en 771 créditos los aportes superan la exposición y se topan en 0. El criterio queda en `dim_entidad.criterio_3610` (hoy `pendiente`).
+
+---
+
+## 13. PDI y pérdida esperada de Cooprudea al 31‑ago‑2022
+
+Script: `scripts/perdida-esperada/calcular_pe.py`. Resultado por crédito: `datos/perdida-esperada/cooprudea/pe_credito.csv` (6.746 créditos con modelo de referencia; vivienda, comercial persona jurídica y microcrédito quedan por fuera).
+
+### 13.1 Criterios de la PDI
+- Garantía al 100 % de su valor: la parte del VEA cubierta (mínimo entre VEA y valor de la garantía) usa la PDI de su clase; el resto usa "sin garantía".
+- Clases 1 (no idónea) y 15 (sin garantía) no traen valor en el 9027: toda la exposición va a esa clase. Una garantía idónea con valor 0 se trata como sin garantía.
+- Días después del incumplimiento = mora − 90 (consumo), − 7 (una sola cuota) o − 120 (comercial). Si es ≤ 0 aplica la PDI inicial; al llegar a un tramo, la PDI de ese tramo (se usa "≥"; confirmar si la norma exige ">").
+- Créditos al día con garantía no idónea o sin garantía usan `pdi_al_dia.csv`.
+- Cada crédito usa su propia mora y su propia garantía. El 9027 de mayo de 2022 trae una sola garantía por crédito.
+
+### 13.2 Resultados (millones de pesos)
+| VEA | PE con `EA` aportes > 0 | PE todos activos | PE todos inactivos |
+|---|---|---|---|
+| `3610_cuenta` (VEA 133.115) | 3.069 | 3.017 | 3.890 |
+| `3610_no_cuenta` (VEA 110.233) | 2.766 | 2.714 | 3.467 |
+
+PDI ponderada por VEA: 45,7 % en ambos escenarios.
+
+Por calificación final (escenario aportes > 0, `3610_cuenta`):
+
+| Calificación | Créditos | VEA | PE | Deterioro de capital registrado por Cooprudea |
+|---|---|---|---|---|
+| A | 6.265 | 125.051 | 844 | 26 |
+| B | 152 | 2.543 | 88 | 48 |
+| C | 120 | 2.405 | 203 | 111 |
+| D | 25 | 203 | 36 | 2 |
+| E | 27 | 322 | 57 | 10 |
+| Incumplimiento | 157 | 2.591 | 1.841 | 1.662 |
+
+### 13.3 Lectura
+- En incumplimiento la PE (1.841) y el deterioro registrado (1.662 de capital, más 627 de intereses en toda la cartera modelada) son del mismo orden: el modelo coincide con lo que Cooprudea provisiona sobre la cartera mala.
+- La diferencia grande está en la cartera A: PE de 844 frente a 26 provisionados. Es el componente de pérdida esperada de la cartera sana, cercano al 0,7 % del VEA.
+- El deterioro registrado incluye el deterioro individual de la norma anterior (porcentajes por categoría), no una PE; la comparación es referencial.
