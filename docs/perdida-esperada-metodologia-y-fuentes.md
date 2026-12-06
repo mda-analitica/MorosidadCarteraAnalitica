@@ -322,3 +322,16 @@ Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento)
 3. Confirmación de que su plan de cuentas sigue la tabla de cuentas estándar (`dim_cuenta.csv`); si usa cuentas propias, su equivalencia.
 4. Balance del mes anterior al corte (cuentas 3510, 3610 y 3910) para la regla de aportes.
 5. Cuentas de ahorro permanente, si las tiene.
+
+---
+
+## 11. Decisiones pendientes para clientes finales
+
+### 11.1 Anonimización (aplazada)
+- **Decisión (dic‑2026):** en este primer trabajo con Cooprudea no se anonimizan más datos. Queda anotado para retomarlo antes de trabajar con clientes finales, donde sí será necesario.
+- **Estado actual:** los archivos de `datos/perdida-esperada/cooprudea/` ya subidos están anonimizados con `anonimizar_cartera.py` (HMAC‑SHA256, 12 caracteres, sal fuera del repositorio). La sal no quedó guardada: para reproducir los mismos códigos habría que re‑anonimizar todo desde los originales.
+- **Por qué no afecta el cálculo:** PI, VEA, PDI y PE no usan la identidad, solo el vínculo entre créditos y cortes.
+- **Por definir con cada cliente:** mecanismo de anonimización, dónde se guarda la sal y quién la custodia.
+
+### 11.2 Cuenta 3610
+Criterio por entidad (parámetro en `dim_entidad.csv`) y cálculo de los dos escenarios. Ver 9.11.
