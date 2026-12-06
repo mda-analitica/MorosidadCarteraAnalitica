@@ -211,7 +211,7 @@ Si un crédito tiene varias garantías, se toma primero la de menor PDI (documen
 | `FE`, `VALCUOTA`, `FONDPLAZO` | Solo fondos de empleados | No aplica a CAC |
 | VEA | `SaldoCapital` + `SaldoIntereses` + `OtrosSaldos` − `AportesSociales` − ahorro permanente | Resuelto. Cooprudea no tiene ahorro permanente; queda como parámetro para otras cooperativas (formato 9026) |
 | PDI | `clasegarantia`, días de mora → `dim_clase_garantia.csv`, `pdi_al_dia.csv` | Resuelto |
-| Reestructurados | `ModificacionesAlCredito`, `NumModificaciones` | Parcial (sin fecha ni calificación previa en el 9027 de 2022) |
+| Reestructurados | `ModificacionesAlCredito`, `NumModificaciones` | Resuelto con la historia: la columna `modificacion` de `fct_mora_historia.csv` da el inicio de la condición y la categoría contable previa |
 | Calificación por evaluación | No existe | Se omite del máximo |
 | Deterioro contable | `Deterioro`, `DeterioroInteres` | Para comparar PE con lo registrado |
 
@@ -293,7 +293,7 @@ Script: `scripts/perdida-esperada/calcular_pi.py`. Resultado por crédito: `dato
 | Una sola cuota | Periodicidad de capital ≥ plazo, o periodicidad reportada = 1 (convención de Cooprudea para "Pago único"); se excluyen cupos rotativos y tarjetas | Heurística a validar con cada cooperativa |
 | Incumplimiento | Consumo > 90 días, comercial PN > 120, una sola cuota > 7 | PI = 100 % |
 | Calificación final | Máximo entre modelo y altura de mora (Anexo 1, numeral 1); luego arrastre por deudor y modalidad, que incluye la alineación entre consumo con y sin libranza | Sin calificación por evaluación. Sin la excepción de arrastre por aportes (depende de la decisión de la cuenta 3610) |
-| Reestructurados | Solo se marcan (24 créditos) | Falta la regla de escalonamiento del numeral 5.2.3.1 |
+| Reestructurados | Escalonamiento del numeral 5.2.3.1 (24 créditos): la calificación no baja de la que tenía el crédito antes de reestructurarse; mejora una categoría por cada dos cortes seguidos sin mora, y con mora vuelve a la original | Calificación previa = categoría contable (sufijo de la cuenta) del corte anterior al inicio de la condición, tomada de `fct_mora_historia.csv` (columna `modificacion`). Si la condición ya existía al comienzo de la historia (sep‑2019), se usa el primer corte. Supone cuotas mensuales; es una aproximación a los "dos pagos consecutivos". Cambia 4 créditos |
 | Tabla de PI | Multiactiva con ahorro y crédito | Tipo de entidad según Supersolidaria |
 | Fuera del modelo | Empleados (1469, 105 créditos), vivienda, comercial persona jurídica, microcrédito | Se tratan con el Anexo 1. Empleados: CBCF Tít. IV Cap. II, numeral 5.4.2, último párrafo: se califican y deterioran por el Anexo 1, numerales 1 y 4, "sin incluir esta cartera en el cálculo de la pérdida esperada". Un empleado con crédito en otra cuenta no se identifica sin una lista de empleados |
 
@@ -305,10 +305,10 @@ PI ponderada por saldo de capital, por escenario de `EA`:
 | Modelo | Aportes > 0 | Todos activos | Todos inactivos |
 |---|---|---|---|
 | Consumo con libranza | 0,62 % | 0,59 % | 1,12 % |
-| Consumo sin libranza | 4,62 % | 4,53 % | 6,17 % |
+| Consumo sin libranza | 4,64 % | 4,55 % | 6,17 % |
 | Comercial persona natural (2 créditos, incumplidos) | 100 % | 100 % | 100 % |
 
-Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento): consumo con libranza 1.330/14/10/1/3/2; consumo sin libranza 4.863/137/109/24/20/150.
+Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento): consumo con libranza 1.330/14/10/1/3/2; consumo sin libranza 4.861/139/107/24/22/150.
 
 ### 10.3 Revisión de coherencia
 - El modelo empeora la calificación por mora en 296 créditos de asociados: es el efecto esperado de la historia de mora.
@@ -378,8 +378,8 @@ Script: `scripts/perdida-esperada/calcular_pe.py`. Resultado por crédito: `dato
 ### 13.2 Resultados (millones de pesos)
 | VEA | PE con `EA` aportes > 0 | PE todos activos | PE todos inactivos |
 |---|---|---|---|
-| `3610_cuenta` (VEA 130.985) | 3.037 | 2.991 | 3.855 |
-| `3610_no_cuenta` (VEA 108.113) | 2.733 | 2.687 | 3.433 |
+| `3610_cuenta` (VEA 130.985) | 3.047 | 3.001 | 3.855 |
+| `3610_no_cuenta` (VEA 108.113) | 2.743 | 2.697 | 3.433 |
 
 PDI ponderada por VEA: 45,7 % en ambos escenarios.
 
@@ -387,11 +387,11 @@ Por calificación final (escenario aportes > 0, `3610_cuenta`):
 
 | Calificación | Créditos | VEA | PE | Deterioro de capital registrado por Cooprudea |
 |---|---|---|---|---|
-| A | 6.193 | 123.062 | 841 | 26 |
-| B | 151 | 2.531 | 87 | 48 |
-| C | 119 | 2.378 | 203 | 110 |
+| A | 6.191 | 122.999 | 840 | 25 |
+| B | 153 | 2.593 | 90 | 49 |
+| C | 117 | 2.290 | 196 | 98 |
 | D | 25 | 203 | 36 | 2 |
-| E | 23 | 258 | 50 | 10 |
+| E | 25 | 346 | 66 | 22 |
 | Incumplimiento | 154 | 2.553 | 1.819 | 1.649 |
 
 ### 13.3 Lectura

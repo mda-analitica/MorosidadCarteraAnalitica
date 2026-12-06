@@ -60,12 +60,13 @@ def main(origen, destino, entidad):
     # Historia de mora por crédito y corte (36 meses)
     with open(destino / "fct_mora_historia.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["corte", "deudor_id", "credito_id", "codigo_contable", "dias_mora"])
+        w.writerow(["corte", "deudor_id", "credito_id", "codigo_contable", "dias_mora", "modificacion"])
         for corte, p in archivos:
             _, datos = leer(p)
             for r in datos:
                 w.writerow([corte, anon("deudor", r["TipoIden"] + r["NIT"]), anon("credito", r["NroCredito"]),
-                            r.get("CodigoContable", ""), int(float(r.get("Morosidad") or 0))])
+                            r.get("CodigoContable", ""), int(float(r.get("Morosidad") or 0)),
+                            r.get("ModificacionesAlCredito", "").strip()])
 
     # Último corte: detalle de créditos
     corte, p = archivos[-1]

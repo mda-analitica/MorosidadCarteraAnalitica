@@ -44,7 +44,7 @@ def main(dir_ent, dir_par, salida):
 
     cols_pi = [f"{p}_{e}" for e in EAS for p in ("ea", "puntaje", "calif_modelo", "calif_previa")]
     pe = (pe.merge(ve[["credito_id", "intereses_vea", "otros_saldos", "exposicion_bruta", "aportes_prorrateados"]], on="credito_id")
-            .merge(pi[["credito_id", "calif_mora", "meses_historia", "una_sola_cuota", "reestructurado"] + VARS + cols_pi], on="credito_id")
+            .merge(pi[["credito_id", "calif_mora", "meses_historia", "una_sola_cuota", "reestructurado", "calif_reest", "piso_reest", "pagos_seguidos_reest"] + VARS + cols_pi], on="credito_id")
             .merge(cu[["codigo_contable", "categoria_contable"]], on="codigo_contable", how="left"))
     pe["aport_usado"] = pe.exposicion_bruta - pe["vea_3610_no_cuenta"]
     pe["rango"] = pe.dias_mora.apply(rango)
@@ -165,7 +165,7 @@ def main(dir_ent, dir_par, salida):
 
     # --- detalle por crédito (filas como listas, para que pese poco)
     campos = ["id", "modelo", "cuenta", "cat", "mora", "gar", "valgar", "cap", "int", "otros", "aport", "aport_usado",
-              "vea_c", "vea_nc", "pdi_c", "pdi_nc", "dias_post", "incump", "una", "reest", "meses", "calif_mora"] + VARS
+              "vea_c", "vea_nc", "pdi_c", "pdi_nc", "dias_post", "incump", "una", "reest", "meses", "calif_mora", "cal_reest", "piso_reest", "pagos_reest"] + VARS
     for e in EAS:
         campos += [f"ea_{e}", f"punt_{e}", f"cmod_{e}", f"cprev_{e}", f"cfin_{e}", f"pi_{e}"]
     for s in S3610:
@@ -179,7 +179,9 @@ def main(dir_ent, dir_par, salida):
                 round(float(d["valor_garantia"])), round(d["saldo_capital"]), round(d["intereses_vea"]), round(d["otros_saldos"]),
                 round(d["aportes_prorrateados"]), round(d["aport_usado"]), round(d["vea_3610_cuenta"]), round(d["vea_3610_no_cuenta"]),
                 round(d["pdi_3610_cuenta"], 4), round(d["pdi_3610_no_cuenta"], 4), int(d["dias_post_incumplimiento"]),
-                int(d["incumplido"] == "Sí"), int(d["una_sola_cuota"]), int(d["reestructurado"]), int(d["meses_historia"]), d["calif_mora"]]
+                int(d["incumplido"] == "Sí"), int(d["una_sola_cuota"]), int(d["reestructurado"]), int(d["meses_historia"]), d["calif_mora"],
+                "" if pd.isna(d["calif_reest"]) else d["calif_reest"], "" if pd.isna(d["piso_reest"]) else d["piso_reest"],
+                0 if pd.isna(d["pagos_seguidos_reest"]) else int(d["pagos_seguidos_reest"])]
         fila += [int(d[v]) for v in VARS]
         for e in EAS:
             fila += [int(d["ea_" + e]), float(d["puntaje_" + e]), d["calif_modelo_" + e], cal(d["calif_previa_" + e]),

@@ -20,6 +20,12 @@ Criterios adoptados (ver docs/perdida-esperada-metodologia-y-fuentes.md, secció
 - EA en tres escenarios: aproximación (aportes > 0), todos activos, todos inactivos.
 - Calificación final = máximo entre modelo y altura de mora; después arrastre por deudor y
   modalidad (incluye la alineación entre consumo con y sin libranza).
+- Reestructurados (numeral 5.2.3.1, literales c a f): la calificación no puede ser mejor que la
+  que tenía el crédito antes de reestructurarse. Mejora una categoría por cada dos pagos
+  consecutivos (aquí, dos cortes seguidos sin mora, supuesto de cuotas mensuales). Si el crédito
+  está en mora vuelve a la calificación que tenía al reestructurarse. La calificación al
+  reestructurar es la categoría contable (sufijo de la cuenta) del corte anterior al inicio de la
+  condición; si la condición ya existía al comienzo de la historia, la del primer corte.
 """
 import csv, math, sys
 from collections import defaultdict
@@ -101,6 +107,31 @@ def incumplido(grupo, dias, una_cuota):
     return dias > (90 if grupo == "Consumo" else 120) or (una_cuota and dias > 7)
 
 
+def piso_reestructurado(serie, cat_de):
+    """serie: lista de (corte, mora, modificacion, codigo_contable) ordenada por corte.
+    Devuelve (calificación al reestructurar, piso vigente, cortes sin mora seguidos) o None si
+    el crédito no está reestructurado en el último corte."""
+    if not serie or serie[-1][2] != "2":
+        return None
+    i = len(serie) - 1
+    while i > 0 and serie[i - 1][2] == "2":
+        i -= 1                                  # inicio de la racha vigente de reestructurado
+    ref = serie[i - 1] if i > 0 else serie[0]   # corte anterior al inicio (o el primero)
+    base = cat_de(ref[3])
+    if base is None:
+        return None
+    seguidos = 0
+    for _, mora, _, _ in reversed(serie[i:]):
+        if mora > 0:
+            break
+        seguidos += 1
+    if serie[-1][1] > 0:
+        return base, base, 0                    # en mora: vuelve a la calificación original
+    mejora = seguidos // 2
+    piso = ORDEN[max(0, RANGO[base] - mejora)]
+    return base, piso, seguidos
+
+
 def main(dir_ent, dir_par, entidad):
     dir_ent, dir_par = Path(dir_ent), Path(dir_par)
     cuentas = {r["codigo_contable"]: r for r in leer(dir_par / "dim_cuenta.csv")}
@@ -119,7 +150,9 @@ def main(dir_ent, dir_par, entidad):
 
     # Historia: mora máxima por deudor, grupo de modalidad y corte
     hist = defaultdict(dict)
+    cred_hist = defaultdict(list)
     for r in leer(dir_ent / "fct_mora_historia.csv"):
+        cred_hist[r["credito_id"]].append((r["corte"], int(r["dias_mora"]), r.get("modificacion", ""), r["codigo_contable"]))
         m = modelo_de(cuentas.get(r["codigo_contable"]), "C")
         if m is None:
             continue
@@ -127,6 +160,10 @@ def main(dir_ent, dir_par, entidad):
         d = int(r["dias_mora"])
         hist[k][r["corte"]] = max(hist[k].get(r["corte"], 0), d)
     meses = sorted({c for h in hist.values() for c in h})[-36:]
+
+    def cat_de(cod):
+        c = cuentas.get(cod, {}).get("categoria_contable")
+        return c if c in ORDEN else None
 
     def variables(deudor, grupo):
         h = hist.get((deudor, grupo), {})
@@ -168,6 +205,8 @@ def main(dir_ent, dir_par, entidad):
             f["una_sola_cuota"] = int(uc)
             f["incumplido"] = int(incumplido(g, f["dias_mora"], uc))
             f["calif_mora"] = calif_por_mora(g, f["dias_mora"], uc)
+            rs = piso_reestructurado(sorted(cred_hist.get(r["credito_id"], [])), cat_de) if f["reestructurado"] else None
+            f["calif_reest"], f["piso_reest"], f["pagos_seguidos_reest"] = rs if rs else ("", "", "")
             for esc in ESCENARIOS_EA:
                 ea = {"aprox_aportes": int(aportes[r["deudor_id"]] > 0), "todos_activos": 1, "todos_inactivos": 0}[esc]
                 c = coef[m]
@@ -176,7 +215,7 @@ def main(dir_ent, dir_par, entidad):
                 p = round(1 / (1 + math.exp(-z)), 4)
                 cal = next(cl for lim, cl in cortes[m] if p <= lim)
                 f[f"ea_{esc}"], f[f"puntaje_{esc}"], f[f"calif_modelo_{esc}"] = ea, p, cal
-                f[f"calif_previa_{esc}"] = "Incumplimiento" if f["incumplido"] else max(cal, f["calif_mora"], key=RANGO.get)
+                f[f"calif_previa_{esc}"] = "Incumplimiento" if f["incumplido"] else max(cal, f["calif_mora"], f["piso_reest"] or "A", key=RANGO.get)
         filas.append(f)
 
     # Arrastre por deudor y grupo de modalidad (alineación consumo con/sin libranza incluida)
