@@ -83,6 +83,7 @@ input[type=search],select{font:inherit;font-size:12.5px;padding:6px 8px;border:1
 .sheet .hd h2{font-size:16px;margin:0}
 .sheet button.x{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}
 .sheet td,.sheet th{white-space:normal}.sheet td:last-child,.sheet th:last-child{text-align:right;min-width:90px}
+dl.gl{margin:0}dl.gl dt{font-weight:600;margin-top:12px}dl.gl dt:first-child{margin-top:0}dl.gl dd{margin:2px 0 0;color:var(--ink)}dl.gl dd .ej{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .eq{font-family:var(--mono);font-size:12.5px;background:var(--accent-soft);padding:8px 10px;border-radius:6px;margin-top:8px}
 </style>
 </head>
@@ -115,8 +116,8 @@ const EAS=[['aprox_aportes','Aportes > 0'],['todos_activos','Todos activos'],['t
 const MODELOS=[['todos','Todos'],['Consumo con libranza','Consumo con libranza'],['Consumo sin libranza','Consumo sin libranza'],['Comercial persona natural','Comercial PN']];
 const GAR={'1':'No idónea','2':'Hipotecaria','3':'Prendaria','10':'Depósitos','15':'Sin garantía'};
 const RANGOS=['0','1-30','31-60','61-90','91-180','>180'];
-const PAGES=[['resumen','Resumen'],['cartera','Cartera'],['calif','Calificación'],['pi','PI'],['vea','VEA y PDI'],['pe','PE vs deterioro'],['dec','Decisiones'],['sens','Sensibilidad'],['det','Detalle'],['notas','Notas']];
-const st={s:'3610_cuenta',ea:'aprox_aportes',m:'todos',p:'resumen',paso:'final',hm:'n',q:'',cf:'todos',pg:0};
+const PAGES=[['resumen','Resumen'],['cartera','Cartera'],['calif','Calificación'],['pi','PI'],['vea','VEA y PDI'],['pe','PE vs deterioro'],['dec','Decisiones'],['sens','Sensibilidad'],['det','Detalle'],['glos','Glosario'],['notas','Notas']];
+const st={gq:'',s:'3610_cuenta',ea:'aprox_aportes',m:'todos',p:'resumen',paso:'final',hm:'n',q:'',cf:'todos',pg:0};
 let DATA,D=[];
 const fm=(x,d=0)=>(x/1e6).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fp=(x,d=1)=>(x*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
@@ -170,6 +171,75 @@ function histProv(){
   cats.forEach(c=>{a[c.k]=P[k[0]][c.k];b[c.k]=P[k[1]][c.k]});
   const fmt=st.hm==='n'?fn:(v=>fm(v));
   return {pe:cols(cats,[{name:'PE',color:'var(--accent)',vals:a}],{w:520,fmt,axis:fmt,aria:'histograma de provisión por PE'}),det:cols(cats,[{name:'Deterioro',color:'var(--ref)',vals:b}],{w:520,fmt,axis:fmt,aria:'histograma de deterioro registrado'})}}
+
+const GLOS=[
+['La cartera y su calificación',[
+['Cartera de créditos','Conjunto de préstamos que la cooperativa tiene a favor de sus asociados. En este reporte se analiza la cartera a un corte, el 31 de agosto de 2022.'],
+['Modalidad','Tipo de crédito según la norma: consumo, comercial, vivienda y microcrédito. Cada una tiene reglas de calificación distintas. El modelo de pérdida esperada de este reporte aplica a consumo y a comercial de persona natural.'],
+['Consumo con libranza y sin libranza','Consumo con libranza: el pago se descuenta directamente del salario o pensión del deudor. Sin libranza: el deudor paga por su cuenta. Los créditos con libranza se pagan con más regularidad, por eso tienen su propio modelo y una PI menor.'],
+['Comercial persona natural','Crédito para una actividad productiva o de negocio, otorgado a una persona y no a una empresa. Los comerciales de personas jurídicas no tienen modelo de referencia.'],
+['Cuenta contable o código contable','Código de seis cifras que identifica el tipo de crédito en la contabilidad, por ejemplo 144205. Las cuatro primeras cifras dicen la línea (1442 es consumo sin libranza con otras garantías) y las dos últimas la categoría de riesgo (05 es A, 10 es B, 15 es C, 20 es D, 25 es E).','Ejemplo: 144210 es consumo sin libranza, categoría B.'],
+['Categoría de Cooprudea','La calificación con la que Cooprudea registró el crédito. Sale del sufijo de la cuenta contable. Es la referencia para comparar con la calificación que estima el modelo.'],
+['Calificación de riesgo (A, B, C, D, E)','Escala de riesgo del crédito. A es el menor riesgo y E el mayor. Determina cuánto se provisiona.'],
+['Mora y días de mora','Días que lleva vencida una cuota sin pagarse. Un crédito al día tiene 0 días de mora.'],
+['Altura de mora','Calificación que sale solo de los días de mora, sin modelo. Para consumo: A hasta 30 días, B hasta 60, C hasta 90, D hasta 180 y E más de 180. Para comercial: A hasta 30, B hasta 90, C hasta 120, D hasta 150 y E más de 150. Es la calificación "sin pérdida esperada".'],
+['Incumplimiento','Estado en que se considera que el deudor no pagará. Consumo: más de 90 días de mora. Comercial: más de 120. Crédito de una sola cuota: más de 7 días. Tiene PI de 100 %.'],
+['Una sola cuota','Crédito que se paga en un único pago al final. Tiene una regla propia de incumplimiento (más de 7 días). En Cooprudea se detecta cuando la periodicidad de capital es 1, que es como reporta el "pago único".'],
+['Ley de arrastre','Regla que lleva todos los créditos de un mismo deudor y modalidad a la peor calificación entre ellos. Si un crédito está en D, los demás créditos del deudor en esa modalidad también quedan en D.'],
+['Reestructurado','Crédito cuyas condiciones se cambiaron porque el deudor tenía dificultades de pago. Se marca con el valor 2 en el campo ModificacionesAlCredito.'],
+['Escalonamiento de reestructurados','Un reestructurado no puede quedar mejor calificado que como estaba antes de reestructurarse. Mejora una categoría por cada dos pagos consecutivos, y si cae en mora vuelve a la calificación original (numeral 5.2.3.1).'],
+['Créditos a empleados','Préstamos a los trabajadores de la cooperativa por su relación laboral (cuenta 1469). Se califican por altura de mora y no entran al cálculo de pérdida esperada (numeral 5.4.2).']]],
+['Pérdida esperada',[
+['Pérdida esperada (PE)','Cuánto dinero se espera perder en promedio por los créditos que no se paguen. Es la base para calcular la provisión. Se calcula por crédito como PE = PI × VEA × PDI.','Ejemplo: PI 10 %, VEA 100 y PDI 50 % dan una PE de 5.'],
+['PI, probabilidad de incumplimiento','Probabilidad de que el deudor deje de pagar en los próximos 12 meses. Sale de una tabla que asigna una PI a cada calificación y tipo de organización.'],
+['VEA, valor expuesto del activo','Monto del crédito que está en riesgo: capital + intereses + otros saldos, menos los aportes sociales que se pueden restar. Nunca es negativo.'],
+['PDI, pérdida dado el incumplimiento','Porcentaje del VEA que no se recupera si el deudor incumple, después de hacer efectiva la garantía. Depende de la garantía: una hipoteca recupera más que no tener garantía.'],
+['Modelo de referencia','Modelo estadístico que fija la Supersolidaria para estimar la PI. Hay uno para consumo con libranza, otro para consumo sin libranza y otro para comercial persona natural.'],
+['Puntaje y Z','Z es la suma del intercepto y de cada variable multiplicada por su coeficiente. El puntaje es 1 / (1 + e elevado a −Z) y queda entre 0 y 1: mientras más alto, más riesgo.'],
+['Coeficiente','Peso que el modelo le da a cada variable. Un coeficiente positivo sube el riesgo (por ejemplo, tener mora reciente) y uno negativo lo baja (por ejemplo, ser asociado activo).'],
+['Punto de corte','Límite del puntaje que separa una calificación de otra. En consumo sin libranza: A hasta 0,0732, B hasta 0,2017, C hasta 0,3849, D hasta 0,5931 y E por encima.'],
+['Variables de mora','Indicadores que usa el modelo, todos con valor 1 o 0. MORA1230: mora de 31 a 60 días en los últimos 12 meses. MORA1260: más de 60 días en 12 meses. MORA2430N: 31 a 60 días en 24 meses, sin mora en los últimos 12. MORA3660: 60 días o más en 36 meses, sin mora en los últimos 24. MORA315: 16 a 30 días en los últimos 3 meses. MORTRIM: 31 a 60 días en los últimos 3 meses. SINMORA: ninguna mora mayor a 30 días en 36 meses.'],
+['Ventana de mora','Período hacia atrás que se mira para calcular cada variable: 3, 12, 24 o 36 meses hasta el corte.'],
+['Historia del deudor','Meses de información de mora que tiene el deudor en la cooperativa. Un deudor nuevo tiene poca, y el modelo usa la que haya. La historia es del deudor, no del crédito.'],
+['EA, asociado activo','Variable del modelo que vale 1 si la persona sigue siendo asociada activa y 0 si no. Es la más influyente: ser activo baja la PI. Sale del formato 9999, que Cooprudea no tiene, así que se simulan tres casos.']]],
+['Valor expuesto (VEA)',[
+['Capital, intereses y otros saldos','Capital: lo que falta pagar del préstamo. Intereses: los causados y no pagados. Otros saldos: pagos que la cooperativa hizo por cuenta del asociado. Los tres forman el valor de la cartera del crédito.'],
+['Aportes sociales','Dinero que el asociado tiene invertido en la cooperativa. Se pueden restar del VEA porque respaldan el crédito: si el deudor no paga, la cooperativa puede cobrarse con ellos.'],
+['Prorrateo de aportes','Si un deudor tiene varios créditos, sus aportes se reparten entre ellos en proporción al saldo de cada uno. Los aportes que se restan a un crédito nunca superan lo que el crédito debe.'],
+['Pérdidas acumuladas','Resultados negativos que la cooperativa ha dejado sin cubrir. Si las tiene, la norma no deja restar los aportes del VEA. Se miran las cuentas 3510 (pérdidas del ejercicio) y 3910 (de ejercicios anteriores).'],
+['Cuenta 3610','Pérdida por la adopción de las normas NIIF por primera vez ($248 millones en Cooprudea). Es la decisión pendiente: si cuenta como pérdida acumulada no se restan aportes, y si se toma como un simple ajuste de transición sí se restan.'],
+['Capital mínimo no reducible','Parte del capital que la cooperativa no puede devolver. En cooperativas de ahorro y crédito, solo se pueden restar aportes si ese capital no respalda más del 80 % de la solvencia. Se supone que Cooprudea cumple.'],
+['Ahorro permanente','Ahorro que el asociado no puede retirar mientras sea asociado. Se resta del VEA igual que los aportes. Cooprudea no tiene.'],
+['Alivios','Modificaciones de condiciones que se dieron a deudores, por ejemplo durante la pandemia. Los intereses de alivios provisionados al 100 % no cuentan en el VEA.']]],
+['Garantías y PDI',[
+['Garantía idónea y no idónea','Idónea: respaldo con valor y facilidad de venta, como una hipoteca o una prenda. No idónea: respaldo débil, como un codeudor o una firma. Las idóneas bajan la PDI.'],
+['Clase de garantía','Código del formato 9027: 1 no idónea, 2 hipotecaria, 3 prendaria, 6 fiducia, 8 pignoración de rentas, 9 otras idóneas, 10 depósitos de dinero, 11 soberana, 12 fondos de garantías, 13 derechos de cobro, 14 fiducia sobre inmuebles y 15 sin garantía.'],
+['PDI por garantía','Hipotecaria 40 %, prendaria y otras idóneas 50 %, derechos de cobro 45 %, fondos de garantías 12 %, depósitos, pignoración y soberana 0 %, no idónea 60 % y sin garantía 75 %.'],
+['Garantía cubierta y sin garantía','La garantía se toma por el 100 % de su valor. La parte del VEA que ella cubre usa la PDI de su clase, y el resto usa la PDI de "sin garantía".'],
+['Días después del incumplimiento','Días de mora que pasan del umbral de incumplimiento: mora menos 90 en consumo, menos 120 en comercial o menos 7 en una sola cuota. A medida que pasan, la PDI sube por tramos hasta 100 %.'],
+['Tramo de PDI','Escalones por los que sube la PDI con los días después del incumplimiento. Por ejemplo, sin garantía: 75 % al inicio, 85 % a los 30 días y 100 % a los 90.'],
+['PDI al día','PDI reducida (45 % o 50 %) para créditos al día con garantía no idónea o sin garantía: hasta 90 días de mora en consumo con libranza y hasta 30 días en los demás.']]],
+['Cómo leer el reporte',[
+['Provisión','Dinero que la cooperativa aparta en su contabilidad para cubrir posibles pérdidas. Aquí la provisión que corresponde por pérdida esperada es la PE.'],
+['Deterioro registrado','Lo que Cooprudea tenía provisionado a la fecha, calculado con la regla anterior por porcentajes según la categoría. Sirve de comparación, no es una pérdida esperada.'],
+['Brecha','Diferencia entre la PE y el deterioro registrado. Si es positiva, la PE exige provisionar más de lo que ya había.'],
+['% de provisión','PE dividida por el valor de la cartera. Si un crédito vale 100 y su PE es 1, el % de provisión es 1 %.'],
+['Escenario','Combinación de supuestos aún no definidos. Hay seis: dos sobre la cuenta 3610 y tres sobre el asociado activo.'],
+['Sensibilidad','Cuánto cambia el resultado cuando cambia un supuesto. Mide qué tan importante es cada decisión pendiente.'],
+['Escenario base','El punto de comparación: aportes > 0 con la 3610 como pérdida acumulada. Las variaciones de la página de sensibilidad se miden frente a él.'],
+['Millones de pesos','Todas las cifras del reporte están en millones de pesos colombianos, salvo que se indique otra cosa.'],
+['Anonimización','Los códigos de deudor y de crédito del reporte no son los reales: se calcularon de forma que no se pueda saber de quién son, pero siempre dan el mismo código para la misma persona.']]],
+['Normas y formatos',[
+['Supersolidaria','Superintendencia de la Economía Solidaria, que vigila a las cooperativas y expide estas reglas.'],
+['CBCF, Título IV, Capítulo II','Circular Básica Contable y Financiera, capítulo del sistema de administración del riesgo de crédito. Es la norma que define la calificación, el deterioro y el modelo de pérdida esperada.'],
+['Anexo 1 y Anexo 2','Anexo 1: reglas de calificación por altura de mora, aportes y deterioro. Anexo 2: modelos de referencia de pérdida esperada, con sus variables, coeficientes y PDI.'],
+['CE 100 de 2026','Circular Externa que actualizó las tablas de PI. Cooprudea usa la columna de multiactivas con ahorro y crédito.'],
+['Tipo de organización','Clase de entidad solidaria. Cooprudea es una multiactiva con ahorro y crédito. La PI de la tabla depende de este tipo.'],
+['Formato 9027','Informe individual de cartera que las cooperativas envían a la Supersolidaria: un renglón por crédito, con saldos, mora, garantía y aportes. Es la fuente de datos.'],
+['Formato 9999','Informe de asociados, empleados y deudores. Dice si cada persona es asociada activa. Es el dato que falta para la variable EA.'],
+['SICSES','Sistema de rendición de cuentas de la Supersolidaria, donde se reportan los formatos.'],
+['Corte','Fecha a la que están medidos los datos. En este reporte es el 31 de agosto de 2022.']]]
+];
 const PAGEFN={
 resumen(){const R=rowsF(),s=st.s,t=tot(R,s),g=by(R,'calif'),pv={},dv={};
   CAL.forEach(c=>{const x=tot(g[c]||[],s);pv[c]=x.pe;dv[c]=x.det});
@@ -289,6 +359,7 @@ det(){return `<div class="grid"><div class="card c12"><h3>Créditos del modelo <
   <div class="bar"><input type="search" id="q" placeholder="Buscar por código de crédito" aria-label="Buscar por código de crédito" value="${st.q}"><select id="cf" aria-label="Filtrar por calificación"><option value="todos">Todas las calificaciones</option>${CAL.map(c=>`<option value="${c}"${st.cf===c?' selected':''}>${CAL_NAME[c]}</option>`).join('')}</select><span class="sub" id="cnt"></span></div>
   <div class="scroll" id="dtab"></div><div class="pager" id="pager"></div>
   <div class="note">Ordenado de mayor a menor pérdida esperada, con los selectores de escenario de arriba. Cifras en millones de pesos.</div></div></div>`},
+glos(){return `<div class="grid"><div class="card c12"><h3>Glosario <span class="tag">${GLOS.reduce((a,g)=>a+g[1].length,0)} términos</span></h3><div class="bar"><input type="search" id="gq" placeholder="Buscar un término" aria-label="Buscar un término" value="${st.gq}"><span class="sub" id="gcnt"></span></div></div><div id="glist" class="grid" style="grid-column:span 12"></div></div>`},
 notas(){return `<div class="grid"><div class="card c6"><h3>Metodología</h3><ul class="plain"><li>PE = PI × VEA × PDI, por crédito (CBCF Título IV, Capítulo II).</li><li>PI: modelo de referencia del Anexo 2 de 2025 con las tablas de la CE 100 de 2026. Puntaje por deudor y modalidad, con ventanas de mora de 3, 12, 24 y 36 meses.</li><li>Calificación final: la peor entre modelo, altura de mora y arrastre por deudor. Incumplimiento: consumo &gt; 90 días, comercial &gt; 120, una sola cuota &gt; 7.</li><li>VEA: capital + intereses + otros saldos − aportes prorrateados, con tope en cero por crédito.</li><li>PDI: por clase de garantía, con la garantía al 100 % de su valor y tramos por días después del incumplimiento.</li><li><b>Créditos nuevos:</b> las ventanas usan la historia que tenga el deudor; con poca historia el modelo ve poca mora.</li></ul></div>
   <div class="card c6"><h3>Supuestos y pendientes</h3><ul class="plain"><li><b>Cuenta 3610:</b> decisión pendiente. El reporte muestra los dos escenarios.</li><li><b>Asociado activo:</b> sin el formato 9999 se simulan tres escenarios.</li><li><b>Capital mínimo no reducible:</b> se supone que no supera el 80 % de la solvencia.</li><li><b>Empleados:</b> los créditos de la cuenta 1469 no entran a la PE (numeral 5.4.2) y se califican por altura de mora. Un empleado con crédito en otra cuenta no se identifica sin una lista de empleados.</li><li><b>Fuera del modelo:</b> vivienda, comercial persona jurídica y microcrédito.</li><li><b>Reestructurados:</b> se aplica el numeral 5.2.3.1: no quedan con mejor calificación que la que tenían al reestructurarse, mejoran una categoría por cada dos cortes seguidos sin mora (se supone cuota mensual) y, con mora, vuelven a la original. La calificación previa es la categoría contable del corte anterior al inicio de la condición. Cambia la calificación de 4 de los 24 créditos.</li><li><b>Anonimización:</b> aplazada para los clientes finales.</li></ul></div></div>`}
 };
@@ -341,12 +412,20 @@ function updDet(){
   document.getElementById('pv').onclick=()=>{st.pg--;updDet()};document.getElementById('nx').onclick=()=>{st.pg++;updDet()};
   document.querySelectorAll('tr.click').forEach(t=>t.onkeydown=ev=>{if(ev.key==='Enter')ficha(t.dataset.id)});
 }
+function updGlos(){
+  const q=st.gq.trim().toLowerCase();let n=0;
+  document.getElementById('glist').innerHTML=GLOS.map(([cat,items])=>{
+    const it=items.filter(([t,d,e])=>!q||(t+' '+d+' '+(e||'')).toLowerCase().includes(q));n+=it.length;
+    return it.length?`<div class="card c6"><h3>${cat}</h3><dl class="gl">${it.map(([t,d,e])=>`<dt>${t}</dt><dd>${d}${e?`<span class="ej">${e}</span>`:''}</dd>`).join('')}</dl></div>`:''}).join('')||'<div class="card c12">No hay términos que coincidan con la búsqueda.</div>';
+  document.getElementById('gcnt').textContent=`${n} términos`;
+}
 function render(){
   seg('s-3610',S3610,'s');seg('s-ea',EAS,'ea');seg('s-modelo',MODELOS,'m');
   document.getElementById('banner').innerHTML=`<b>Corte ${DATA.corte}</b> · ${fn(DATA.total_modelo)} créditos con modelo de referencia · Cuenta 3610: <b>${S3610.find(x=>x[0]===st.s)[1]}</b> · Asociado activo: <b>${EAS.find(x=>x[0]===st.ea)[1]}</b>`;
   const tb=document.getElementById('tabs');tb.innerHTML='';
   PAGES.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',st.p===k);b.textContent=l;b.onclick=()=>{st.p=k;render()};tb.appendChild(b)});
   document.getElementById('page').innerHTML=PAGEFN[st.p]();
+  if(st.p==='glos'){document.getElementById('gq').oninput=ev=>{st.gq=ev.target.value;updGlos()};updGlos()}
   if(st.p==='det'){document.getElementById('q').oninput=ev=>{st.q=ev.target.value;st.pg=0;updDet()};document.getElementById('cf').onchange=ev=>{st.cf=ev.target.value;st.pg=0;updDet()};updDet()}
 }
 const iniciar=d=>{DATA=d;DATA.cube.forEach(r=>{if(r.calif==='Incumplimiento')r.calif='Inc'});
