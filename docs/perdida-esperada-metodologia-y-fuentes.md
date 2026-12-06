@@ -205,7 +205,7 @@ Si un crédito tiene varias garantías, se toma primero la de menor PDI (documen
 
 | Variable del modelo | Fuente | Estado |
 |---|---|---|
-| Modalidad, libranza, empleados | `CodigoContable` → `dim_cuenta.csv` | Resuelto |
+| Modalidad, libranza, empleados | `CodigoContable` → `dim_cuenta.csv` (tabla de cuentas del usuario: tipo riesgo/mora/deterioro, línea, modalidad, producto, altura) | Resuelto |
 | Mora actual e historia | `fct_mora_historia.csv` (36 cortes) | Resuelto |
 | `EA` asociado activo | Formato 9999 (no disponible) | **Aproximación**: `AportesSociales` > 0 |
 | `FE`, `VALCUOTA`, `FONDPLAZO` | Solo fondos de empleados | No aplica a CAC |
@@ -287,7 +287,7 @@ Script: `scripts/perdida-esperada/calcular_pi.py`. Resultado por crédito: `dato
 | `MORA3660` | Mora ≥ 60 en 36 meses y mora = 0 en los últimos 24 | Texto del Anexo 2 de enero de 2025 |
 | Unidad del puntaje | Deudor y modalidad (consumo o comercial), con la mora máxima de sus créditos en cada corte | Anexo 2: "características particulares de cada deudor" |
 | Deudores nuevos | Ventanas con la historia disponible | Documento técnico, numeral 3.2, punto 3 |
-| Libranza | Cuenta contable (1411/1441 con libranza) | **Provisional**: se reemplaza por la tabla de cuentas que entregará el usuario |
+| Modelo por cuenta | Columna `linea` de la tabla de cuentas (`dim_cuenta.csv`, 152 renglones entregados por el usuario: riesgo, mora 84xx y deterioro) | 1411/1441 consumo con libranza; 1412/1442 sin libranza; consumo a empleados (146930‑146950) en la línea consumo con libranza |
 | `EA` | Tres escenarios: aportes > 0, todos activos, todos inactivos | Sin formato 9999 |
 | `FE`, `VALCUOTA`, `FONDPLAZO` | 0 | Solo fondos de empleados |
 | Una sola cuota | Periodicidad de capital ≥ plazo, o periodicidad reportada = 1 (convención de Cooprudea para "Pago único"); se excluyen cupos rotativos y tarjetas | Heurística a validar con cada cooperativa |
@@ -295,29 +295,30 @@ Script: `scripts/perdida-esperada/calcular_pi.py`. Resultado por crédito: `dato
 | Calificación final | Máximo entre modelo y altura de mora (Anexo 1, numeral 1); luego arrastre por deudor y modalidad, que incluye la alineación entre consumo con y sin libranza | Sin calificación por evaluación. Sin la excepción de arrastre por aportes (depende de la decisión de la cuenta 3610) |
 | Reestructurados | Solo se marcan (24 créditos) | Falta la regla de escalonamiento del numeral 5.2.3.1 |
 | Tabla de PI | Multiactiva con ahorro y crédito | Tipo de entidad según Supersolidaria |
-| Fuera del modelo | Empleados (1469), vivienda, comercial persona jurídica | Se tratan con el Anexo 1 |
+| Fuera del modelo | Vivienda (incluye empleados vivienda), comercial persona jurídica, microcrédito | Se tratan con el Anexo 1 |
 
-### 10.2 Resultados (6.665 créditos con modelo de 7.260)
-Consumo sin libranza 5.303, consumo con libranza 1.360, comercial persona natural 2. Incumplidos: 143. Historia menor a 36 meses: 1.679 créditos.
+### 10.2 Resultados (6.746 créditos con modelo de 7.260)
+Consumo sin libranza 5.303, consumo con libranza 1.441 (1.360 de asociados y 81 de empleados), comercial persona natural 2. Incumplidos: 157. Historia menor a 36 meses: 1.679 créditos.
 
 PI ponderada por saldo de capital, por escenario de `EA`:
 
 | Modelo | Aportes > 0 | Todos activos | Todos inactivos |
 |---|---|---|---|
-| Consumo con libranza | 0,62 % | 0,59 % | 1,12 % |
+| Consumo con libranza | 0,77 % | 0,70 % | 1,25 % |
 | Consumo sin libranza | 4,62 % | 4,53 % | 6,17 % |
 | Comercial persona natural (2 créditos, incumplidos) | 100 % | 100 % | 100 % |
 
-Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento): consumo con libranza 1.330/14/10/1/3/2; consumo sin libranza 4.863/137/109/24/20/150.
+Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento): consumo con libranza 1.402/15/11/1/7/5; consumo sin libranza 4.863/137/109/24/20/150.
 
 ### 10.3 Revisión de coherencia
-- El modelo empeora la calificación por mora en 296 créditos: es el efecto esperado de la historia de mora.
+- Los 81 créditos de consumo a empleados quedan 72 en A, 1 en B, 1 en C, 4 en E y 3 en incumplimiento.
+- El modelo empeora la calificación por mora en 296 créditos de asociados: es el efecto esperado de la historia de mora.
 - Contra la categoría contable que reportó Cooprudea (sufijo de la cuenta): de los 6.381 créditos que reportó en A, 6.173 siguen en A; 208 suben, sobre todo por arrastre o historia de mora. 20 créditos reportados en B o C quedan en A (la cooperativa pudo aplicar evaluación o arrastre propio). 9 créditos reportados en D o E quedan en C con mora ≤ 90 días (posible una sola cuota o reestructuración no detectada).
 - `EA` mueve la PI de consumo sin libranza entre 4,5 % y 6,2 %: **el formato 9999 (asociados activos e inactivos) debe pedirse a cada cliente**.
 
 ### 10.4 Datos que se deben pedir a cada cooperativa
 1. Formato 9027 mensual de los últimos 36 meses.
 2. **Formato 9999 o una tabla con los asociados activos e inactivos al corte** (variable `EA`).
-3. Tabla de cuentas contables con modalidad y libranza (o confirmación de que el descuento por nómina está activo).
+3. Confirmación de que su plan de cuentas sigue la tabla de cuentas estándar (`dim_cuenta.csv`); si usa cuentas propias, su equivalencia.
 4. Balance del mes anterior al corte (cuentas 3510, 3610 y 3910) para la regla de aportes.
 5. Cuentas de ahorro permanente, si las tiene.

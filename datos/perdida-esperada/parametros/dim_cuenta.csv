@@ -1,66 +1,153 @@
-codigo_contable,cuenta,subcuenta,modalidad,modalidad_empleado,libranza,garantia_cuenta,categoria_contable,es_empleado
-140405,CREDITOS DE VIVIENDA - CON LIBRANZA,CATEGORIA A RIESGO NORMAL,Vivienda,,Con libranza,,A,No
-140410,CREDITOS DE VIVIENDA - CON LIBRANZA,CATEGORIA B RIESGO ACEPTABLE,Vivienda,,Con libranza,,B,No
-140415,CREDITOS DE VIVIENDA - CON LIBRANZA,CATEGORIA C RIESGO APRECIABLE,Vivienda,,Con libranza,,C,No
-140420,CREDITOS DE VIVIENDA - CON LIBRANZA,CATEGORIA D RIESGO SIGNIFICATIVO,Vivienda,,Con libranza,,D,No
-140425,CREDITOS DE VIVIENDA - CON LIBRANZA,CATEGORIA E RIESGO DE INCOBRABILIDAD,Vivienda,,Con libranza,,E,No
-140505,CREDITOS DE VIVIENDA - SIN LIBRANZA,CATEGORIA A RIESGO NORMAL,Vivienda,,Sin libranza,,A,No
-140510,CREDITOS DE VIVIENDA - SIN LIBRANZA,CATEGORIA B RIESGO ACEPTABLE,Vivienda,,Sin libranza,,B,No
-140515,CREDITOS DE VIVIENDA - SIN LIBRANZA,CATEGORIA C RIESGO APRECIABLE,Vivienda,,Sin libranza,,C,No
-140520,CREDITOS DE VIVIENDA - SIN LIBRANZA,CATEGORIA D RIESGO SIGNIFICATIVO,Vivienda,,Sin libranza,,D,No
-140525,CREDITOS DE VIVIENDA - SIN LIBRANZA,CATEGORIA E RIESGO DE INCOBRABILIDAD,Vivienda,,Sin libranza,,E,No
-141105,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - CON LIBRANZA",CATEGORIA A RIESGO NORMAL,Consumo,,Con libranza,Admisible,A,No
-141110,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - CON LIBRANZA",CATEGORIA B RIESGO ACEPTABLE,Consumo,,Con libranza,Admisible,B,No
-141115,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - CON LIBRANZA",CATEGORIA C RIESGO APRECIABLE,Consumo,,Con libranza,Admisible,C,No
-141120,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - CON LIBRANZA",CATEGORIA D RIESGO SIGNIFICATIVO,Consumo,,Con libranza,Admisible,D,No
-141125,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - CON LIBRANZA",CATEGORIA E RIESGO DE INCOBRABILIDAD,Consumo,,Con libranza,Admisible,E,No
-141205,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - SIN LIBRANZA",CATEGORIA A RIESGO NORMAL,Consumo,,Sin libranza,Admisible,A,No
-141210,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - SIN LIBRANZA",CATEGORIA B RIESGO ACEPTABLE,Consumo,,Sin libranza,Admisible,B,No
-141215,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - SIN LIBRANZA",CATEGORIA C RIESGO APRECIABLE,Consumo,,Sin libranza,Admisible,C,No
-141220,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - SIN LIBRANZA",CATEGORIA D RIESGO SIGNIFICATIVO,Consumo,,Sin libranza,Admisible,D,No
-141225,"CREDITOS DE CONSUMO, GARANTIA ADMISIBLE - SIN LIBRANZA",CATEGORIA E RIESGO DE INCOBRABILIDAD,Consumo,,Sin libranza,Admisible,E,No
-144105,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - CON LIBRANZA",CATEGORIA A RIESGO NORMAL,Consumo,,Con libranza,Otras garantías,A,No
-144110,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - CON LIBRANZA",CATEGORIA B RIESGO ACEPTABLE,Consumo,,Con libranza,Otras garantías,B,No
-144115,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - CON LIBRANZA",CATEGORIA C RIESGO APRECIABLE,Consumo,,Con libranza,Otras garantías,C,No
-144120,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - CON LIBRANZA",CATEGORIA D RIESGO SIGNIFICATIVO,Consumo,,Con libranza,Otras garantías,D,No
-144125,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - CON LIBRANZA",CATEGORIA E RIESGO DE INCOBRABILIDAD,Consumo,,Con libranza,Otras garantías,E,No
-144205,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - SIN LIBRANZA",CATEGORIA A RIESGO NORMAL,Consumo,,Sin libranza,Otras garantías,A,No
-144210,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - SIN LIBRANZA",CATEGORIA B RIESGO ACEPTABLE,Consumo,,Sin libranza,Otras garantías,B,No
-144215,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - SIN LIBRANZA",CATEGORIA C RIESGO APRECIABLE,Consumo,,Sin libranza,Otras garantías,C,No
-144220,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - SIN LIBRANZA",CATEGORIA D RIESGO SIGNIFICATIVO,Consumo,,Sin libranza,Otras garantías,D,No
-144225,"CREDITOS DE CONSUMO, OTRAS GARANTIAS - SIN LIBRANZA",CATEGORIA E RIESGO DE INCOBRABILIDAD,Consumo,,Sin libranza,Otras garantías,E,No
-144805,MICROCREDITO INMOBILIARIO,CATEGORIA A RIESGO NORMAL,Microcrédito,,,,A,No
-144810,MICROCREDITO INMOBILIARIO,CATEGORIA B RIESGO ACEPTABLE,Microcrédito,,,,B,No
-144815,MICROCREDITO INMOBILIARIO,CATEGORIA C RIESGO APRECIABLE,Microcrédito,,,,C,No
-144820,MICROCREDITO INMOBILIARIO,CATEGORIA D RIESGO SIGNIFICATIVO,Microcrédito,,,,D,No
-144825,MICROCREDITO INMOBILIARIO,CATEGORIA E RIESGO DE INCOBRABILIDAD,Microcrédito,,,,E,No
-145405,MICROCREDITO EMPRESARIAL - GARANTIA ADMISIBLE,CATEGORIA A RIESGO NORMAL,Microcrédito,,,Admisible,A,No
-145410,MICROCREDITO EMPRESARIAL - GARANTIA ADMISIBLE,CATEGORIA B RIESGO ACEPTABLE,Microcrédito,,,Admisible,B,No
-145415,MICROCREDITO EMPRESARIAL - GARANTIA ADMISIBLE,CATEGORIA C RIESGO APRECIABLE,Microcrédito,,,Admisible,C,No
-145420,MICROCREDITO EMPRESARIAL - GARANTIA ADMISIBLE,CATEGORIA D RIESGO SIGNIFICATIVO,Microcrédito,,,Admisible,D,No
-145425,MICROCREDITO EMPRESARIAL - GARANTIA ADMISIBLE,CATEGORIA E RIESGO DE INCOBRABILIDAD,Microcrédito,,,Admisible,E,No
-145505,MICROCREDITO EMPRESARIAL - OTRAS GARANTIAS,CATEGORIA A RIESGO NORMAL,Microcrédito,,,Otras garantías,A,No
-145510,MICROCREDITO EMPRESARIAL - OTRAS GARANTIAS,CATEGORIA B RIESGO ACEPTABLE,Microcrédito,,,Otras garantías,B,No
-145515,MICROCREDITO EMPRESARIAL - OTRAS GARANTIAS,CATEGORIA C RIESGO APRECIABLE,Microcrédito,,,Otras garantías,C,No
-145520,MICROCREDITO EMPRESARIAL - OTRAS GARANTIAS,CATEGORIA D RIESGO SIGNIFICATIVO,Microcrédito,,,Otras garantías,D,No
-145525,MICROCREDITO EMPRESARIAL - OTRAS GARANTIAS,CATEGORIA E RIESGO DE INCOBRABILIDAD,Microcrédito,,,Otras garantías,E,No
-146105,CREDITOS COMERCIALES - GARANTIA ADMISIBLE,CATEGORIA A RIESGO NORMAL,Comercial,,,Admisible,A,No
-146110,CREDITOS COMERCIALES - GARANTIA ADMISIBLE,CATEGORIA B RIESGO ACEPTABLE,Comercial,,,Admisible,B,No
-146115,CREDITOS COMERCIALES - GARANTIA ADMISIBLE,CATEGORIA C RIESGO APRECIABLE,Comercial,,,Admisible,C,No
-146120,CREDITOS COMERCIALES - GARANTIA ADMISIBLE,CATEGORIA D RIESGO SIGNIFICATIVO,Comercial,,,Admisible,D,No
-146125,CREDITOS COMERCIALES - GARANTIA ADMISIBLE,CATEGORIA E RIESGO DE INCOBRABILIDAD,Comercial,,,Admisible,E,No
-146205,CREDITOS COMERCIALES - OTRAS GARANTIAS,CATEGORIA A RIESGO NORMAL,Comercial,,,Otras garantías,A,No
-146210,CREDITOS COMERCIALES - OTRAS GARANTIAS,CATEGORIA B RIESGO ACEPTABLE,Comercial,,,Otras garantías,B,No
-146215,CREDITOS COMERCIALES - OTRAS GARANTIAS,CATEGORIA C RIESGO APRECIABLE,Comercial,,,Otras garantías,C,No
-146220,CREDITOS COMERCIALES - OTRAS GARANTIAS,CATEGORIA D RIESGO SIGNIFICATIVO,Comercial,,,Otras garantías,D,No
-146225,CREDITOS COMERCIALES - OTRAS GARANTIAS,CATEGORIA E RIESGO DE INCOBRABILIDAD,Comercial,,,Otras garantías,E,No
-146905,CRÉDITOS A EMPLEADOS,"CATEGORIA A RIESGO NORMAL, VIVIENDA",Empleados,Vivienda,,,A,Sí
-146910,CRÉDITOS A EMPLEADOS,"CATEGORIA B RIESGO ACEPTABLE, VIVIENDA",Empleados,Vivienda,,,B,Sí
-146915,CRÉDITOS A EMPLEADOS,"CATEGORIA C RIESGO APRECIABLE, VIVIENDA",Empleados,Vivienda,,,C,Sí
-146920,CRÉDITOS A EMPLEADOS,"CATEGORIA D RIESGO SIGNIFICATIVO, VIVIENDA",Empleados,Vivienda,,,D,Sí
-146925,CRÉDITOS A EMPLEADOS,"CATEGORIA E RIESGO DE INCOBRABILIDAD, VIVIENDA",Empleados,Vivienda,,,E,Sí
-146930,CRÉDITOS A EMPLEADOS,"CATEGORIA A RIESGO NORMAL, CONSUMO",Empleados,Consumo,,,A,Sí
-146935,CRÉDITOS A EMPLEADOS,"CATEGORIA B RIESGO ACEPTABLE, CONSUMO",Empleados,Consumo,,,B,Sí
-146940,CRÉDITOS A EMPLEADOS,"CATEGORIA C RIESGO APRECIABLE, CONSUMO",Empleados,Consumo,,,C,Sí
-146945,CRÉDITOS A EMPLEADOS,"CATEGORIA D RIESGO SIGNIFICATIVO, CONSUMO",Empleados,Consumo,,,D,Sí
-146950,CRÉDITOS A EMPLEADOS,"CATEGORIA E RIESGO DE INCOBRABILIDAD, CONSUMO",Empleados,Consumo,,,E,Sí
+codigo_contable,cuenta,descripcion,tipo,linea,modalidad,producto,altura,estado,orden_modalidad,indice,categoria_contable,libranza,garantia_cuenta,es_empleado
+140405,1404,Créditos de vivienda con libranza - Categoría A riesgo normal,Riesgo,Vivienda,Vivienda,Vivienda con libranza,A,No,1,0,A,Con libranza,,No
+140410,1404,Créditos de vivienda con libranza - Categoría B riesgo aceptable,Riesgo,Vivienda,Vivienda,Vivienda con libranza,B,Sí,1,1,B,Con libranza,,No
+140415,1404,Créditos de vivienda con libranza - Categoría C riesgo apreciable,Riesgo,Vivienda,Vivienda,Vivienda con libranza,C,Sí,1,2,C,Con libranza,,No
+140420,1404,Créditos de vivienda con libranza - Categoría D riesgo significativo,Riesgo,Vivienda,Vivienda,Vivienda con libranza,D,Sí,1,3,D,Con libranza,,No
+140425,1404,Créditos de vivienda con libranza - Categoría E riesgo de incobrabilidad,Riesgo,Vivienda,Vivienda,Vivienda con libranza,E,Sí,1,4,E,Con libranza,,No
+140505,1405,Créditos de vivienda sin libranza - Categoría A riesgo normal,Riesgo,Vivienda,Vivienda,Vivienda sin libranza,A,No,1,5,A,Sin libranza,,No
+140510,1405,Créditos de vivienda sin libranza - Categoría B riesgo aceptable,Riesgo,Vivienda,Vivienda,Vivienda sin libranza,B,Sí,1,6,B,Sin libranza,,No
+140515,1405,Créditos de vivienda sin libranza - Categoría C riesgo apreciable,Riesgo,Vivienda,Vivienda,Vivienda sin libranza,C,Sí,1,7,C,Sin libranza,,No
+140520,1405,Créditos de vivienda sin libranza - Categoría D riesgo significativo,Riesgo,Vivienda,Vivienda,Vivienda sin libranza,D,Sí,1,8,D,Sin libranza,,No
+140525,1405,Créditos de vivienda sin libranza - Categoría E riesgo de incobrabilidad,Riesgo,Vivienda,Vivienda,Vivienda sin libranza,E,Sí,1,9,E,Sin libranza,,No
+141105,1411,Créditos de consumo con libranza (1411) - Categoría A riesgo normal,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,A,No,2,10,A,Con libranza,Admisible,No
+141110,1411,Créditos de consumo con libranza (1411) - Categoría B riesgo aceptable,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,B,Sí,2,11,B,Con libranza,Admisible,No
+141115,1411,Créditos de consumo con libranza (1411) - Categoría C riesgo apreciable,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,C,Sí,2,12,C,Con libranza,Admisible,No
+141120,1411,Créditos de consumo con libranza (1411) - Categoría D riesgo significativo,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,D,Sí,2,13,D,Con libranza,Admisible,No
+141125,1411,Créditos de consumo con libranza (1411) - Categoría E riesgo de incobrabilidad,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,E,Sí,2,14,E,Con libranza,Admisible,No
+141205,1412,Créditos de consumo sin libranza (1412) - Categoría A riesgo normal,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,A,No,2,15,A,Sin libranza,Admisible,No
+141210,1412,Créditos de consumo sin libranza (1412) - Categoría B riesgo aceptable,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,B,Sí,2,16,B,Sin libranza,Admisible,No
+141215,1412,Créditos de consumo sin libranza (1412) - Categoría C riesgo apreciable,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,C,Sí,2,17,C,Sin libranza,Admisible,No
+141220,1412,Créditos de consumo sin libranza (1412) - Categoría D riesgo significativo,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,D,Sí,2,18,D,Sin libranza,Admisible,No
+141225,1412,Créditos de consumo sin libranza (1412) - Categoría E riesgo de incobrabilidad,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,E,Sí,2,19,E,Sin libranza,Admisible,No
+144105,1441,Créditos de consumo con libranza - Categoría A riesgo normal,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,A,No,2,20,A,Con libranza,Otras garantías,No
+144110,1441,Créditos de consumo con libranza - Categoría B riesgo aceptable,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,B,Sí,2,21,B,Con libranza,Otras garantías,No
+144115,1441,Créditos de consumo con libranza - Categoría C riesgo apreciable,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,C,Sí,2,22,C,Con libranza,Otras garantías,No
+144120,1441,Créditos de consumo con libranza - Categoría D riesgo significativo,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,D,Sí,2,23,D,Con libranza,Otras garantías,No
+144125,1441,Créditos de consumo con libranza - Categoría E riesgo de incobrabilidad,Riesgo,Consumo con libranza,Consumo,Consumo con libranza,E,Sí,2,24,E,Con libranza,Otras garantías,No
+144205,1442,Créditos de consumo sin libranza - Categoría A riesgo normal,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,A,No,2,25,A,Sin libranza,Otras garantías,No
+144210,1442,Créditos de consumo sin libranza - Categoría B riesgo aceptable,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,B,Sí,2,26,B,Sin libranza,Otras garantías,No
+144215,1442,Créditos de consumo sin libranza - Categoría C riesgo apreciable,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,C,Sí,2,27,C,Sin libranza,Otras garantías,No
+144220,1442,Créditos de consumo sin libranza - Categoría D riesgo significativo,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,D,Sí,2,28,D,Sin libranza,Otras garantías,No
+144225,1442,Créditos de consumo sin libranza - Categoría E riesgo de incobrabilidad,Riesgo,Consumo sin libranza,Consumo,Consumo sin libranza,E,Sí,2,29,E,Sin libranza,Otras garantías,No
+144805,1448,Microcrédito inmobiliario - Categoría A riesgo normal,Riesgo,Microcrédito,Microcrédito,Microcrédito inmobiliario,A,No,3,30,A,,,No
+144810,1448,Microcrédito inmobiliario - Categoría B riesgo aceptable,Riesgo,Microcrédito,Microcrédito,Microcrédito inmobiliario,B,Sí,3,31,B,,,No
+144815,1448,Microcrédito inmobiliario - Categoría C riesgo apreciable,Riesgo,Microcrédito,Microcrédito,Microcrédito inmobiliario,C,Sí,3,32,C,,,No
+144820,1448,Microcrédito inmobiliario - Categoría D riesgo significativo,Riesgo,Microcrédito,Microcrédito,Microcrédito inmobiliario,D,Sí,3,33,D,,,No
+144825,1448,Microcrédito inmobiliario - Categoría E riesgo de incobrabilidad,Riesgo,Microcrédito,Microcrédito,Microcrédito inmobiliario,E,Sí,3,34,E,,,No
+145405,1454,Microcrédito (1454) - Categoría A riesgo normal,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,A,No,3,35,A,,,No
+145410,1454,Microcrédito (1454) - Categoría B riesgo aceptable,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,B,Sí,3,36,B,,,No
+145415,1454,Microcrédito (1454) - Categoría C riesgo apreciable,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,C,Sí,3,37,C,,,No
+145420,1454,Microcrédito (1454) - Categoría D riesgo significativo,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,D,Sí,3,38,D,,,No
+145425,1454,Microcrédito (1454) - Categoría E riesgo de incobrabilidad,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,E,Sí,3,39,E,,,No
+145505,1455,Microcrédito empresarial - Categoría A riesgo normal,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,A,No,3,40,A,,,No
+145510,1455,Microcrédito empresarial - Categoría B riesgo aceptable,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,B,Sí,3,41,B,,,No
+145515,1455,Microcrédito empresarial - Categoría C riesgo apreciable,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,C,Sí,3,42,C,,,No
+145520,1455,Microcrédito empresarial - Categoría D riesgo significativo,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,D,Sí,3,43,D,,,No
+145525,1455,Microcrédito empresarial - Categoría E riesgo de incobrabilidad,Riesgo,Microcrédito,Microcrédito,Microcrédito empresarial,E,Sí,3,44,E,,,No
+147605,1476,Créditos productivos - Categoría A riesgo normal,Riesgo,Microcrédito,Microcrédito,Productivo,A,No,3,45,A,,,No
+147610,1476,Créditos productivos - Categoría B riesgo aceptable,Riesgo,Microcrédito,Microcrédito,Productivo,B,Sí,3,46,B,,,No
+147615,1476,Créditos productivos - Categoría C riesgo apreciable,Riesgo,Microcrédito,Microcrédito,Productivo,C,Sí,3,47,C,,,No
+147620,1476,Créditos productivos - Categoría D riesgo significativo,Riesgo,Microcrédito,Microcrédito,Productivo,D,Sí,3,48,D,,,No
+147625,1476,Créditos productivos - Categoría E riesgo de incobrabilidad,Riesgo,Microcrédito,Microcrédito,Productivo,E,Sí,3,49,E,,,No
+146105,1461,Créditos comerciales (1461) - Categoría A riesgo normal,Riesgo,Comercial,Comercial,Comercial,A,No,4,50,A,,,No
+146110,1461,Créditos comerciales (1461) - Categoría B riesgo aceptable,Riesgo,Comercial,Comercial,Comercial,B,Sí,4,51,B,,,No
+146115,1461,Créditos comerciales (1461) - Categoría C riesgo apreciable,Riesgo,Comercial,Comercial,Comercial,C,Sí,4,52,C,,,No
+146120,1461,Créditos comerciales (1461) - Categoría D riesgo significativo,Riesgo,Comercial,Comercial,Comercial,D,Sí,4,53,D,,,No
+146125,1461,Créditos comerciales (1461) - Categoría E riesgo de incobrabilidad,Riesgo,Comercial,Comercial,Comercial,E,Sí,4,54,E,,,No
+146205,1462,Créditos comerciales - Categoría A riesgo normal,Riesgo,Comercial,Comercial,Comercial,A,No,4,55,A,,,No
+146210,1462,Créditos comerciales - Categoría B riesgo aceptable,Riesgo,Comercial,Comercial,Comercial,B,Sí,4,56,B,,,No
+146215,1462,Créditos comerciales - Categoría C riesgo apreciable,Riesgo,Comercial,Comercial,Comercial,C,Sí,4,57,C,,,No
+146220,1462,Créditos comerciales - Categoría D riesgo significativo,Riesgo,Comercial,Comercial,Comercial,D,Sí,4,58,D,,,No
+146225,1462,Créditos comerciales - Categoría E riesgo de incobrabilidad,Riesgo,Comercial,Comercial,Comercial,E,Sí,4,59,E,,,No
+146905,1469,Créditos a empleados - vivienda - Categoría A riesgo normal,Riesgo,Vivienda,Vivienda,Empleados vivienda,A,No,1,60,A,,,Sí
+146910,1469,Créditos a empleados - vivienda - Categoría B riesgo aceptable,Riesgo,Vivienda,Vivienda,Empleados vivienda,B,Sí,1,61,B,,,Sí
+146915,1469,Créditos a empleados - vivienda - Categoría C riesgo apreciable,Riesgo,Vivienda,Vivienda,Empleados vivienda,C,Sí,1,62,C,,,Sí
+146920,1469,Créditos a empleados - vivienda - Categoría D riesgo significativo,Riesgo,Vivienda,Vivienda,Empleados vivienda,D,Sí,1,63,D,,,Sí
+146925,1469,Créditos a empleados - vivienda - Categoría E riesgo de incobrabilidad,Riesgo,Vivienda,Vivienda,Empleados vivienda,E,Sí,1,64,E,,,Sí
+146930,1469,Créditos a empleados - consumo - Categoría A riesgo normal,Riesgo,Consumo con libranza,Consumo,Empleados consumo,A,No,2,65,A,Con libranza,,Sí
+146935,1469,Créditos a empleados - consumo - Categoría B riesgo aceptable,Riesgo,Consumo con libranza,Consumo,Empleados consumo,B,Sí,2,66,B,Con libranza,,Sí
+146940,1469,Créditos a empleados - consumo - Categoría C riesgo apreciable,Riesgo,Consumo con libranza,Consumo,Empleados consumo,C,Sí,2,67,C,Con libranza,,Sí
+146945,1469,Créditos a empleados - consumo - Categoría D riesgo significativo,Riesgo,Consumo con libranza,Consumo,Empleados consumo,D,Sí,2,68,D,Con libranza,,Sí
+146950,1469,Créditos a empleados - consumo - Categoría E riesgo de incobrabilidad,Riesgo,Consumo con libranza,Consumo,Empleados consumo,E,Sí,2,69,E,Con libranza,,Sí
+840505,8405,Capital vivienda - vigente y hasta 60 días de mora,Mora,Vivienda,Vivienda,Vivienda,1. Hasta 60,No,1,70,,,,No
+840510,8405,Capital vivienda - de 61 a 150 días de mora,Mora,Vivienda,Vivienda,Vivienda,2. De 61 a 150,Sí,1,71,,,,No
+840515,8405,Capital vivienda - de 151 a 360 días de mora,Mora,Vivienda,Vivienda,Vivienda,3. De 151 a 360,Sí,1,72,,,,No
+840520,8405,Capital vivienda - de 361 a 540 días de mora,Mora,Vivienda,Vivienda,Vivienda,4. De 361 a 540,Sí,1,73,,,,No
+840525,8405,Capital vivienda - de 541 o más días de mora,Mora,Vivienda,Vivienda,Vivienda,5. De 541 o más,Sí,1,74,,,,No
+841005,8410,Capital consumo con libranza - vigente y hasta 30 días de mora,Mora,Consumo con libranza,Consumo,Consumo con libranza,1. Hasta 30,No,2,75,,Con libranza,,No
+841010,8410,Capital consumo con libranza - de 31 a 60 días de mora,Mora,Consumo con libranza,Consumo,Consumo con libranza,2. De 31 a 60,Sí,2,76,,Con libranza,,No
+841015,8410,Capital consumo con libranza - de 61 a 90 días de mora,Mora,Consumo con libranza,Consumo,Consumo con libranza,3. De 61 a 90,Sí,2,77,,Con libranza,,No
+841020,8410,Capital consumo con libranza - de 91 a 180 días de mora,Mora,Consumo con libranza,Consumo,Consumo con libranza,4. De 91 a 180,Sí,2,78,,Con libranza,,No
+841025,8410,Capital consumo con libranza - de 181 o más días de mora,Mora,Consumo con libranza,Consumo,Consumo con libranza,5. De 181 o más,Sí,2,79,,Con libranza,,No
+841505,8415,Capital consumo sin libranza - vigente y hasta 30 días de mora,Mora,Consumo sin libranza,Consumo,Consumo sin libranza,1. Hasta 30,No,2,80,,Sin libranza,,No
+841510,8415,Capital consumo sin libranza - de 31 a 60 días de mora,Mora,Consumo sin libranza,Consumo,Consumo sin libranza,2. De 31 a 60,Sí,2,81,,Sin libranza,,No
+841515,8415,Capital consumo sin libranza - de 61 a 90 días de mora,Mora,Consumo sin libranza,Consumo,Consumo sin libranza,3. De 61 a 90,Sí,2,82,,Sin libranza,,No
+841520,8415,Capital consumo sin libranza - de 91 a 180 días de mora,Mora,Consumo sin libranza,Consumo,Consumo sin libranza,4. De 91 a 180,Sí,2,83,,Sin libranza,,No
+841525,8415,Capital consumo sin libranza - de 181 o más días de mora,Mora,Consumo sin libranza,Consumo,Consumo sin libranza,5. De 181 o más,Sí,2,84,,Sin libranza,,No
+842005,8420,Capital microcrédito y productivo - vigente y hasta 30 días de mora,Mora,Microcrédito,Microcrédito,Microcrédito y productivo,1. Hasta 30,No,3,85,,,,No
+842010,8420,Capital microcrédito y productivo - de 31 a 60 días de mora,Mora,Microcrédito,Microcrédito,Microcrédito y productivo,2. De 31 a 60,Sí,3,86,,,,No
+842015,8420,Capital microcrédito y productivo - de 61 a 90 días de mora,Mora,Microcrédito,Microcrédito,Microcrédito y productivo,3. De 61 a 90,Sí,3,87,,,,No
+842020,8420,Capital microcrédito y productivo - de 91 a 120 días de mora,Mora,Microcrédito,Microcrédito,Microcrédito y productivo,4. De 91 a 120,Sí,3,88,,,,No
+842025,8420,Capital microcrédito y productivo - de 121 o más días de mora,Mora,Microcrédito,Microcrédito,Microcrédito y productivo,5. De 121 o más,Sí,3,89,,,,No
+842505,8425,Capital comercial - vigente y hasta 30 días de mora,Mora,Comercial,Comercial,Comercial,1. Hasta 30,No,4,90,,,,No
+842510,8425,Capital comercial - de 31 a 90 días de mora,Mora,Comercial,Comercial,Comercial,2. De 31 a 90,Sí,4,91,,,,No
+842515,8425,Capital comercial - de 91 a 120 días de mora,Mora,Comercial,Comercial,Comercial,3. De 91 a 120,Sí,4,92,,,,No
+842520,8425,Capital comercial - de 121 a 150 días de mora,Mora,Comercial,Comercial,Comercial,4. De 121 a 150,Sí,4,93,,,,No
+842525,8425,Capital comercial - de 151 o más días de mora,Mora,Comercial,Comercial,Comercial,5. De 151 o más,Sí,4,94,,,,No
+140805,1408,Deterioro créditos de vivienda - Categoría A riesgo normal,Deterioro,Vivienda,Vivienda,Vivienda,A,,1,95,A,,,No
+140810,1408,Deterioro créditos de vivienda - Categoría B riesgo aceptable,Deterioro,Vivienda,Vivienda,Vivienda,B,,1,96,B,,,No
+140815,1408,Deterioro créditos de vivienda - Categoría C riesgo apreciable,Deterioro,Vivienda,Vivienda,Vivienda,C,,1,97,C,,,No
+140820,1408,Deterioro créditos de vivienda - Categoría D riesgo significativo,Deterioro,Vivienda,Vivienda,Vivienda,D,,1,98,D,,,No
+140825,1408,Deterioro créditos de vivienda - Categoría E riesgo de incobrabilidad,Deterioro,Vivienda,Vivienda,Vivienda,E,,1,99,E,,,No
+144510,1445,Deterioro créditos de consumo - Categoría A riesgo normal,Deterioro,,Consumo,Consumo,A,,2,100,A,,,No
+144520,1445,Deterioro créditos de consumo - Categoría B riesgo aceptable,Deterioro,,Consumo,Consumo,B,,2,101,B,,,No
+144530,1445,Deterioro créditos de consumo - Categoría C riesgo apreciable,Deterioro,,Consumo,Consumo,C,,2,102,C,,,No
+144540,1445,Deterioro créditos de consumo - Categoría D riesgo significativo,Deterioro,,Consumo,Consumo,D,,2,103,D,,,No
+144550,1445,Deterioro créditos de consumo - Categoría E riesgo de incobrabilidad,Deterioro,,Consumo,Consumo,E,,2,104,E,,,No
+144505,1445,Deterioro créditos de consumo - Categoría A riesgo normal,Deterioro,,Consumo,Consumo,A,,2,105,A,,,No
+144515,1445,Deterioro créditos de consumo - Categoría B riesgo aceptable,Deterioro,,Consumo,Consumo,B,,2,106,B,,,No
+144525,1445,Deterioro créditos de consumo - Categoría C riesgo apreciable,Deterioro,,Consumo,Consumo,C,,2,107,C,,,No
+144535,1445,Deterioro créditos de consumo - Categoría D riesgo significativo,Deterioro,,Consumo,Consumo,D,,2,108,D,,,No
+144545,1445,Deterioro créditos de consumo - Categoría E riesgo de incobrabilidad,Deterioro,,Consumo,Consumo,E,,2,109,E,,,No
+145105,1451,Deterioro microcrédito inmobiliario - Categoría A riesgo normal,Deterioro,Microcrédito,Microcrédito,Microcrédito inmobiliario,A,,3,110,A,,,No
+145110,1451,Deterioro microcrédito inmobiliario - Categoría B riesgo aceptable,Deterioro,Microcrédito,Microcrédito,Microcrédito inmobiliario,B,,3,111,B,,,No
+145115,1451,Deterioro microcrédito inmobiliario - Categoría C riesgo apreciable,Deterioro,Microcrédito,Microcrédito,Microcrédito inmobiliario,C,,3,112,C,,,No
+145120,1451,Deterioro microcrédito inmobiliario - Categoría D riesgo significativo,Deterioro,Microcrédito,Microcrédito,Microcrédito inmobiliario,D,,3,113,D,,,No
+145125,1451,Deterioro microcrédito inmobiliario - Categoría E riesgo de incobrabilidad,Deterioro,Microcrédito,Microcrédito,Microcrédito inmobiliario,E,,3,114,E,,,No
+145810,1458,Deterioro microcrédito empresarial - Categoría A riesgo normal,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,A,,3,115,A,,,No
+145820,1458,Deterioro microcrédito empresarial - Categoría B riesgo aceptable,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,B,,3,116,B,,,No
+145830,1458,Deterioro microcrédito empresarial - Categoría C riesgo apreciable,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,C,,3,117,C,,,No
+145840,1458,Deterioro microcrédito empresarial - Categoría D riesgo significativo,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,D,,3,118,D,,,No
+145850,1458,Deterioro microcrédito empresarial - Categoría E riesgo de incobrabilidad,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,E,,3,119,E,,,No
+145805,1458,Deterioro microcrédito empresarial - Categoría A riesgo normal,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,A,,3,120,A,,,No
+145815,1458,Deterioro microcrédito empresarial - Categoría B riesgo aceptable,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,B,,3,121,B,,,No
+145825,1458,Deterioro microcrédito empresarial - Categoría C riesgo apreciable,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,C,,3,122,C,,,No
+145835,1458,Deterioro microcrédito empresarial - Categoría D riesgo significativo,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,D,,3,123,D,,,No
+145845,1458,Deterioro microcrédito empresarial - Categoría E riesgo de incobrabilidad,Deterioro,Microcrédito,Microcrédito,Microcrédito empresarial,E,,3,124,E,,,No
+147905,1479,Deterioro créditos productivos - Categoría A riesgo normal,Deterioro,Microcrédito,Microcrédito,Productivo,A,,3,125,A,,,No
+147910,1479,Deterioro créditos productivos - Categoría B riesgo aceptable,Deterioro,Microcrédito,Microcrédito,Productivo,B,,3,126,B,,,No
+147915,1479,Deterioro créditos productivos - Categoría C riesgo apreciable,Deterioro,Microcrédito,Microcrédito,Productivo,C,,3,127,C,,,No
+147920,1479,Deterioro créditos productivos - Categoría D riesgo significativo,Deterioro,Microcrédito,Microcrédito,Productivo,D,,3,128,D,,,No
+147925,1479,Deterioro créditos productivos - Categoría E riesgo de incobrabilidad,Deterioro,Microcrédito,Microcrédito,Productivo,E,,3,129,E,,,No
+146510,1465,Deterioro créditos comerciales - Categoría A riesgo normal,Deterioro,Comercial,Comercial,Comercial,A,,4,130,A,,,No
+146520,1465,Deterioro créditos comerciales - Categoría B riesgo aceptable,Deterioro,Comercial,Comercial,Comercial,B,,4,131,B,,,No
+146530,1465,Deterioro créditos comerciales - Categoría C riesgo apreciable,Deterioro,Comercial,Comercial,Comercial,C,,4,132,C,,,No
+146540,1465,Deterioro créditos comerciales - Categoría D riesgo significativo,Deterioro,Comercial,Comercial,Comercial,D,,4,133,D,,,No
+146550,1465,Deterioro créditos comerciales - Categoría E riesgo de incobrabilidad,Deterioro,Comercial,Comercial,Comercial,E,,4,134,E,,,No
+146505,1465,Deterioro créditos comerciales - Categoría A riesgo normal,Deterioro,Comercial,Comercial,Comercial,A,,4,135,A,,,No
+146515,1465,Deterioro créditos comerciales - Categoría B riesgo aceptable,Deterioro,Comercial,Comercial,Comercial,B,,4,136,B,,,No
+146525,1465,Deterioro créditos comerciales - Categoría C riesgo apreciable,Deterioro,Comercial,Comercial,Comercial,C,,4,137,C,,,No
+146535,1465,Deterioro créditos comerciales - Categoría D riesgo significativo,Deterioro,Comercial,Comercial,Comercial,D,,4,138,D,,,No
+146545,1465,Deterioro créditos comerciales - Categoría E riesgo de incobrabilidad,Deterioro,Comercial,Comercial,Comercial,E,,4,139,E,,,No
+147105,1471,Deterioro créditos a empleados - vivienda - Categoría A riesgo normal,Deterioro,Vivienda,Vivienda,Empleados vivienda,A,,1,140,A,,,Sí
+147110,1471,Deterioro créditos a empleados - vivienda - Categoría B riesgo aceptable,Deterioro,Vivienda,Vivienda,Empleados vivienda,B,,1,141,B,,,Sí
+147115,1471,Deterioro créditos a empleados - vivienda - Categoría C riesgo apreciable,Deterioro,Vivienda,Vivienda,Empleados vivienda,C,,1,142,C,,,Sí
+147120,1471,Deterioro créditos a empleados - vivienda - Categoría D riesgo significativo,Deterioro,Vivienda,Vivienda,Empleados vivienda,D,,1,143,D,,,Sí
+147125,1471,Deterioro créditos a empleados - vivienda - Categoría E riesgo de incobrabilidad,Deterioro,Vivienda,Vivienda,Empleados vivienda,E,,1,144,E,,,Sí
+147130,1471,Deterioro créditos a empleados - consumo - Categoría A riesgo normal,Deterioro,,Consumo,Empleados consumo,A,,2,145,A,,,Sí
+147135,1471,Deterioro créditos a empleados - consumo - Categoría B riesgo aceptable,Deterioro,,Consumo,Empleados consumo,B,,2,146,B,,,Sí
+147140,1471,Deterioro créditos a empleados - consumo - Categoría C riesgo apreciable,Deterioro,,Consumo,Empleados consumo,C,,2,147,C,,,Sí
+147145,1471,Deterioro créditos a empleados - consumo - Categoría D riesgo significativo,Deterioro,,Consumo,Empleados consumo,D,,2,148,D,,,Sí
+147150,1471,Deterioro créditos a empleados - consumo - Categoría E riesgo de incobrabilidad,Deterioro,,Consumo,Empleados consumo,E,,2,149,E,,,Sí
+146805,1468,Deterioro general de cartera de créditos,Deterioro general,,,Deterioro general,,,,150,,,,No
+146810,1468,Deterioro general adicional de cartera de créditos,Deterioro general,,,Deterioro general,,,,151,,,,No
