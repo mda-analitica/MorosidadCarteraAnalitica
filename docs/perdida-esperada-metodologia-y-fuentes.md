@@ -335,3 +335,29 @@ Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento)
 
 ### 11.2 Cuenta 3610
 Criterio por entidad (parámetro en `dim_entidad.csv`) y cálculo de los dos escenarios. Ver 9.11.
+
+---
+
+## 12. Cálculo del VEA de Cooprudea al 31‑ago‑2022
+
+Script: `scripts/perdida-esperada/calcular_vea.py`. Resultado por crédito: `datos/perdida-esperada/cooprudea/vea_credito.csv`.
+
+### 12.1 Fórmula
+`VEA = capital + intereses + otros saldos − aportes prorrateados − ahorro permanente`, con un tope mínimo de 0 por crédito.
+- **Intereses:** no entran los causados y provisionados al 100 % por alivios (documento técnico, punto 17). Se detectan con `ModificacionesAlCredito = 5` y `DeterioroInteres ≥ SaldoIntereses`: 59 créditos.
+- **Aportes:** el aporte total del deudor se reparte entre todos sus créditos según el saldo de capital. El campo `AportesSociales` del 9027 ya viene así (diferencia con el recálculo: ~0 %).
+- **Tope:** si los aportes cubren el 100 % o más de la exposición, el VEA es 0 y el deterioro es 0 (punto 16). Pasa en 772 créditos.
+- **Ahorro permanente:** parámetro por entidad; Cooprudea no tiene.
+
+### 12.2 Condiciones para restar aportes
+1. No registrar pérdidas del ejercicio (3510) ni acumuladas (3910) al corte del mes anterior.
+2. Cuenta 3610 (decisión pendiente): dos escenarios.
+3. En CAC, multiactivas con sección de ahorro y crédito y fondos plenos: la solvencia no debe estar respaldada en más del 80 % por capital mínimo no reducible (Anexo 1, numeral 5.1). **Supuesto actual: no supera el 80 %** (`dim_entidad.capital_minimo_no_reducible_supera_80 = No`). Hay que confirmarlo con Cooprudea.
+
+### 12.3 Escenarios de la cuenta 3610 (31‑ago‑2022, millones de pesos)
+| Escenario | Aportes se restan | VEA total |
+|---|---|---|
+| `3610_cuenta` (lectura literal) | No | 186.216 |
+| `3610_no_cuenta` (lectura económica) | Sí | 160.403 |
+
+Los aportes prorrateados suman 29.575; solo se restan 25.813, porque en 771 créditos los aportes superan la exposición y se topan en 0. El criterio queda en `dim_entidad.criterio_3610` (hoy `pendiente`).
