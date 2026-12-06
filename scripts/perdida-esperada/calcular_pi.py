@@ -15,8 +15,8 @@ Criterios adoptados (ver docs/perdida-esperada-metodologia-y-fuentes.md, secció
   sus créditos de la modalidad en cada corte.
 - Ventanas de 3, 12, 24 y 36 cortes contados hasta el corte de cálculo, inclusive.
   Deudores con menos historia: se usa la que tengan.
-- Modelo según la línea de la tabla de cuentas (dim_cuenta.csv): consumo con libranza
-  (incluye consumo a empleados), consumo sin libranza y comercial persona natural.
+- Modelo según la línea de la tabla de cuentas (dim_cuenta.csv): consumo con libranza,
+  consumo sin libranza y comercial persona natural. Empleados (1469) fuera de la PE (5.4.2).
 - EA en tres escenarios: aproximación (aportes > 0), todos activos, todos inactivos.
 - Calificación final = máximo entre modelo y altura de mora; después arrastre por deudor y
   modalidad (incluye la alineación entre consumo con y sin libranza).
@@ -54,8 +54,11 @@ def modelo_de(cuenta, tipo_iden):
     """Modelo de referencia que aplica a una cuenta; None si la cuenta no usa modelo."""
     if not cuenta or cuenta["tipo"] != "Riesgo":
         return None
-    # La línea de la tabla de cuentas define el modelo; los créditos de consumo a
-    # empleados (146930-146950) van en la línea "Consumo con libranza".
+    # Créditos a empleados (1469): se califican por altura de mora y no entran a la PE
+    # (CBCF Tít. IV Cap. II, numeral 5.4.2, último párrafo).
+    if cuenta["es_empleado"] == "Sí":
+        return None
+    # La línea de la tabla de cuentas define el modelo.
     if cuenta["linea"] in ("Consumo con libranza", "Consumo sin libranza"):
         return cuenta["linea"]
     if cuenta["linea"] == "Comercial" and tipo_iden != "N":

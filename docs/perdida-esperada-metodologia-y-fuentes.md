@@ -287,7 +287,7 @@ Script: `scripts/perdida-esperada/calcular_pi.py`. Resultado por crédito: `dato
 | `MORA3660` | Mora ≥ 60 en 36 meses y mora = 0 en los últimos 24 | Texto del Anexo 2 de enero de 2025 |
 | Unidad del puntaje | Deudor y modalidad (consumo o comercial), con la mora máxima de sus créditos en cada corte | Anexo 2: "características particulares de cada deudor" |
 | Deudores nuevos | Ventanas con la historia disponible | Documento técnico, numeral 3.2, punto 3 |
-| Modelo por cuenta | Columna `linea` de la tabla de cuentas (`dim_cuenta.csv`, 152 renglones entregados por el usuario: riesgo, mora 84xx y deterioro) | 1411/1441 consumo con libranza; 1412/1442 sin libranza; consumo a empleados (146930‑146950) en la línea consumo con libranza |
+| Modelo por cuenta | Columna `linea` de la tabla de cuentas (`dim_cuenta.csv`, 152 renglones entregados por el usuario: riesgo, mora 84xx y deterioro) | 1411/1441 consumo con libranza; 1412/1442 sin libranza. Los créditos a empleados (1469) quedan fuera aunque la tabla los ubique en la línea consumo con libranza |
 | `EA` | Tres escenarios: aportes > 0, todos activos, todos inactivos | Sin formato 9999 |
 | `FE`, `VALCUOTA`, `FONDPLAZO` | 0 | Solo fondos de empleados |
 | Una sola cuota | Periodicidad de capital ≥ plazo, o periodicidad reportada = 1 (convención de Cooprudea para "Pago único"); se excluyen cupos rotativos y tarjetas | Heurística a validar con cada cooperativa |
@@ -295,23 +295,22 @@ Script: `scripts/perdida-esperada/calcular_pi.py`. Resultado por crédito: `dato
 | Calificación final | Máximo entre modelo y altura de mora (Anexo 1, numeral 1); luego arrastre por deudor y modalidad, que incluye la alineación entre consumo con y sin libranza | Sin calificación por evaluación. Sin la excepción de arrastre por aportes (depende de la decisión de la cuenta 3610) |
 | Reestructurados | Solo se marcan (24 créditos) | Falta la regla de escalonamiento del numeral 5.2.3.1 |
 | Tabla de PI | Multiactiva con ahorro y crédito | Tipo de entidad según Supersolidaria |
-| Fuera del modelo | Vivienda (incluye empleados vivienda), comercial persona jurídica, microcrédito | Se tratan con el Anexo 1 |
+| Fuera del modelo | Empleados (1469, 105 créditos), vivienda, comercial persona jurídica, microcrédito | Se tratan con el Anexo 1. Empleados: CBCF Tít. IV Cap. II, numeral 5.4.2, último párrafo: se califican y deterioran por el Anexo 1, numerales 1 y 4, "sin incluir esta cartera en el cálculo de la pérdida esperada". Un empleado con crédito en otra cuenta no se identifica sin una lista de empleados |
 
-### 10.2 Resultados (6.746 créditos con modelo de 7.260)
-Consumo sin libranza 5.303, consumo con libranza 1.441 (1.360 de asociados y 81 de empleados), comercial persona natural 2. Incumplidos: 157. Historia menor a 36 meses: 1.679 créditos.
+### 10.2 Resultados (6.665 créditos con modelo de 7.260)
+Consumo sin libranza 5.303, consumo con libranza 1.360, comercial persona natural 2. Incumplidos: 143 (154 con arrastre). Historia menor a 36 meses: 1.679 créditos.
 
 PI ponderada por saldo de capital, por escenario de `EA`:
 
 | Modelo | Aportes > 0 | Todos activos | Todos inactivos |
 |---|---|---|---|
-| Consumo con libranza | 0,77 % | 0,70 % | 1,25 % |
+| Consumo con libranza | 0,62 % | 0,59 % | 1,12 % |
 | Consumo sin libranza | 4,62 % | 4,53 % | 6,17 % |
 | Comercial persona natural (2 créditos, incumplidos) | 100 % | 100 % | 100 % |
 
-Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento): consumo con libranza 1.402/15/11/1/7/5; consumo sin libranza 4.863/137/109/24/20/150.
+Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento): consumo con libranza 1.330/14/10/1/3/2; consumo sin libranza 4.863/137/109/24/20/150.
 
 ### 10.3 Revisión de coherencia
-- Los 81 créditos de consumo a empleados quedan 72 en A, 1 en B, 1 en C, 4 en E y 3 en incumplimiento.
 - El modelo empeora la calificación por mora en 296 créditos de asociados: es el efecto esperado de la historia de mora.
 - Contra la categoría contable que reportó Cooprudea (sufijo de la cuenta): de los 6.381 créditos que reportó en A, 6.173 siguen en A; 208 suben, sobre todo por arrastre o historia de mora. 20 créditos reportados en B o C quedan en A (la cooperativa pudo aplicar evaluación o arrastre propio). 9 créditos reportados en D o E quedan en C con mora ≤ 90 días (posible una sola cuota o reestructuración no detectada).
 - `EA` mueve la PI de consumo sin libranza entre 4,5 % y 6,2 %: **el formato 9999 (asociados activos e inactivos) debe pedirse a cada cliente**.
@@ -320,6 +319,7 @@ Calificación final, escenario aportes > 0 (créditos, A/B/C/D/E/Incumplimiento)
 1. Formato 9027 mensual de los últimos 36 meses.
 2. **Formato 9999 o una tabla con los asociados activos e inactivos al corte** (variable `EA`).
 3. Confirmación de que su plan de cuentas sigue la tabla de cuentas estándar (`dim_cuenta.csv`); si usa cuentas propias, su equivalencia.
+   Además, una lista de los empleados con crédito, para identificar los que no estén en la cuenta 1469 (quedan fuera de la PE).
 4. Balance del mes anterior al corte (cuentas 3510, 3610 y 3910) para la regla de aportes.
 5. Cuentas de ahorro permanente, si las tiene.
 
@@ -366,7 +366,7 @@ Los aportes prorrateados suman 29.575; solo se restan 25.813, porque en 771 cré
 
 ## 13. PDI y pérdida esperada de Cooprudea al 31‑ago‑2022
 
-Script: `scripts/perdida-esperada/calcular_pe.py`. Resultado por crédito: `datos/perdida-esperada/cooprudea/pe_credito.csv` (6.746 créditos con modelo de referencia; vivienda, comercial persona jurídica y microcrédito quedan por fuera).
+Script: `scripts/perdida-esperada/calcular_pe.py`. Resultado por crédito: `datos/perdida-esperada/cooprudea/pe_credito.csv` (6.665 créditos con modelo de referencia; empleados, vivienda, comercial persona jurídica y microcrédito quedan por fuera).
 
 ### 13.1 Criterios de la PDI
 - Garantía al 100 % de su valor: la parte del VEA cubierta (mínimo entre VEA y valor de la garantía) usa la PDI de su clase; el resto usa "sin garantía".
@@ -378,8 +378,8 @@ Script: `scripts/perdida-esperada/calcular_pe.py`. Resultado por crédito: `dato
 ### 13.2 Resultados (millones de pesos)
 | VEA | PE con `EA` aportes > 0 | PE todos activos | PE todos inactivos |
 |---|---|---|---|
-| `3610_cuenta` (VEA 133.115) | 3.069 | 3.017 | 3.890 |
-| `3610_no_cuenta` (VEA 110.233) | 2.766 | 2.714 | 3.467 |
+| `3610_cuenta` (VEA 130.985) | 3.037 | 2.991 | 3.855 |
+| `3610_no_cuenta` (VEA 108.113) | 2.733 | 2.687 | 3.433 |
 
 PDI ponderada por VEA: 45,7 % en ambos escenarios.
 
@@ -387,14 +387,14 @@ Por calificación final (escenario aportes > 0, `3610_cuenta`):
 
 | Calificación | Créditos | VEA | PE | Deterioro de capital registrado por Cooprudea |
 |---|---|---|---|---|
-| A | 6.265 | 125.051 | 844 | 26 |
-| B | 152 | 2.543 | 88 | 48 |
-| C | 120 | 2.405 | 203 | 111 |
+| A | 6.193 | 123.062 | 841 | 26 |
+| B | 151 | 2.531 | 87 | 48 |
+| C | 119 | 2.378 | 203 | 110 |
 | D | 25 | 203 | 36 | 2 |
-| E | 27 | 322 | 57 | 10 |
-| Incumplimiento | 157 | 2.591 | 1.841 | 1.662 |
+| E | 23 | 258 | 50 | 10 |
+| Incumplimiento | 154 | 2.553 | 1.819 | 1.649 |
 
 ### 13.3 Lectura
-- En incumplimiento la PE (1.841) y el deterioro registrado (1.662 de capital, más 627 de intereses en toda la cartera modelada) son del mismo orden: el modelo coincide con lo que Cooprudea provisiona sobre la cartera mala.
+- En incumplimiento la PE (1.819) y el deterioro registrado (1.649 de capital, más 622 de intereses en toda la cartera modelada) son del mismo orden: el modelo coincide con lo que Cooprudea provisiona sobre la cartera mala.
 - La diferencia grande está en la cartera A: PE de 844 frente a 26 provisionados. Es el componente de pérdida esperada de la cartera sana, cercano al 0,7 % del VEA.
 - El deterioro registrado incluye el deterioro individual de la norma anterior (porcentajes por categoría), no una PE; la comparación es referencial.
