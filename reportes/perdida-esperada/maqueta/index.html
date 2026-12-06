@@ -7,18 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: lienzo tipo Power BI, banda de selectores arriba, pestañas de página, cuadrícula de visuales */
+/* Layout: lienzo tipo Power BI, banda de selectores arriba, pestañas de página, cuadrícula de visuales, ficha de crédito encima */
 :root{
   --bg:#eef1f4; --panel:#ffffff; --ink:#1c2a35; --muted:#5d6e7c; --line:#d9e0e6;
   --accent:#0b6b73; --accent-soft:#d8eef0;
   --cA:#2f8f5b; --cB:#8da63c; --cC:#e0a82e; --cD:#d9742c; --cE:#c2412d; --cI:#7a1f2b;
-  --ref:#8a98a5;
+  --ref:#8a98a5; --warn:#fff4d6;
   --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12191f; --panel:#1b252d; --ink:#e6edf2; --muted:#93a4b2; --line:#2c3944; --accent:#4bb6bf; --accent-soft:#17383c; --ref:#6f8191; color-scheme:dark;}}
+  --bg:#12191f; --panel:#1b252d; --ink:#e6edf2; --muted:#93a4b2; --line:#2c3944; --accent:#4bb6bf; --accent-soft:#17383c; --ref:#6f8191; --warn:#3a3217; color-scheme:dark;}}
 :root[data-theme="dark"]{
-  --bg:#12191f; --panel:#1b252d; --ink:#e6edf2; --muted:#93a4b2; --line:#2c3944; --accent:#4bb6bf; --accent-soft:#17383c; --ref:#6f8191; color-scheme:dark;}
+  --bg:#12191f; --panel:#1b252d; --ink:#e6edf2; --muted:#93a4b2; --line:#2c3944; --accent:#4bb6bf; --accent-soft:#17383c; --ref:#6f8191; --warn:#3a3217; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.4}
@@ -33,15 +33,17 @@ h1{font-size:20px;font-weight:600;margin:0}
 .seg button{font:inherit;font-size:12.5px;padding:6px 10px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.seg button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.seg.small button{font-size:12px;padding:4px 9px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .banner{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
 .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.tabs button{font:inherit;font-size:13px;padding:8px 14px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button{font:inherit;font-size:13px;padding:8px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
-.card h3{font-size:12.5px;font-weight:600;margin:0 0 10px;color:var(--ink)}
+.card h3{font-size:12.5px;font-weight:600;margin:0 0 10px;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .card .note{font-size:11.5px;color:var(--muted);margin-top:8px}
+.card.help{background:var(--warn)}
 .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 @media (max-width:900px){.c2,.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 6}}
 @media (max-width:560px){.c2,.c3,.c4,.c5,.c6,.c7,.c8,.c12{grid-column:span 12}.wrap{padding:12px 16px}}
@@ -53,6 +55,7 @@ th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);font-
 th{font-weight:500;color:var(--muted);font-size:11.5px}
 th:first-child,td:first-child{text-align:left}
 tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--accent-soft)}
 .scroll{overflow-x:auto}
 .mono{font-family:var(--mono)}
 .chip{display:inline-block;min-width:22px;text-align:center;padding:1px 7px;border-radius:10px;color:#fff;font-size:11.5px;font-weight:600}
@@ -65,8 +68,22 @@ svg .v{fill:var(--ink);font-family:var(--mono);font-size:11px}
 .sens td.sel{background:var(--accent-soft);outline:2px solid var(--accent);outline-offset:-2px}
 .sens td{font-family:var(--mono);font-size:15px}
 ul.plain{margin:0;padding-left:18px}ul.plain li{margin:4px 0}
-.tag{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:6px}
+.tag{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:6px;font-weight:500}
 .foot{color:var(--muted);font-size:11.5px;margin-top:14px}
+input[type=search],select{font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px;font-size:12px;color:var(--muted)}
+.pager button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+.up{color:var(--cE)}.down{color:var(--cA)}
+#modal{position:fixed;inset:0;background:rgba(10,20,28,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:10}
+#modal.on{display:flex}
+.sheet{background:var(--bg);border-radius:10px;max-width:980px;width:100%;padding:16px;border:1px solid var(--line)}
+.sheet .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.sheet .hd h2{font-size:16px;margin:0}
+.sheet button.x{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}
+.sheet td,.sheet th{white-space:normal}.sheet td:last-child,.sheet th:last-child{text-align:right;min-width:90px}
+.eq{font-family:var(--mono);font-size:12.5px;background:var(--accent-soft);padding:8px 10px;border-radius:6px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -77,8 +94,8 @@ ul.plain{margin:0;padding-left:18px}ul.plain li{margin:4px 0}
       <div class="sub">Maqueta del reporte de Power BI · corte 31‑ago‑2022 · cifras en millones de pesos · identificadores de deudor anonimizados</div>
     </div>
     <div class="slicers" role="group" aria-label="Selectores del reporte">
-      <div class="slicer"><span>Cuenta 3610</span><div class="seg" id="s-3610"></div></div>
-      <div class="slicer"><span>Asociado activo (EA)</span><div class="seg" id="s-ea"></div></div>
+      <div class="slicer"><span title="Decisión pendiente: si la cuenta 3610 (pérdidas por adopción de NIIF, $248 millones) cuenta como pérdida acumulada. Si cuenta, la norma no deja restar los aportes del valor expuesto.">Cuenta 3610 (pérdidas NIIF)</span><div class="seg" id="s-3610"></div></div>
+      <div class="slicer"><span title="Variable del modelo de PI. Sin el formato 9999 se simulan tres casos.">Asociado activo (EA)</span><div class="seg" id="s-ea"></div></div>
       <div class="slicer"><span>Modelo</span><div class="seg" id="s-modelo"></div></div>
     </div>
   </div>
@@ -87,28 +104,32 @@ ul.plain{margin:0;padding-left:18px}ul.plain li{margin:4px 0}
   <main id="page"></main>
   <div class="foot">Maqueta con los números reales calculados por <span class="mono">calcular_pi.py</span>, <span class="mono">calcular_vea.py</span> y <span class="mono">calcular_pe.py</span>. Los selectores cambian los números igual que lo harán en Power BI.</div>
 </div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Ficha del crédito"></div>
 <script>
 const CAL=['A','B','C','D','E','Inc'];
 const CAL_NAME={A:'A',B:'B',C:'C',D:'D',E:'E',Inc:'Incumplimiento'};
 const CAL_COL={A:'var(--cA)',B:'var(--cB)',C:'var(--cC)',D:'var(--cD)',E:'var(--cE)',Inc:'var(--cI)'};
-const S3610=[['3610_cuenta','Cuenta (no resta aportes)'],['3610_no_cuenta','No cuenta (resta aportes)']];
+const S3610=[['3610_cuenta','Es pérdida · sin restar aportes'],['3610_no_cuenta','Es ajuste NIIF · restando aportes']];
+const S3610_LARGO={'3610_cuenta':'la 3610 cuenta como pérdida acumulada (no se restan aportes)','3610_no_cuenta':'la 3610 es solo un ajuste NIIF (se restan aportes)'};
 const EAS=[['aprox_aportes','Aportes > 0'],['todos_activos','Todos activos'],['todos_inactivos','Todos inactivos']];
 const MODELOS=[['todos','Todos'],['Consumo con libranza','Consumo con libranza'],['Consumo sin libranza','Consumo sin libranza'],['Comercial persona natural','Comercial PN']];
 const GAR={'1':'No idónea','2':'Hipotecaria','3':'Prendaria','10':'Depósitos','15':'Sin garantía'};
 const RANGOS=['0','1-30','31-60','61-90','91-180','>180'];
-const PAGES=[['resumen','Resumen'],['cartera','Cartera y calificación'],['pi','PI'],['vea','VEA y PDI'],['pe','PE vs deterioro'],['sens','Sensibilidad'],['det','Detalle'],['notas','Notas']];
-const st={s:'3610_cuenta',ea:'aprox_aportes',m:'todos',p:'resumen'};
-let DATA;
+const PAGES=[['resumen','Resumen'],['cartera','Cartera'],['calif','Calificación'],['pi','PI'],['vea','VEA y PDI'],['pe','PE vs deterioro'],['dec','Decisiones'],['sens','Sensibilidad'],['det','Detalle'],['notas','Notas']];
+const st={s:'3610_cuenta',ea:'aprox_aportes',m:'todos',p:'resumen',paso:'final',hm:'n',q:'',cf:'todos',pg:0};
+let DATA,D=[];
 const fm=(x,d=0)=>(x/1e6).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fp=(x,d=1)=>(x*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
 const fn=x=>x.toLocaleString('es-CO');
 const sum=(r,k)=>r.reduce((a,x)=>a+(x[k]||0),0);
 const rowsF=()=>DATA.cube.filter(x=>x.ea===st.ea&&(st.m==='todos'||x.modelo===st.m));
+const dF=()=>D.filter(x=>st.m==='todos'||x.modelo===st.m);
 function by(rows,key){const m={};rows.forEach(r=>{(m[r[key]]=m[r[key]]||[]).push(r)});return m}
 function tot(rows,s){const v=sum(rows,'vea_'+s);return{n:sum(rows,'n'),saldo:sum(rows,'saldo'),vea:v,pe:sum(rows,'pe_'+s),pi:v?sum(rows,'pivea_'+s)/v:0,pdi:v?sum(rows,'pdivea_'+s)/v:0,det:sum(rows,'det_cap'),detI:sum(rows,'det_int'),bruta:sum(rows,'bruta'),apU:sum(rows,'aport_usado')}}
-function seg(id,opts,key){const el=document.getElementById(id);el.innerHTML='';opts.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.type='button';b.setAttribute('aria-pressed',st[key]===v);b.onclick=()=>{st[key]=v;render()};el.appendChild(b)})}
+function seg(id,opts,key){const el=document.getElementById(id);el.innerHTML='';opts.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.type='button';b.setAttribute('aria-pressed',st[key]===v);b.onclick=()=>{st[key]=v;st.pg=0;render()};el.appendChild(b)})}
 function kpi(l,v,u,c='c2'){return `<div class="card kpi ${c}"><div class="lab">${l}</div><div class="val">${v}</div><div class="unit">${u}</div></div>`}
 function chip(c){return `<span class="chip" style="background:${CAL_COL[c]}">${c==='Inc'?'Inc.':c}</span>`}
+function toggle(key,opts,extra=''){return `<span class="seg small" role="group">${opts.map(([v,l])=>`<button type="button" aria-pressed="${st[key]===v}" data-t="${key}|${v}">${l}</button>`).join('')}</span>${extra}`}
 /* gráfico de columnas: cats=[{k,label,color}], series=[{name,color,vals:{k:v}}] */
 function cols(cats,series,o={}){
   const W=o.w||520,H=o.h||230,pl=58,pr=8,pt=14,pb=26,iw=W-pl-pr,ih=H-pt-pb;
@@ -131,34 +152,61 @@ function donut(items){
     const p=(a,rad)=>`${cx+rad*Math.cos(a)} ${cy+rad*Math.sin(a)}`;
     g+=`<path d="M${p(a0,R)} A${R} ${R} 0 ${l} 1 ${p(a1-0.0001,R)} L${p(a1-0.0001,r)} A${r} ${r} 0 ${l} 0 ${p(a0,r)}Z" fill="${x.c}"/>`;a0=a1});
   return `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 160 160" width="150" role="img" aria-label="composición">${g}<text x="80" y="84" text-anchor="middle" class="v" style="font-size:12px">${fm(T)}</text></svg><div>${items.map(x=>`<div style="margin:4px 0;font-size:12.5px"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${x.c};margin-right:6px"></i>${x.l}: <span class="mono">${fm(x.v)}</span> (${fp(x.v/T,0)})</div>`).join('')}</div></div>`}
+function matriz(M,rowLab,colLab,hdr){
+  const mx=Math.max(1,...M.flat());
+  return `<div class="scroll"><table class="hm"><tr><th>${hdr}</th>${CAL.map(c=>`<th>${colLab(c)}</th>`).join('')}</tr>${M.map((r,i)=>`<tr><td style="text-align:left">${rowLab(i)}</td>${r.map((v,j)=>`<td style="background:color-mix(in srgb,${i===j?'var(--ref)':(j>i?'var(--cE)':'var(--cA)')} ${Math.round(65*v/mx)}%,transparent)">${v?fn(v):'·'}</td>`).join('')}</tr>`).join('')}</table></div>`}
+const rowLab=i=>`${chip('ABCDE'[i])} ${'ABCDE'[i]}`;
+const colLab=c=>CAL_NAME[c]==='Incumplimiento'?'Incump.':c;
 function calTable(rows){
   const g=by(rows,'calif'),s=st.s;
   const head='<tr><th>Calificación</th><th>Créditos</th><th>Saldo capital</th><th>VEA</th><th>PI</th><th>PDI</th><th>PE</th><th>PE / VEA</th></tr>';
   const body=CAL.map(c=>{const t=tot(g[c]||[],s);return `<tr><td>${chip(c)} ${CAL_NAME[c]}</td><td>${fn(t.n)}</td><td>${fm(t.saldo)}</td><td>${fm(t.vea)}</td><td>${fp(t.pi)}</td><td>${fp(t.pdi)}</td><td>${fm(t.pe)}</td><td>${t.vea?fp(t.pe/t.vea,2):'–'}</td></tr>`}).join('');
   const t=tot(rows,s);
   return `<div class="scroll"><table>${head}${body}<tr class="tot"><td>Total</td><td>${fn(t.n)}</td><td>${fm(t.saldo)}</td><td>${fm(t.vea)}</td><td>${fp(t.pi)}</td><td>${fp(t.pdi)}</td><td>${fm(t.pe)}</td><td>${fp(t.pe/t.vea,2)}</td></tr></table></div>`}
+const PLAB=['0 %','0–0,5','0,5–1','1–2','2–5','5–10','10–20','20–50','50–100'];
+function histProv(){
+  const P=DATA.prov[`${st.ea}|${st.s}|${st.m}`],k=st.hm==='n'?['n','det_n']:['saldo','det_saldo'];
+  const cats=PLAB.map((l,i)=>({k:i,label:l,color:'var(--accent)'})),a={},b={};
+  cats.forEach(c=>{a[c.k]=P[k[0]][c.k];b[c.k]=P[k[1]][c.k]});
+  const fmt=st.hm==='n'?fn:(v=>fm(v));
+  return {pe:cols(cats,[{name:'PE',color:'var(--accent)',vals:a}],{w:520,fmt,axis:fmt,aria:'histograma de provisión por PE'}),det:cols(cats,[{name:'Deterioro',color:'var(--ref)',vals:b}],{w:520,fmt,axis:fmt,aria:'histograma de deterioro registrado'})}}
 const PAGEFN={
 resumen(){const R=rowsF(),s=st.s,t=tot(R,s),g=by(R,'calif'),pv={},dv={};
   CAL.forEach(c=>{const x=tot(g[c]||[],s);pv[c]=x.pe;dv[c]=x.det});
   const mods=by(DATA.cube.filter(x=>x.ea===st.ea),'modelo');
   const dn=Object.entries(mods).map(([m,r],i)=>({l:m,v:sum(r,'pe_'+s),c:['var(--accent)','#6b8fb3','#c58b3b'][i%3]}));
+  const H=histProv();
   return `<div class="grid">
-  ${kpi('Saldo de capital',fm(t.saldo),'millones de pesos')}${kpi('VEA',fm(t.vea),'valor expuesto del activo')}${kpi('PI ponderada',fp(t.pi,2),'por VEA')}
-  ${kpi('PDI ponderada',fp(t.pdi,1),'por VEA')}${kpi('Pérdida esperada',fm(t.pe),'millones de pesos')}${kpi('PE / VEA',fp(t.pe/t.vea,2),'tasa de pérdida esperada')}
+  ${kpi('Valor de la cartera',fm(t.bruta),'capital + intereses, millones')}${kpi('VEA',fm(t.vea),'después de aportes, millones')}${kpi('PI ponderada',fp(t.pi,2),'por VEA')}
+  ${kpi('PDI ponderada',fp(t.pdi,1),'por VEA')}${kpi('Pérdida esperada',fm(t.pe),'provisión por PE, millones')}${kpi('% de provisión',fp(t.pe/t.bruta,2),'PE sobre el valor de la cartera')}
   <div class="card c5"><h3>Pérdida esperada por calificación (millones)</h3>${cols(catsCal(),[{name:'PE',vals:pv}],{aria:'PE por calificación'})}</div>
   <div class="card c4"><h3>PE frente al deterioro de capital registrado (millones)</h3>${cols(catsCal(),[{name:'PE',color:'var(--accent)',vals:pv},{name:'Deterioro registrado',color:'var(--ref)',vals:dv}],{w:430,noval:true,aria:'PE y deterioro'})}</div>
   <div class="card c3"><h3>PE por modelo (millones)</h3>${donut(dn)}</div>
-  <div class="card c12"><h3>Resumen por calificación</h3>${calTable(R)}<div class="note">Calificación final del modelo: máximo entre modelo de referencia, altura de mora y arrastre por deudor.</div></div></div>`},
+  <div class="card c6"><h3>Cuánto se provisiona de cada crédito, según la PE ${toggle('hm',[['n','Créditos'],['saldo','Cartera']])}</h3>${H.pe}<div class="note">Cada crédito vale 100 y su provisión por PE es, por ejemplo, 1: queda en el rango de 0,5 a 1 %. El gráfico cuenta cuántos créditos (o cuánta cartera) cae en cada rango de % de provisión.</div></div>
+  <div class="card c6"><h3>Lo mismo con el deterioro que registró Cooprudea</h3>${H.det}<div class="note">Deterioro de capital sobre el saldo de capital de cada crédito. Casi toda la cartera queda en 0 %, mientras la PE provisiona algo en toda la cartera sana.</div></div>
+  <div class="card c12"><h3>Resumen por calificación</h3>${calTable(R)}<div class="note">Calificación final: la peor entre modelo de referencia, altura de mora y arrastre por deudor.</div></div></div>`},
 cartera(){const R=rowsF(),s=st.s,g=by(R,'calif'),rg=by(R,'rango');
   const n={},sd={},rs={};CAL.forEach(c=>{const t=tot(g[c]||[],s);n[c]=t.n;sd[c]=t.saldo});
   const rc=RANGOS.map(r=>({k:r,label:r+(r==='0'?' (al día)':''),color:'var(--accent)'}));RANGOS.forEach(r=>rs[r]=sum(rg[r]||[],'saldo'));
-  const M=DATA.mat[st.ea];const mx=Math.max(...M.flat());
-  const hm=`<div class="scroll"><table class="hm"><tr><th>Cooprudea ↓ / Modelo →</th>${CAL.map(c=>`<th>${CAL_NAME[c]==='Incumplimiento'?'Incump.':c}</th>`).join('')}</tr>${M.map((r,i)=>`<tr><td style="text-align:left">${chip('ABCDE'[i])} categoría ${'ABCDE'[i]}</td>${r.map(v=>`<td style="background:color-mix(in srgb,var(--accent) ${Math.round(70*v/mx)}%,transparent)">${v?fn(v):'·'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  const fu=DATA.fuera.map(x=>`<tr><td>${x.grupo}</td><td>${fn(x.n)}</td><td>${fm(x.saldo)}</td><td>${fm(x.det)}</td><td style="text-align:left">${Object.entries(x.cat).filter(e=>e[1]).map(e=>e[0]+' '+e[1]).join(' · ')}</td></tr>`).join('');
   return `<div class="grid">
-  <div class="card c6"><h3>Créditos por calificación final</h3>${cols(catsCal(),[{name:'Créditos',vals:n}],{fmt:fn,axis:v=>fn(v),aria:'créditos por calificación'})}</div>
+  <div class="card c6"><h3>Créditos por calificación final</h3>${cols(catsCal(),[{name:'Créditos',vals:n}],{fmt:fn,axis:fn,aria:'créditos por calificación'})}</div>
   <div class="card c6"><h3>Saldo de capital por calificación (millones)</h3>${cols(catsCal(),[{name:'Saldo',vals:sd}],{aria:'saldo por calificación'})}</div>
   <div class="card c6"><h3>Saldo de capital por días de mora (millones)</h3>${cols(rc,[{name:'Saldo',color:'var(--accent)',vals:rs}],{aria:'saldo por mora'})}</div>
-  <div class="card c6"><h3>Categoría reportada por Cooprudea frente a la calificación del modelo (créditos)</h3>${hm}<div class="note">La categoría sale del sufijo de la cuenta contable (05 a 25). Filas: lo que reportó la cooperativa. Columnas: resultado del modelo.</div></div></div>`},
+  <div class="card c6"><h3>Créditos que no entran a la pérdida esperada</h3><div class="scroll"><table><tr><th>Grupo</th><th>Créditos</th><th>Saldo</th><th>Deterioro</th><th style="text-align:left">Categoría de Cooprudea</th></tr>${fu}</table></div><div class="note">Los créditos a empleados (cuenta 1469) se califican y deterioran por el Anexo 1 y no entran a la PE (numeral 5.4.2). Vivienda y comercial persona jurídica no tienen modelo de referencia. Montos en millones.</div></div></div>`},
+calif(){const e=st.ea,S=DATA.steps[e],paso=st.paso;
+  const NOM={mora:'Altura de mora (sin PE)',previa:'Modelo de PI (sin arrastre)',final:'Final (modelo + arrastre)'};
+  const M=S[paso],mov=S[paso+'_mov'],tt=mov.peor[0]+mov.igual[0]+mov.mejor[0];
+  const cnt=m=>CAL.map((c,j)=>m.reduce((a,r)=>a+r[j],0));
+  const c0=M.map(r=>r.reduce((a,v)=>a+v,0)),cm=cnt(S.mora),cp=cnt(S.previa),cf=cnt(S.final);
+  const rowsC=['A','B','C','D','E'].map((c,i)=>`<tr><td>${chip(c)} ${c}</td><td>${fn(c0[i])}</td><td>${fn(cm[i])}</td><td>${fn(cp[i])}</td><td>${fn(cf[i])}</td></tr>`).join('')+`<tr><td>${chip('Inc')} Incumplimiento</td><td>0</td><td>${fn(cm[5])}</td><td>${fn(cp[5])}</td><td>${fn(cf[5])}</td></tr>`;
+  const MM=S.mora_final;
+  return `<div class="grid">
+  <div class="card c12 help"><h3>Cómo se llega a la calificación final</h3><ul class="plain"><li><b>Cooprudea:</b> categoría con la que registró el crédito (sufijo de la cuenta contable: 05=A … 25=E).</li><li><b>Altura de mora:</b> calificación que sale solo de los días de mora (Anexo 1). Es la calificación sin pérdida esperada.</li><li><b>Modelo de PI:</b> la peor entre la altura de mora y la calificación del modelo de referencia; el incumplimiento (consumo más de 90 días) pasa directo.</li><li><b>Final:</b> aplica la ley de arrastre: todos los créditos del mismo deudor y modalidad toman la peor calificación.</li></ul></div>
+  <div class="card c7"><h3>Calificación actual de Cooprudea frente a la estimada ${toggle('paso',[['mora','Altura de mora'],['previa','Modelo'],['final','Final']])}</h3>${matriz(M,rowLab,colLab,'Cooprudea ↓ / '+NOM[paso]+' →')}<div class="note">Verde: mejora frente a Cooprudea. Rojo: empeora. Gris: igual. Se cuentan créditos con modelo (${fn(tt)}).</div></div>
+  <div class="card c5"><h3>Créditos que cambian frente a Cooprudea</h3>${cols([{k:'peor',label:'Empeoran',color:'var(--cE)'},{k:'igual',label:'Igual',color:'var(--ref)'},{k:'mejor',label:'Mejoran',color:'var(--cA)'}],[{name:'Créditos',vals:{peor:mov.peor[0],igual:mov.igual[0],mejor:mov.mejor[0]}}],{w:430,fmt:fn,axis:fn,aria:'cambios de calificación'})}<div class="note">Saldo de los que empeoran: ${fm(mov.peor[1])} millones (${fp(mov.peor[1]/(mov.peor[1]+mov.igual[1]+mov.mejor[1]))} del saldo).</div></div>
+  <div class="card c6"><h3>Créditos por calificación en cada paso</h3><div class="scroll"><table><tr><th>Calificación</th><th>Cooprudea</th><th>Altura de mora</th><th>Modelo</th><th>Final</th></tr>${rowsC}</table></div></div>
+  <div class="card c6"><h3>Sin pérdida esperada frente a con pérdida esperada (créditos)</h3>${matriz(MM,rowLab,colLab,'Altura de mora ↓ / Final →')}<div class="note">Filas: calificación solo por mora. Columnas: calificación final con modelo y arrastre. Todo lo que está arriba de la diagonal lo agrega la pérdida esperada.</div></div></div>`},
 pi(){const R=rowsF(),s=st.s,g=by(R,'calif');
   const piC={};CAL.forEach(c=>piC[c]=tot(g[c]||[],s).pi);
   const bins=DATA.bins,lab=bins.slice(0,-1).map((b,i)=>({k:i,label:(b*100).toFixed(0)+'–'+Math.min(100,bins[i+1]*100).toFixed(0)+' %',color:'var(--accent)'}));
@@ -169,57 +217,141 @@ pi(){const R=rowsF(),s=st.s,g=by(R,'calif');
   const ms=Object.keys(DATA.vars).filter(m=>m!=='__n'&&(st.m==='todos'||m===st.m));
   const nn=ms.reduce((a,m)=>a+DATA.vars.__n[m],0),low=ms.reduce((a,m)=>a+DATA.meses[m],0);
   const vr=vk.map(v=>{const c=ms.reduce((a,m)=>a+DATA.vars[m][v],0);return `<tr><td>${v}<div class="sub">${vd[v]}</div></td><td>${fn(c)}</td><td>${fp(c/nn)}</td></tr>`}).join('');
+  const dd=dF(),pk=`pe_${st.ea}_${st.s}`,short=dd.filter(x=>x.meses<12),sh3=dd.filter(x=>x.meses<=3);
+  const peS=short.reduce((a,x)=>a+x[pk],0),peT=dd.reduce((a,x)=>a+x[pk],0);
   return `<div class="grid">
   <div class="card c6"><h3>Distribución del puntaje de la PI (créditos)</h3>${cols(lab,[{name:'Créditos',color:'var(--accent)',vals:hv}],{fmt:fn,axis:fn,aria:'puntaje'})}<div class="note">Puntaje = 1 / (1 + e<sup>−Z</sup>), por deudor y modalidad. Las calificaciones salen de los puntos de corte de cada modelo.</div></div>
   <div class="card c6"><h3>PI ponderada por calificación</h3>${cols(catsCal(),[{name:'PI',vals:piC}],{fmt:v=>fp(v,1),axis:v=>fp(v,0),aria:'PI por calificación'})}<div class="note">PI de la tabla de la CE 100 de 2026 para multiactivas con ahorro y crédito. Incumplimiento = 100 %.</div></div>
   <div class="card c7"><h3>Variables de mora que activan el modelo (créditos)</h3><div class="scroll"><table><tr><th>Variable</th><th>Créditos</th><th>% del modelo</th></tr>${vr}</table></div></div>
-  <div class="card c5"><h3>Historia disponible</h3><div class="kpi"><div class="val">${fn(low)}</div><div class="unit">de ${fn(nn)} créditos tienen menos de 36 meses de historia (${fp(low/nn)})</div></div><div class="note">Las ventanas de 3, 12, 24 y 36 meses se calculan con la historia disponible de cada deudor.</div></div></div>`},
+  <div class="card c5"><h3>Créditos nuevos o con poca historia</h3><div class="kpi"><div class="val">${fn(short.length)}</div><div class="unit">créditos con menos de 12 meses de historia del deudor (${fp(short.length/dd.length)}); ${fn(sh3.length)} con 3 meses o menos. Su PE: ${fm(peS)} millones (${fp(peS/peT)}).</div></div><div class="note">La historia es del deudor, no del crédito. Con 2 meses de historia, las ventanas de 3, 12, 24 y 36 meses miran esos 2 meses: sin mora queda SINMORA = 1 y las demás variables en 0. Es lo que pide el documento técnico (numeral 3.2, punto 3), pero un deudor sin pasado puede verse mejor de lo que es. Hoy ${fn(low)} de ${fn(nn)} créditos tienen menos de 36 meses de historia.</div></div></div>`},
 vea(){const R=rowsF(),s=st.s,t=tot(R,s);
-  const ap=s==='3610_cuenta'?0:t.apU,ex=t.bruta;
-  const wf=[{k:'b',label:'Exposición bruta',v:ex,c:'var(--accent)'},{k:'a',label:'Aportes restados',v:-ap,c:'var(--cE)'},{k:'v',label:'VEA',v:ex-ap,c:'var(--cA)'}];
+  const restados=s==='3610_no_cuenta',ap=t.apU,ex=t.bruta,veaV=ex-(restados?ap:0);
   const W=520,H=230,pl=58,pt=14,pb=26,ih=H-pt-pb,mx=ex*1.08,bw=90;
   let g='';[0,1,2,3,4].forEach(i=>{const y=pt+ih-ih*i/4;g+=`<line x1="${pl}" x2="${W-8}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${fm(mx*i/4)}</text>`});
-  wf.forEach((w,i)=>{const x=pl+24+i*150;let a,b;if(w.k==='b'){a=0;b=ex}else if(w.k==='a'){a=ex-ap;b=ex}else{a=0;b=ex-ap}
-    const y1=pt+ih-ih*b/mx,y2=pt+ih-ih*a/mx;g+=`<rect x="${x}" y="${y1}" width="${bw}" height="${Math.max(y2-y1,1)}" rx="2" fill="${w.c}"/><text class="v" x="${x+bw/2}" y="${y1-5}" text-anchor="middle">${w.k==='a'?'−':''}${fm(Math.abs(w.v))}</text><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${w.label}</text>`});
+  const yy=v=>pt+ih-ih*v/mx;
+  const bar=(i,a,b,c,lab,val,pref='')=>{const x=pl+24+i*150;g+=`<rect x="${x}" y="${yy(b)}" width="${bw}" height="${Math.max(yy(a)-yy(b),1)}" rx="2" fill="${c}"/><text class="v" x="${x+bw/2}" y="${yy(b)-5}" text-anchor="middle">${pref}${fm(val)}</text><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${lab}</text>`};
+  bar(0,0,ex,'var(--accent)','Valor de la cartera',ex);
+  bar(1,ex-ap,ex,restados?'var(--cE)':'var(--ref)',restados?'Aportes restados':'Aportes sin restar',ap,restados?'−':'');
+  bar(2,0,veaV,'var(--cA)','VEA',veaV);
   const gr=by(R,'gar'),pd={};Object.keys(GAR).forEach(k=>{const r=gr[k]||[],v=sum(r,'vea_'+s);pd[k]=v?sum(r,'pdivea_'+s)/v:0});
   const gc=Object.keys(GAR).map(k=>({k,label:GAR[k],color:'var(--accent)'}));
   const vg={};Object.keys(GAR).forEach(k=>vg[k]=sum(gr[k]||[],'vea_'+s));
   return `<div class="grid">
-  <div class="card c6"><h3>De la exposición bruta al VEA (millones)</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="cascada VEA">${g}</svg><div class="note">${s==='3610_cuenta'?'Con la cuenta 3610 como pérdida acumulada no se restan aportes.':'Aportes prorrateados por deudor y topados en la exposición de cada crédito.'}</div></div>
+  <div class="card c6"><h3>Del valor de la cartera al VEA (millones)</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="cascada VEA">${g}</svg><div class="note">${restados?`Se restan ${fm(ap)} millones de aportes. Los aportes del deudor se reparten entre sus créditos según el saldo y nunca superan lo que debe cada crédito.`:`La barra gris son los ${fm(ap)} millones de aportes que se podrían restar. Como la 3610 cuenta como pérdida acumulada, la norma no deja restarlos y el VEA queda igual al valor de la cartera.`} Con la otra decisión de la 3610, el VEA sería ${fm(restados?ex:ex-ap)} millones.</div></div>
   <div class="card c6"><h3>VEA por clase de garantía (millones)</h3>${cols(gc,[{name:'VEA',color:'var(--accent)',vals:vg}],{aria:'VEA por garantía'})}</div>
   <div class="card c6"><h3>PDI ponderada por clase de garantía</h3>${cols(gc,[{name:'PDI',color:'var(--cC)',vals:pd}],{fmt:v=>fp(v,1),axis:v=>fp(v,0),aria:'PDI por garantía'})}<div class="note">La garantía se toma al 100 % de su valor; la parte no cubierta del VEA usa la PDI de "sin garantía".</div></div>
   <div class="card c6"><h3>Parámetros de la entidad</h3><table><tr><td>Tipo de organización</td><td>Multiactiva con ahorro y crédito</td></tr><tr><td>Pérdidas 3510 / 3910</td><td>0 / 0</td></tr><tr><td>Cuenta 3610 (pérdidas NIIF)</td><td>$248 millones · decisión pendiente</td></tr><tr><td>Capital mínimo no reducible &gt; 80 %</td><td>No (supuesto por confirmar)</td></tr><tr><td>Ahorro permanente</td><td>No tiene</td></tr></table></div></div>`},
 pe(){const R=rowsF(),s=st.s,g=by(R,'calif');
-  const body=CAL.map(c=>{const t=tot(g[c]||[],s),b=t.pe-t.det;return `<tr><td>${chip(c)} ${CAL_NAME[c]}</td><td>${fm(t.vea)}</td><td>${fm(t.pe)}</td><td>${fm(t.det)}</td><td>${fm(t.detI)}</td><td style="color:${b>0?'var(--cE)':'var(--cA)'}">${b>0?'+':'−'}${fm(Math.abs(b))}</td></tr>`}).join('');
+  const body=CAL.map(c=>{const t=tot(g[c]||[],s),b=t.pe-t.det;return `<tr><td>${chip(c)} ${CAL_NAME[c]}</td><td>${fm(t.vea)}</td><td>${fm(t.pe)}</td><td>${fm(t.det)}</td><td>${fm(t.detI)}</td><td class="${b>0?'up':'down'}">${b>0?'+':'−'}${fm(Math.abs(b))}</td></tr>`}).join('');
   const t=tot(R,s),b=t.pe-t.det;
   const pv={},dv={};CAL.forEach(c=>{const x=tot(g[c]||[],s);pv[c]=x.pe;dv[c]=x.det});
+  const H=histProv();
   return `<div class="grid">
   <div class="card c7"><h3>PE y deterioro registrado por calificación (millones)</h3>${cols(catsCal(),[{name:'PE',color:'var(--accent)',vals:pv},{name:'Deterioro de capital registrado',color:'var(--ref)',vals:dv}],{w:560,aria:'PE y deterioro'})}</div>
   <div class="card c5"><h3>Brecha total</h3><div class="kpi"><div class="val">${b>0?'+':'−'}${fm(Math.abs(b))}</div><div class="unit">PE menos deterioro de capital, millones de pesos</div></div><div class="note">En incumplimiento los dos son del mismo orden. La brecha se concentra en la cartera A, donde Cooprudea casi no provisiona.</div></div>
+  <div class="card c6"><h3>% de provisión por crédito con la PE ${toggle('hm',[['n','Créditos'],['saldo','Cartera']])}</h3>${H.pe}</div>
+  <div class="card c6"><h3>% de deterioro por crédito, registrado</h3>${H.det}</div>
   <div class="card c12"><h3>Detalle por calificación (millones)</h3><div class="scroll"><table><tr><th>Calificación</th><th>VEA</th><th>PE</th><th>Deterioro de capital</th><th>Deterioro de intereses</th><th>Brecha PE − deterioro</th></tr>${body}<tr class="tot"><td>Total</td><td>${fm(t.vea)}</td><td>${fm(t.pe)}</td><td>${fm(t.det)}</td><td>${fm(t.detI)}</td><td>${b>0?'+':'−'}${fm(Math.abs(b))}</td></tr></table></div><div class="note">El deterioro registrado sigue la regla anterior (porcentajes por categoría), no una pérdida esperada: la comparación es referencial.</div></div></div>`},
+dec(){const d=DATA.dec[st.s],s=st.s;
+  const mods=Object.entries(d.por_modelo);
+  const tm={},am={};mods.forEach(([m,x])=>{tm[m]=x.total;am[m]=x.promedio});
+  const cm=mods.map(([m])=>({k:m,label:m==='Comercial persona natural'?'Comercial PN':m.replace('Consumo ','Cons. '),color:'var(--accent)'}));
+  const tr=d.trans;
+  const t=tot(DATA.cube.filter(x=>x.ea===st.ea),s);
+  const rate={};CAL.forEach(c=>{const x=tot(DATA.cube.filter(y=>y.ea===st.ea&&y.calif===c),s);rate[c]=x.vea?x.pe/x.vea:0});
+  const mej=['B','C','D','E','Inc'].map((c,i)=>{const prev=CAL[i];return `<tr><td>${chip(c)} → ${chip(prev)}</td><td>${fp(rate[c],2)} → ${fp(rate[prev],2)}</td><td class="down">−${(Math.max(rate[c]-rate[prev],0)*100).toLocaleString('es-CO',{maximumFractionDigits:1})}</td></tr>`}).join('');
+  const costo3610=EAS.map(([e,l])=>{const r=DATA.cube.filter(x=>x.ea===e&&(st.m==='todos'||x.modelo===st.m));return [l,tot(r,'3610_cuenta').pe-tot(r,'3610_no_cuenta').pe]});
+  const top=d.top.map(x=>`<tr><td class="mono">${x.id}</td><td>${fn(x.creditos)}</td><td>${fm(x.vea,1)}</td><td>${chip(x.act)} → ${chip(x.ina)}</td><td>${fm(x.delta,2)}</td></tr>`).join('');
+  return `<div class="grid">
+  <div class="card c12 help"><h3>Qué pregunta responde esta página</h3><div>El modelo da mucho peso a si el deudor es asociado activo. Aquí se mide <b>cuánto más hay que provisionar si un asociado deja de ser activo</b>: se compara la PE con todos activos frente a todos inactivos, deudor por deudor, bajo el escenario elegido para la cuenta 3610 (${S3610_LARGO[s]}).</div></div>
+  ${kpi('Si todos pasan a inactivos',fm(d.total),'millones más de provisión','c3')}
+  ${kpi('Deudores afectados',fn(d.afectados),`de ${fn(d.deudores)} (${fp(d.afectados/d.deudores,1)}) cambian de calificación`,'c3')}
+  ${kpi('Costo promedio por deudor afectado',fm(d.promedio,2),'millones de pesos de provisión','c3')}
+  ${kpi('Mediana · percentil 90',`${fm(d.mediana,2)} · ${fm(d.p90,2)}`,'millones, por deudor afectado','c3')}
+  <div class="card c6"><h3>Costo por modelo (millones)</h3>${cols(cm,[{name:'Costo total',color:'var(--accent)',vals:tm}],{aria:'costo por modelo'})}<div class="note">${mods.map(([m,x])=>`${m}: ${fn(x.afectados)} deudores afectados de ${fn(x.deudores)}, ${fm(x.promedio,2)} millones en promedio.`).join(' ')}</div></div>
+  <div class="card c6"><h3>Cambio de calificación del deudor: activo → inactivo</h3>${matriz(tr,rowLab=>chip(CAL[rowLab]),colLab,'Activo ↓ / Inactivo →')}<div class="note">Cada deudor cuenta una vez. El costo está donde la calificación empeora: la PI de la tabla salta de una categoría a otra.</div></div>
+  <div class="card c6"><h3>Deudores más sensibles a dejar de ser activos</h3><div class="scroll"><table><tr><th>Deudor (anónimo)</th><th>Créditos</th><th>VEA</th><th>Calificación</th><th>Costo</th></tr>${top}</table></div><div class="note">Cifras en millones. Retener a estos 10 asociados como activos evita ${fm(d.top.reduce((a,x)=>a+x.delta,0),1)} millones de provisión.</div></div>
+  <div class="card c6"><h3>Cuánto baja la provisión al mejorar una categoría</h3><div class="scroll"><table><tr><th>Cambio</th><th>PE / VEA</th><th>Menos provisión por cada $100 de VEA</th></tr>${mej}</table></div><div class="note">Sirve para valorar acciones de cobranza o reestructuración: llevar un crédito de B a A libera esa provisión.</div></div>
+  <div class="card c12"><h3>Costo de la decisión sobre la cuenta 3610</h3><div class="scroll"><table><tr><th>Asociado activo (EA)</th>${costo3610.map(x=>`<th>${x[0]}</th>`).join('')}</tr><tr><td>PE adicional si la 3610 cuenta como pérdida (millones)</td>${costo3610.map(x=>`<td>${fm(x[1])}</td>`).join('')}</tr></table></div><div class="note">Es la provisión que se paga por no poder restar los aportes. Con la decisión pendiente, este es el rango en juego.</div></div></div>`},
 sens(){const mrows=EAS.map(([e])=>DATA.cube.filter(x=>x.ea===e&&(st.m==='todos'||x.modelo===st.m)));
+  const base=tot(mrows[0],'3610_cuenta').pe;
   const head=`<tr><th>Cuenta 3610 ↓ / Asociado activo →</th>${EAS.map(([,l])=>`<th>${l}</th>`).join('')}</tr>`;
-  const body=S3610.map(([s,l])=>`<tr><td>${l}</td>${EAS.map(([e],i)=>`<td class="${s===st.s&&e===st.ea?'sel':''}">${fm(tot(mrows[i],s).pe)}</td>`).join('')}</tr>`).join('');
-  const body2=S3610.map(([s,l])=>`<tr><td>${l}</td>${EAS.map(([e],i)=>{const t=tot(mrows[i],s);return `<td class="${s===st.s&&e===st.ea?'sel':''}">${fp(t.pe/t.vea,2)}</td>`}).join('')}</tr>`).join('');
+  const cell=(s,e,i,f)=>`<td class="${s===st.s&&e===st.ea?'sel':''}">${f(tot(mrows[i],s))}</td>`;
+  const mk=f=>S3610.map(([s,l])=>`<tr><td>${l}</td>${EAS.map(([e],i)=>cell(s,e,i,f)).join('')}</tr>`).join('');
+  const dv=t=>{const d=t.pe-base;return d===0?'base':`<span class="${d>0?'up':'down'}">${d>0?'+':'−'}${fm(Math.abs(d))} (${d>0?'+':'−'}${fp(Math.abs(d)/base,1)})</span>`};
   const all=S3610.flatMap(([s])=>EAS.map((x,i)=>tot(mrows[i],s).pe)),lo=Math.min(...all),hi=Math.max(...all);
   return `<div class="grid">
-  <div class="card c12"><h3>Pérdida esperada en los seis escenarios (millones)</h3><div class="scroll"><table class="sens">${head}${body}</table></div></div>
-  <div class="card c6"><h3>PE / VEA</h3><div class="scroll"><table class="sens">${head}${body2}</table></div></div>
-  <div class="card c6"><h3>Qué mueve más el resultado</h3><div class="kpi"><div class="val">${fm(lo)} – ${fm(hi)}</div><div class="unit">rango de la PE entre escenarios, millones</div></div><ul class="plain" style="margin-top:10px"><li>La variable de asociado activo (EA) mueve la PE más que la cuenta 3610.</li><li>Falta el formato 9999 o una tabla de asociados activos e inactivos para elegir el escenario.</li><li>La cuenta 3610 queda como parámetro por entidad.</li></ul></div></div>`},
-det(){const T=DATA.top.filter(x=>st.m==='todos'||x.modelo===st.m);
-  const body=T.map(x=>`<tr><td class="mono">${x.id}</td><td style="text-align:left">${x.modelo}</td><td>${chip(x.cat)}</td><td>${chip(x.calif==='Incumplimiento'?'Inc':x.calif)}</td><td>${fn(x.mora)}</td><td>${GAR[x.gar]}</td><td>${fm(x.vea,2)}</td><td>${fp(x.pi,1)}</td><td>${fp(x.pdi,1)}</td><td>${fm(x.pe,2)}</td><td>${fm(x.det,2)}</td></tr>`).join('');
-  return `<div class="grid"><div class="card c12"><h3>Créditos con mayor pérdida esperada <span class="tag">aportes &gt; 0 · 3610 cuenta</span></h3><div class="scroll"><table><tr><th>Crédito (anónimo)</th><th style="text-align:left">Modelo</th><th>Cooprudea</th><th>Modelo</th><th>Días de mora</th><th>Garantía</th><th>VEA</th><th>PI</th><th>PDI</th><th>PE</th><th>Deterioro</th></tr>${body}</table></div><div class="note">En Power BI esta tabla permite filtrar por cualquier campo y abrir el detalle de un crédito. Cifras en millones de pesos.</div></div></div>`},
-notas(){return `<div class="grid"><div class="card c6"><h3>Metodología</h3><ul class="plain"><li>PE = PI × VEA × PDI, por crédito (CBCF Título IV, Capítulo II).</li><li>PI: modelo de referencia del Anexo 2 de 2025 con las tablas de la CE 100 de 2026. Puntaje por deudor y modalidad, con ventanas de mora de 3, 12, 24 y 36 meses.</li><li>Calificación final: máximo entre modelo, altura de mora y arrastre por deudor. Incumplimiento: consumo &gt; 90 días, comercial &gt; 120, una sola cuota &gt; 7.</li><li>VEA: capital + intereses + otros saldos − aportes prorrateados, con tope en cero por crédito.</li><li>PDI: por clase de garantía, con la garantía al 100 % de su valor y tramos por días después del incumplimiento.</li></ul></div>
-  <div class="card c6"><h3>Supuestos y pendientes</h3><ul class="plain"><li><b>Cuenta 3610:</b> decisión pendiente. El reporte muestra los dos escenarios.</li><li><b>Asociado activo:</b> sin el formato 9999 se simulan tres escenarios.</li><li><b>Capital mínimo no reducible:</b> se supone que no supera el 80 % de la solvencia.</li><li><b>Fuera del modelo:</b> vivienda, comercial persona jurídica y microcrédito.</li><li><b>Reestructurados:</b> solo se marcan; falta la regla de escalonamiento.</li><li><b>Anonimización:</b> aplazada para los clientes finales.</li></ul></div></div>`}
+  <div class="card c12 help"><h3>Cómo leer esta página</h3><ul class="plain"><li><b>Qué se mide:</b> cuánto cambia la pérdida esperada total cuando cambia un supuesto que todavía no está definido.</li><li><b>Filas, cuenta 3610:</b> si las pérdidas por adopción de NIIF cuentan como pérdida acumulada. Si cuentan, no se restan aportes y el valor expuesto sube.</li><li><b>Columnas, asociado activo:</b> sin el formato 9999 no se sabe quién es activo. "Aportes > 0" es la aproximación; "todos activos" y "todos inactivos" son los extremos.</li><li><b>Escenario base:</b> aportes > 0 con la 3610 como pérdida acumulada. Las variaciones de abajo se miden frente a él.</li></ul></div>
+  <div class="card c12"><h3>Pérdida esperada en los seis escenarios (millones)</h3><div class="scroll"><table class="sens">${head}${mk(t=>fm(t.pe))}</table></div></div>
+  <div class="card c6"><h3>Variación frente al escenario base</h3><div class="scroll"><table class="sens">${head}${mk(dv)}</table></div></div>
+  <div class="card c6"><h3>PE / VEA</h3><div class="scroll"><table class="sens">${head}${mk(t=>fp(t.pe/t.vea,2))}</table></div><div class="kpi" style="margin-top:12px"><div class="val">${fm(lo)} – ${fm(hi)}</div><div class="unit">rango de la PE entre escenarios, millones</div></div><div class="note">El asociado inactivo es el supuesto que más mueve el resultado. Para elegir escenario falta el formato 9999 o una tabla de asociados activos e inactivos; la decisión de la 3610 queda como parámetro por entidad.</div></div></div>`},
+det(){return `<div class="grid"><div class="card c12"><h3>Créditos del modelo <span class="tag">clic en un crédito para ver cómo se calculó</span></h3>
+  <div class="bar"><input type="search" id="q" placeholder="Buscar por código de crédito" aria-label="Buscar por código de crédito" value="${st.q}"><select id="cf" aria-label="Filtrar por calificación"><option value="todos">Todas las calificaciones</option>${CAL.map(c=>`<option value="${c}"${st.cf===c?' selected':''}>${CAL_NAME[c]}</option>`).join('')}</select><span class="sub" id="cnt"></span></div>
+  <div class="scroll" id="dtab"></div><div class="pager" id="pager"></div>
+  <div class="note">Ordenado de mayor a menor pérdida esperada, con los selectores de escenario de arriba. Cifras en millones de pesos.</div></div></div>`},
+notas(){return `<div class="grid"><div class="card c6"><h3>Metodología</h3><ul class="plain"><li>PE = PI × VEA × PDI, por crédito (CBCF Título IV, Capítulo II).</li><li>PI: modelo de referencia del Anexo 2 de 2025 con las tablas de la CE 100 de 2026. Puntaje por deudor y modalidad, con ventanas de mora de 3, 12, 24 y 36 meses.</li><li>Calificación final: la peor entre modelo, altura de mora y arrastre por deudor. Incumplimiento: consumo &gt; 90 días, comercial &gt; 120, una sola cuota &gt; 7.</li><li>VEA: capital + intereses + otros saldos − aportes prorrateados, con tope en cero por crédito.</li><li>PDI: por clase de garantía, con la garantía al 100 % de su valor y tramos por días después del incumplimiento.</li><li><b>Créditos nuevos:</b> las ventanas usan la historia que tenga el deudor; con poca historia el modelo ve poca mora.</li></ul></div>
+  <div class="card c6"><h3>Supuestos y pendientes</h3><ul class="plain"><li><b>Cuenta 3610:</b> decisión pendiente. El reporte muestra los dos escenarios.</li><li><b>Asociado activo:</b> sin el formato 9999 se simulan tres escenarios.</li><li><b>Capital mínimo no reducible:</b> se supone que no supera el 80 % de la solvencia.</li><li><b>Empleados:</b> los créditos de la cuenta 1469 no entran a la PE (numeral 5.4.2) y se califican por altura de mora. Un empleado con crédito en otra cuenta no se identifica sin una lista de empleados.</li><li><b>Fuera del modelo:</b> vivienda, comercial persona jurídica y microcrédito.</li><li><b>Reestructurados:</b> hoy solo se marcan. La norma (numeral 5.2.3.1) exige que no queden con mejor calificación que la que tenían al reestructurarse, y que mejoren de a una categoría por cada dos pagos consecutivos de la cuota pactada. Falta aplicar esa regla.</li><li><b>Anonimización:</b> aplazada para los clientes finales.</li></ul></div></div>`}
 };
+/* ficha de un crédito: cómo se calculó el VEA, la PI y la PDI */
+const GPDI={'1':[.6,210,.7,420],'2':[.4,360,.7,720],'3':[.5,270,.7,540],'15':[.75,30,.85,90]};
+function pdiG(c,dp,ad){if(ad!=null&&dp<=0)return ad;if(c==='10')return 0;const g=GPDI[c];let p=g[0];if(dp>=g[3])p=1;else if(dp>=g[1])p=g[2];return p}
+function alDia(modelo,tipo,mora){const lim=modelo==='Consumo con libranza'?90:30;if(mora>lim)return null;return tipo==='sin'&&modelo!=='Consumo con libranza'?.5:.45}
+function ficha(id){
+  const x=D.find(r=>r.id===id);if(!x)return;const s=st.s,e=st.ea,rs=s==='3610_no_cuenta';
+  const bruta=x.cap+x.int+x.otros,vea=rs?x.vea_nc:x.vea_c,pdi=rs?x.pdi_nc:x.pdi_c,pe=x[`pe_${e}_${s}`];
+  const co=DATA.coef[x.modelo],eaV=x['ea_'+e],P=x['pi_'+e];
+  const vars=['INTERCEPTO','EA',...['MORA1230','MORA1260','MORA2430N','MORA3660','SINMORA','MORA315','MORTRIM']].filter(v=>co[v]!==undefined);
+  const val=v=>v==='INTERCEPTO'?1:v==='EA'?eaV:x[v];
+  let z=0;const fr=vars.map(v=>{const c=co[v]*val(v);z+=c;return `<tr><td>${v}</td><td>${val(v)}</td><td>${co[v]}</td><td>${c===0?'0':c.toFixed(3)}</td></tr>`}).join('');
+  const pt=Math.round(1e4/(1+Math.exp(-z)))/1e4;
+  const cortes=DATA.cortes[x.modelo].map(c=>`${c[0]} hasta ${c[1]}`).join(' · ');
+  const tipoG=x.gar==='1'?'No idónea':GAR[x.gar];
+  // PDI paso a paso (misma lógica de calcular_pe.py)
+  const umbral=x.modelo==='Comercial persona natural'?120:90,idon=['2','3','10'].includes(x.gar)&&x.valgar>0;
+  const cub=idon?Math.min(vea,x.valgar):0,desc=vea-cub,dp=x.dias_post;
+  const adSin=alDia(x.modelo,'sin',x.mora),adNo=alDia(x.modelo,'no',x.mora);
+  const pG=idon?pdiG(x.gar,dp,null):null,pSG=desc>0||!idon?pdiG('15',dp,adSin):null,pNI=x.gar==='1'?pdiG('1',dp,adNo):null;
+  let pdiCalc=vea<=0?0:idon?(vea?(cub*pG+desc*pSG)/vea:0):(x.gar==='1'?pNI:pSG);
+  const ok=Math.abs(pdiCalc-pdi)<0.0006;
+  const lineasPdi=vea<=0?`<tr><td>VEA en cero: los aportes cubren todo el crédito</td><td>0</td><td>0 %</td></tr>`:idon?`<tr><td>Garantía ${tipoG} (valor ${fm(x.valgar,2)})</td><td>${fm(cub,2)}</td><td>${fp(pG,0)}</td></tr><tr><td>Parte sin garantía</td><td>${fm(desc,2)}</td><td>${fp(pSG,0)}</td></tr>`:`<tr><td>${x.gar==='1'?'Garantía no idónea':'Sin garantía'}</td><td>${fm(vea,2)}</td><td>${fp(x.gar==='1'?pNI:pSG,0)}</td></tr>`;
+  const cdet=x['cfin_'+e];
+  document.getElementById('modal').innerHTML=`<div class="sheet"><div class="hd"><div><h2>Crédito <span class="mono">${x.id}</span></h2><div class="sub">${x.modelo} · cuenta ${x.cuenta} · categoría de Cooprudea ${x.cat} · ${fn(x.mora)} días de mora · garantía ${tipoG}${x.incump?' · en incumplimiento':''}${x.reest?' · reestructurado':''}</div><div class="sub">Escenarios: ${S3610_LARGO[s]}; asociado activo = ${EAS.find(y=>y[0]===e)[1]}. Cifras en millones.</div></div><button class="x" type="button" id="xm">Cerrar</button></div>
+  <div class="grid">
+  <div class="card c6"><h3>1. VEA, el valor expuesto</h3><table><tr><td>Saldo de capital</td><td>${fm(x.cap,3)}</td></tr><tr><td>+ Intereses</td><td>${fm(x.int,3)}</td></tr><tr><td>+ Otros saldos</td><td>${fm(x.otros,3)}</td></tr><tr class="tot"><td>Valor de la cartera del crédito</td><td>${fm(bruta,3)}</td></tr><tr><td>Aportes prorrateados del deudor a este crédito</td><td>${fm(x.aport,3)}</td></tr><tr><td>Aportes que se restan (tope: lo que debe el crédito)</td><td>${rs?'−'+fm(x.aport_usado,3):'0 (la 3610 cuenta como pérdida)'}</td></tr><tr class="tot"><td>VEA</td><td>${fm(vea,3)}</td></tr></table><div class="note">Los aportes del deudor se reparten entre todos sus créditos según el saldo. Si cubren todo el crédito, el VEA es 0.</div></div>
+  <div class="card c6"><h3>2. PI, la probabilidad de incumplimiento</h3><table><tr><th>Variable</th><th>Valor</th><th>Coeficiente</th><th>Aporta a Z</th></tr>${fr}<tr class="tot"><td>Z</td><td></td><td></td><td>${z.toFixed(3)}</td></tr></table><div class="eq">puntaje = 1 / (1 + e<sup>−Z</sup>) = ${pt.toFixed(4)}${Math.abs(pt-x['punt_'+e])<1e-4?'':' (la maqueta usa '+x['punt_'+e].toFixed(4)+')'}</div><div class="note">Puntos de corte (${x.modelo}): ${cortes}. Calificación del modelo: <b>${x['cmod_'+e]}</b>.</div></div>
+  <div class="card c6"><h3>3. De la calificación del modelo a la PI</h3><table><tr><td>Calificación por modelo</td><td>${chip(x['cmod_'+e])}</td></tr><tr><td>Calificación por altura de mora (${fn(x.mora)} días)</td><td>${chip(x.calif_mora)}</td></tr><tr><td>Previa: la peor de las dos${x.incump?'; es incumplimiento':''}</td><td>${chip(x['cprev_'+e])}</td></tr><tr><td>Final con ley de arrastre (peor del deudor)</td><td>${chip(cdet)}</td></tr><tr class="tot"><td>PI de la tabla para ${cdet==='Inc'?'incumplimiento':'la calificación '+cdet}</td><td>${fp(P,2)}</td></tr></table><div class="note">Historia del deudor: ${x.meses} meses. Variables de mora en 1: ${['MORA1230','MORA1260','MORA2430N','MORA3660','SINMORA','MORA315','MORTRIM'].filter(v=>x[v]).join(', ')||'ninguna'}.</div></div>
+  <div class="card c6"><h3>4. PDI, la pérdida dado el incumplimiento</h3><table><tr><th>Tramo del VEA</th><th>Monto</th><th>PDI</th></tr>${lineasPdi}<tr class="tot"><td>PDI ponderada</td><td></td><td>${fp(pdi,2)}</td></tr></table><div class="note">${x.incump?`Días después del incumplimiento: ${fn(dp)} (mora ${fn(x.mora)} menos ${x.una?7:umbral}). `:'El crédito no está en incumplimiento: PDI inicial. '}${adSin!=null&&!x.incump?'Al día con garantía no idónea o sin garantía aplica la PDI reducida. ':''}${ok?'':'Esta ficha muestra el desglose aproximado; la PDI usada en la PE es '+fp(pdi,2)+'.'}</div></div>
+  <div class="card c12"><h3>5. Pérdida esperada</h3><div class="eq">PE = PI × VEA × PDI = ${fp(P,2)} × ${fm(vea,3)} × ${fp(pdi,2)} = <b>${fm(pe,3)}</b> millones</div><div class="note">Deterioro de capital registrado por Cooprudea: ${fm(x.det_cap,3)} millones; de intereses: ${fm(x.det_int,3)} millones. Diferencia PE − deterioro de capital: ${fm(pe-x.det_cap,3)} millones.</div></div></div></div>`;
+  document.getElementById('modal').classList.add('on');document.getElementById('xm').focus();
+  return {ok,pdiCalc,pdi}
+}
+function cerrar(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').addEventListener('click',ev=>{if(ev.target.id==='modal')cerrar()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')cerrar()});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){const [k,v]=b.dataset.t.split('|');st[k]=v;render();return}
+  if(ev.target.id==='xm')cerrar();const tr=ev.target.closest('tr[data-id]');if(tr)ficha(tr.dataset.id)});
+function updDet(){
+  const pk=`pe_${st.ea}_${st.s}`,q=st.q.trim().toLowerCase();
+  let r=dF().filter(x=>(st.cf==='todos'||x['cfin_'+st.ea]===st.cf)&&(!q||x.id.includes(q)));
+  r.sort((a,b)=>b[pk]-a[pk]);const N=r.length,PS=20,pages=Math.max(1,Math.ceil(N/PS));if(st.pg>=pages)st.pg=pages-1;
+  const sl=r.slice(st.pg*PS,st.pg*PS+PS),vk=st.s==='3610_no_cuenta'?'vea_nc':'vea_c',pd=st.s==='3610_no_cuenta'?'pdi_nc':'pdi_c';
+  document.getElementById('dtab').innerHTML=`<table><tr><th>Crédito (anónimo)</th><th style="text-align:left">Modelo</th><th>Cooprudea</th><th>Final</th><th>Días de mora</th><th>Garantía</th><th>VEA</th><th>PI</th><th>PDI</th><th>PE</th><th>Deterioro</th></tr>${sl.map(x=>`<tr class="click" data-id="${x.id}" tabindex="0"><td class="mono">${x.id}</td><td style="text-align:left">${x.modelo}</td><td>${chip(x.cat)}</td><td>${chip(x['cfin_'+st.ea])}</td><td>${fn(x.mora)}</td><td>${GAR[x.gar]}</td><td>${fm(x[vk],2)}</td><td>${fp(x['pi_'+st.ea],1)}</td><td>${fp(x[pd],1)}</td><td>${fm(x[pk],2)}</td><td>${fm(x.det_cap,2)}</td></tr>`).join('')}</table>`;
+  document.getElementById('cnt').textContent=`${fn(N)} créditos`;
+  document.getElementById('pager').innerHTML=`<button type="button" id="pv"${st.pg===0?' disabled':''}>Anterior</button><span>Página ${st.pg+1} de ${fn(pages)}</span><button type="button" id="nx"${st.pg>=pages-1?' disabled':''}>Siguiente</button>`;
+  document.getElementById('pv').onclick=()=>{st.pg--;updDet()};document.getElementById('nx').onclick=()=>{st.pg++;updDet()};
+  document.querySelectorAll('tr.click').forEach(t=>t.onkeydown=ev=>{if(ev.key==='Enter')ficha(t.dataset.id)});
+}
 function render(){
   seg('s-3610',S3610,'s');seg('s-ea',EAS,'ea');seg('s-modelo',MODELOS,'m');
   document.getElementById('banner').innerHTML=`<b>Corte ${DATA.corte}</b> · ${fn(DATA.total_modelo)} créditos con modelo de referencia · Cuenta 3610: <b>${S3610.find(x=>x[0]===st.s)[1]}</b> · Asociado activo: <b>${EAS.find(x=>x[0]===st.ea)[1]}</b>`;
   const tb=document.getElementById('tabs');tb.innerHTML='';
   PAGES.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',st.p===k);b.textContent=l;b.onclick=()=>{st.p=k;render()};tb.appendChild(b)});
   document.getElementById('page').innerHTML=PAGEFN[st.p]();
+  if(st.p==='det'){document.getElementById('q').oninput=ev=>{st.q=ev.target.value;st.pg=0;updDet()};document.getElementById('cf').onchange=ev=>{st.cf=ev.target.value;st.pg=0;updDet()};updDet()}
 }
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;DATA.cube.forEach(r=>{if(r.calif==='Incumplimiento')r.calif='Inc'});render()});
+const iniciar=d=>{DATA=d;DATA.cube.forEach(r=>{if(r.calif==='Incumplimiento')r.calif='Inc'});
+  D=DATA.det.map(r=>Object.fromEntries(DATA.campos.map((c,i)=>[c,r[i]])));render()};
+/*DATOS_EN_LINEA*/fetch('data.json').then(r=>r.json()).then(iniciar);/*FIN_DATOS*/
 </script>
 </body>
 </html>

@@ -398,3 +398,9 @@ Por calificación final (escenario aportes > 0, `3610_cuenta`):
 - En incumplimiento la PE (1.819) y el deterioro registrado (1.649 de capital, más 622 de intereses en toda la cartera modelada) son del mismo orden: el modelo coincide con lo que Cooprudea provisiona sobre la cartera mala.
 - La diferencia grande está en la cartera A: PE de 844 frente a 26 provisionados. Es el componente de pérdida esperada de la cartera sana, cercano al 0,7 % del VEA.
 - El deterioro registrado incluye el deterioro individual de la norma anterior (porcentajes por categoría), no una PE; la comparación es referencial.
+
+---
+
+## 14. Maqueta del reporte
+
+Carpeta `reportes/perdida-esperada/maqueta/`. `datos_maqueta.py` genera `data.json` (agregados y detalle por crédito) desde los CSV de Cooprudea; `index.html` lo lee; `empaquetar_maqueta.py` los une en `maqueta_unica.html`, un solo archivo que se abre sin conexión. Páginas: Resumen, Cartera, Calificación (Cooprudea, altura de mora, modelo y final), PI, VEA y PDI, PE vs deterioro, Decisiones (costo de que un asociado pase a inactivo), Sensibilidad, Detalle (ficha por crédito con VEA, PI y PDI paso a paso) y Notas. El histograma de % de provisión usa PE sobre el valor de la cartera del crédito (capital + intereses + otros saldos).
