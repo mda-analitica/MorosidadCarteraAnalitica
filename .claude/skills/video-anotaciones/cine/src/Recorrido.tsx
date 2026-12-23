@@ -2,30 +2,30 @@
 // Coordenadas de página en px CSS de la captura; U = px de maquetación por px CSS (siempre se reduce, nunca se amplía).
 import React from 'react';
 import {AbsoluteFill,Audio,Easing,Img,interpolate,staticFile,useCurrentFrame} from 'remotion';
-const U=4,W=427,H=900,ST=40;
-const C={noche:'#07110f',tinta:'#1C2321',verde:'#1B4B3D',mora:'#2A9D86',claro:'#F3F5F4',brillo:'#8FE3CF'};
-const cl={extrapolateLeft:'clamp',extrapolateRight:'clamp'} as const;
-const SU=Easing.bezier(.45,0,.15,1),SAL=Easing.bezier(.16,1,.3,1),REB=Easing.bezier(.2,1.35,.35,1);
-const r=(f:number,a:number,b:number,e=SU)=>interpolate(f,[a,b],[0,1],{...cl,easing:e});
-const pulso=(f:number,a:number,b:number,c:number,d:number)=>interpolate(f,[a,b,c,d],[0,1,1,0],{...cl,easing:SU});
+export const U=4,W=427,H=900,ST=40;
+export const C={noche:'#07110f',tinta:'#1C2321',verde:'#1B4B3D',mora:'#2A9D86',claro:'#F3F5F4',brillo:'#8FE3CF'};
+export const cl={extrapolateLeft:'clamp',extrapolateRight:'clamp'} as const;
+export const SU=Easing.bezier(.45,0,.15,1),SAL=Easing.bezier(.16,1,.3,1),REB=Easing.bezier(.2,1.35,.35,1);
+export const r=(f:number,a:number,b:number,e=SU)=>interpolate(f,[a,b],[0,1],{...cl,easing:e});
+export const pulso=(f:number,a:number,b:number,c:number,d:number)=>interpolate(f,[a,b,c,d],[0,1,1,0],{...cl,easing:SU});
 const img=(n:string)=>staticFile(`rec/${n}.png`);
-type K=number[];
-const cam=(f:number,ks:K[],lin:number[]=[])=>{let i=0;while(i<ks.length-2&&f>=ks[i+1][0])i++;const a=ks[i],b=ks[i+1];
+export type K=number[];
+export const cam=(f:number,ks:K[],lin:number[]=[])=>{let i=0;while(i<ks.length-2&&f>=ks[i+1][0])i++;const a=ks[i],b=ks[i+1];
  const t=interpolate(f,[a[0],b[0]],[0,1],{...cl,easing:lin.includes(a[0])?Easing.inOut(Easing.sin):SU});return a.map((v,j)=>v+(b[j]-v)*t)};
-const Mundo:React.FC<{k:number[];per?:number;children:React.ReactNode;style?:React.CSSProperties}>=({k,per=2200,children,style})=>{
+export const Mundo:React.FC<{k:number[];per?:number;children:React.ReactNode;style?:React.CSSProperties}>=({k,per=2200,children,style})=>{
  const [,cx,cy,z,rx,ry,rz,sy]=k;return <AbsoluteFill style={{perspective:per,perspectiveOrigin:`540px ${sy}px`,...style}}>
  <div style={{position:'absolute',left:0,top:0,transformOrigin:'0 0',transformStyle:'preserve-3d',transform:`translate(540px,${sy}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale3d(${z/U},${z/U},${z/U}) translate(${-cx*U}px,${-cy*U}px)`}}>{children}</div></AbsoluteFill>};
-const caja=(x:number,y:number,w:number,h:number):React.CSSProperties=>({position:'absolute',left:x*U,top:y*U,width:w*U,height:h*U});
+export const caja=(x:number,y:number,w:number,h:number):React.CSSProperties=>({position:'absolute',left:x*U,top:y*U,width:w*U,height:h*U});
 const CORT=[[0,470],[470,900],[900,1240],[1240,1630]];
 // Página "Cartera del sector" a resolución completa; p='c' es la versión sin línea ni barras.
 const Pagina:React.FC<{p:string}>=({p})=><>{CORT.map(([a,b],i)=><Img key={i} src={img(p+i)} style={{...caja(0,a,W,b-a),height:(b-a)*U+1}}/>)}</>;
 const Recorte:React.FC<{x:number;y:number;w:number;h:number;rad?:number;p?:string;style?:React.CSSProperties;children?:React.ReactNode}>=({x,y,w,h,rad=18,p='s',style,children})=>
  <div style={{position:'absolute',width:w*U,height:h*U,borderRadius:rad*U,overflow:'hidden',background:'#fff',...style}}><div style={{position:'absolute',left:-x*U,top:-y*U}}>{p=='s'||p=='c'?<Pagina p={p}/>:<Img src={img(p)} style={{...caja(0,0,450,p=='x'?0:1000)}}/>}</div>{children}</div>;
-const Telefono:React.FC<{children:React.ReactNode;canto?:number}>=({children,canto=1})=><>
+export const Telefono:React.FC<{children:React.ReactNode;canto?:number}>=({children,canto=1})=><>
  {[0,1,2,3,4,5].map(i=><div key={i} style={{...caja(-11,-11,W+22,H+22),borderRadius:62*U,opacity:i==5?1:canto,background:i==5?'#15181a':i%2?'#7d8486':'#4b5254',transform:`translateZ(${(i-6)*5*U/2}px)`,boxShadow:i==0?`0 ${60*U}px ${90*U}px rgba(12,30,26,.35)`:undefined}}/>)}
  <div style={{...caja(0,0,W,H),borderRadius:51*U,overflow:'hidden',background:C.claro}}>{children}</div>
  <div style={{...caja(W/2-56,11,112,28),borderRadius:14*U,background:'#000'}}/></>;
-const Haz:React.FC<{w:number;h:number;rad:number;t:number;op:number}>=({w,h,rad,t,op})=>op<.01?null:<svg width={w*U} height={h*U} style={{position:'absolute',inset:0,overflow:'visible',opacity:op,filter:`drop-shadow(0 0 ${5*U}px ${C.mora})`}}>
+export const Haz:React.FC<{w:number;h:number;rad:number;t:number;op:number}>=({w,h,rad,t,op})=>op<.01?null:<svg width={w*U} height={h*U} style={{position:'absolute',inset:0,overflow:'visible',opacity:op,filter:`drop-shadow(0 0 ${5*U}px ${C.mora})`}}>
  {[[3.2,C.mora],[1.3,'#eafff9']].map(([s,c],i)=><rect key={i} width={w*U} height={h*U} rx={rad*U} fill="none" stroke={c as string} strokeWidth={(s as number)*U} strokeLinecap="round" pathLength={1} strokeDasharray=".2 .8" strokeDashoffset={-t}/>)}</svg>;
 
 // —— Datos de la captura (px CSS) ——
@@ -114,10 +114,10 @@ const Cierre:React.FC<{f:number}>=({f})=>{const logo=r(f,910,926,SAL),va=r(f,930
    <Img src={img('logo')} style={{position:'absolute',width:600,opacity:logo,transform:`scale(${1.35-.35*logo+.03*r(f,926,1008,Easing.linear)})`,filter:`blur(${12*(1-logo)}px)`}}/></AbsoluteFill>
  </AbsoluteFill>};
 
-const Titulo:React.FC<{f:number;a:number;b:number;t:string[];c:string}>=({f,a,b,t,c})=>{if(f<a||f>b)return null;let n=0;const s=r(f,b-10,b);
+export const Titulo:React.FC<{f:number;a:number;b:number;t:string[];c:string}>=({f,a,b,t,c})=>{if(f<a||f>b)return null;let n=0;const s=r(f,b-10,b);
  return <div style={{position:'absolute',left:30,width:1020,top:84,textAlign:'center',font:'700 88px/1.06 Inter Display',letterSpacing:'-.035em',color:c,opacity:1-s,transform:`translateY(${-18*s}px)`,filter:s>0?`blur(${8*s}px)`:undefined}}>
  {t.map((l,i)=><div key={i}>{l.split(' ').map((p,j)=>{const q=r(f,a+n*3,a+n++*3+20,SAL);return <span key={j} style={{display:'inline-block',whiteSpace:'pre',opacity:q,filter:`blur(${14*(1-q)}px)`,transform:`translateY(${40*(1-q)}px)`}}>{p+(j<l.split(' ').length-1?' ':'')}</span>})}</div>)}</div>};
-const Pie:React.FC<{f:number;a:number;b:number;t:string}>=({f,a,b,t})=>{const o=pulso(f,a,a+12,b-9,b);return o<=0?null:<div style={{position:'absolute',left:0,width:1080,top:1252,textAlign:'center',opacity:o,transform:`translateY(${24*(1-r(f,a,a+16,SAL))}px)`}}><span style={{display:'inline-block',background:'#1C2321',border:'1.5px solid #ffffff2e',borderRadius:40,padding:'14px 34px',font:'600 36px Inter Display',color:'#fff'}}>{t}</span></div>};
+export const Pie:React.FC<{f:number;a:number;b:number;t:string}>=({f,a,b,t})=>{const o=pulso(f,a,a+12,b-9,b);return o<=0?null:<div style={{position:'absolute',left:0,width:1080,top:1252,textAlign:'center',opacity:o,transform:`translateY(${24*(1-r(f,a,a+16,SAL))}px)`}}><span style={{display:'inline-block',background:'#1C2321',border:'1.5px solid #ffffff2e',borderRadius:40,padding:'14px 34px',font:'600 36px Inter Display',color:'#fff'}}>{t}</span></div>};
 
 export const Recorrido:React.FC=()=>{const f=useCurrentFrame(),h=f-36; // h: reloj de las escenas 5 y 6
  const noche=Math.max(1-r(f,196,224),pulso(f,640,656,734,748));
