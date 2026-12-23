@@ -3,9 +3,9 @@
   "name": "caa6950a8a2fd1c5a9f6",
   "position": {
     "x": 16,
-    "y": 2170,
+    "y": 2224,
     "z": 59000,
-    "height": 18,
+    "height": 22,
     "width": 418,
     "tabOrder": 59000
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Las cinco más grandes con los filtros aplicados, al último corte",
+                    "value": "Por saldo de cartera, con los filtros aplicados",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#5E6E69"
                     }
                   }

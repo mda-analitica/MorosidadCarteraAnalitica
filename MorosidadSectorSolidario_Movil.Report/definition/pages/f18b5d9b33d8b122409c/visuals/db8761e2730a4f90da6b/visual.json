@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "db8761e2730a4f90da6b",
   "position": {
-    "x": 60,
-    "y": 185.88235294117646,
+    "x": 32,
+    "y": 168,
     "z": 11000,
-    "height": 19.411764705882355,
-    "width": 260,
+    "height": 22,
+    "width": 240,
     "tabOrder": 11000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Filtros aplicados",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#5e6e69"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]

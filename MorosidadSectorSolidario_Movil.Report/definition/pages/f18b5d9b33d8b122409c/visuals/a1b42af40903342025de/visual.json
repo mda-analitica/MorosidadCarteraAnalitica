@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "a1b42af40903342025de",
   "position": {
-    "x": 16.153846153846153,
-    "y": 77.6923076923077,
+    "x": 16,
+    "y": 78,
     "z": 7000,
-    "height": 60,
-    "width": 417.69230769230768,
+    "height": 46,
+    "width": 418,
     "tabOrder": 7000
   },
   "visual": {
@@ -19,25 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Situación de la cartera de créditos",
+                    "value": "Cartera del sector",
                     "textStyle": {
-                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "15pt",
-                      "color": "#ffffff"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "del sector cooperativo",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "15pt",
-                      "color": "#ffffff"
+                      "fontSize": "24pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

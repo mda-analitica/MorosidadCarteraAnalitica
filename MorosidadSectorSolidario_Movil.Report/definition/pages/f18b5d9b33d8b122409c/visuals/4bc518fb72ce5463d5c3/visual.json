@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "4bc518fb72ce5463d5c3",
   "position": {
-    "x": 25.833333333333336,
-    "y": 1926.3333333333335,
+    "x": 28,
+    "y": 1968,
     "z": 56000,
-    "height": 173.33333333333334,
-    "width": 398.33333333333337,
+    "height": 186,
+    "width": 396,
     "tabOrder": 56000
   },
   "visual": {
@@ -110,7 +110,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.25D"
+                  "Value": "10D"
                 }
               }
             },
@@ -188,7 +188,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.25D"
+                  "Value": "10D"
                 }
               }
             },
@@ -237,7 +237,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.25D"
+                  "Value": "10D"
                 }
               }
             },
@@ -273,7 +273,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E1E5E3'"
+                      "Value": "'#E6EAE8'"
                     }
                   }
                 }
@@ -289,7 +289,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "4D"
                 }
               }
             },
@@ -307,7 +307,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.25D"
+                  "Value": "10D"
                 }
               }
             }

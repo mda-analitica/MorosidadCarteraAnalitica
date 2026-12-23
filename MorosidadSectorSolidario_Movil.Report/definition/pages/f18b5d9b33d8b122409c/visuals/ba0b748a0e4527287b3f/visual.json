@@ -3,9 +3,9 @@
   "name": "ba0b748a0e4527287b3f",
   "position": {
     "x": 16,
-    "y": 2490,
+    "y": 2608,
     "z": 62000,
-    "height": 22,
+    "height": 24,
     "width": 418,
     "tabOrder": 62000
   },
@@ -22,16 +22,16 @@
                     "value": "Fuente: ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#8A938F"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   },
                   {
                     "value": "Supersolidaria",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#8A938F"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     },
                     "url": "https://www.supersolidaria.gov.co/es/content/entidades-vigiladas-que-reportan-informacion"
                   },
@@ -39,8 +39,8 @@
                     "value": ". Elaborado por MDA Analítica.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#8A938F"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]

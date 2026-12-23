@@ -3,9 +3,9 @@
   "name": "657f10a51cc3f4b7d113",
   "position": {
     "x": 16,
-    "y": 2144,
+    "y": 2190,
     "z": 58000,
-    "height": 26,
+    "height": 34,
     "width": 418,
     "tabOrder": 58000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cooperativas con mayor saldo de cartera",
+                    "value": "Las cooperativas más grandes",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "color": "#183A30",
+                      "fontSize": "16pt",
+                      "color": "#1C2321",
                       "fontWeight": "bold"
                     }
                   }

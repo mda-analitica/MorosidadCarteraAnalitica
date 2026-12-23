@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "936aaa02486b55e4f066",
   "position": {
-    "x": 30,
-    "y": 1232,
+    "x": 32,
+    "y": 1276,
     "z": 44000,
-    "height": 22,
+    "height": 28,
     "width": 390,
     "tabOrder": 44000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tasas de mora y de riesgo por línea",
+                    "value": "Mora y riesgo por línea",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11.25pt",
-                      "color": "#183A30",
+                      "fontSize": "12pt",
+                      "color": "#1C2321",
                       "fontWeight": "bold"
                     }
                   }

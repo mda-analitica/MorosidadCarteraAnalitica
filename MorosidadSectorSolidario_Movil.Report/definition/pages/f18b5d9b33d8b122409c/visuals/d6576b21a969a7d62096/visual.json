@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "d6576b21a969a7d62096",
   "position": {
-    "x": 24,
-    "y": 1010,
+    "x": 28,
+    "y": 1048,
     "z": 42000,
-    "height": 186,
-    "width": 402,
+    "height": 192,
+    "width": 396,
     "tabOrder": 42000
   },
   "visual": {
@@ -84,7 +84,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
@@ -168,7 +168,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.75D"
+                  "Value": "10D"
                 }
               }
             },
@@ -229,7 +229,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
@@ -269,7 +269,27 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3AA082'"
+                      "Value": "'#7C918A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Color línea mayor mora"
                     }
                   }
                 }
@@ -277,7 +297,13 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Participación saldo en mora"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]

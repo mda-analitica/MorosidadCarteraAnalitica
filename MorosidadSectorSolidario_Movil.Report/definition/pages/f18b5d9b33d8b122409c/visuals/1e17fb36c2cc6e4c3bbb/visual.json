@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "1e17fb36c2cc6e4c3bbb",
   "position": {
-    "x": 30,
-    "y": 986,
+    "x": 32,
+    "y": 1018,
     "z": 41000,
-    "height": 18,
+    "height": 22,
     "width": 390,
     "tabOrder": 41000
   },
@@ -22,7 +22,7 @@
                     "value": "Participación de cada línea en el saldo en mora",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#5E6E69"
                     }
                   }
