@@ -1,0 +1,32 @@
+---
+name: video-anotaciones
+description: Crea videos cortos del informe de Power BI (LinkedIn, Reels, YouTube) con voz grabada, música, subtítulos y anotaciones animadas - flechas que se alargan, flechas 3D que se acercan y se alejan, círculos, foco, zoom y toques. Usar cuando se pida un video, animar una pantalla o señalar elementos de una grabación.
+---
+
+# Video con anotaciones
+
+Una página HTML define `render(t)`; se captura cuadro a cuadro y ffmpeg une imagen y sonido.
+Todo movimiento debe depender solo de `t` (nada de transiciones CSS ni temporizadores).
+
+## Archivos
+- `anotaciones.js`: `Anota.flecha`, `flechaZoom`, `circulo`, `subrayado`, `foco`, `toque`, `etiqueta`, `camara`, `subtitulos`.
+- `ejemplo/demo_apple.html`: estilo limpio 3D (teléfono en perspectiva, tarjetas que flotan, flecha 3D).
+- `ejemplo/demo.html`: estilo verde del informe, con los seis elementos planos.
+- `capturar.js`, `musica.py`, `transcribir.py`.
+
+## Pasos
+1. Limpiar la voz: `ffmpeg -i voz.m4a -ac 1 -ar 48000 -af "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-16:TP=-1.5" voz.wav`
+2. Tiempos: `python transcribir.py voz.wav > palabras.json` y corregir a mano nombres y siglas. Sumar a cada `t` el segundo en que entra la voz.
+3. Armar la página y colocar cada anotación en el instante en que se dice la palabra.
+4. Cuadros: `node capturar.js pagina.html cuadros <segundos> 1080 1350`
+5. Sonido: `python musica.py mezcla.wav <segundos> voz.wav <inicio>`
+6. Unir: `ffmpeg -framerate 30 -i cuadros/%05d.jpg -i mezcla.wav -af loudnorm=I=-16:TP=-1.5,aresample=48000 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart video.mp4`
+7. Revisar una hoja de contactos: que ninguna flecha tape el dato y que los textos se lean en un celular.
+
+Python necesita: numpy, scipy, soundfile, faster-whisper.
+
+## Reglas de estilo
+- Una sola anotación a la vez; un color de acento (azul del logo `#1f7ad1`).
+- Primer segundo: la pregunta o el hallazgo, nunca el logo. El logo va al final.
+- Títulos de dos líneas como máximo. Subtítulos siempre, porque muchos ven sin sonido.
+- No inventar cifras: usar la grabación real o barras sin números.

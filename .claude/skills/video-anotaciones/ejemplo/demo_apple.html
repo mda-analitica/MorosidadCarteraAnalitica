@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang=es><meta charset=utf-8><title>Demo estilo limpio 3D</title><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter Display',Inter,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(120% 80% at 50% 70%,#fff 0,#f5f5f7 55%,#e3e6ea 100%);color:#1d1d1f;position:relative}
+.a{position:absolute}#esc{inset:0;perspective:2400px;perspective-origin:50% 50%}
+#ph,#ph .d3{transform-style:preserve-3d}#ph{left:230px;top:55px;width:620px;height:1240px;background:#f3f6f4;border-radius:70px;box-shadow:0 0 0 13px #1d1d1f,0 0 0 17px #a1a1a6,0 70px 110px 10px #1d1d1f40}
+#hd{left:0;top:0;width:620px;height:250px;border-radius:70px 70px 0 0;background:url(hdr_sector.png) center/cover;color:#fff;padding:98px 42px 0;font-size:37px;font-weight:700;line-height:1.18}
+#is{left:225px;top:20px;width:170px;height:46px;border-radius:23px;background:#000}
+.kp,#gr{position:absolute;background:#fff;border-radius:30px}.kp{width:286px;height:200px;padding:28px;font-size:28px;font-weight:600;color:#1d1d1f}
+.kp i{display:block;height:38px;width:165px;border-radius:12px;background:#d2d2d7;margin-top:26px}.kp b{display:block;height:16px;width:104px;border-radius:8px;background:#e8e8ed;margin-top:18px}
+#gr{left:18px;top:710px;width:584px;height:330px}
+.fi{position:absolute;left:18px;width:584px;height:62px;background:#fff;border-radius:20px}
+svg.capa{position:absolute;inset:0;overflow:visible;transform:translateZ(3px)}
+.etiqueta{position:absolute;background:#1d1d1fee;color:#fff;font-size:27px;font-weight:600;padding:13px 22px;border-radius:26px;white-space:nowrap}
+#fl{left:0;top:0;width:0;height:0}#fl svg{position:absolute;left:0;top:-90px;overflow:visible}
+.ti{left:40px;width:1000px;top:84px;text-align:center;font-size:88px;font-weight:700;line-height:1.05;letter-spacing:-.035em}
+#ve{left:0;top:0;width:1080px;height:330px;background:linear-gradient(#f3f4f6 62%,#f3f4f600)}
+#pil{left:0;width:1080px;top:1226px;text-align:center}#sub{display:inline-block;background:#1d1d1fd9;border-radius:40px;padding:15px 34px;font-size:36px;font-weight:600;color:#a1a1a6}#sub:empty{display:none}#sub .activa{color:#fff}
+#lg{left:270px;top:585px;width:540px}
+</style>
+<div id=esc class=a><div id=ph class=a><div id=hd class=a>Situación de la cartera de créditos</div><div id=is class=a></div>
+<div class=kp style="left:18px;top:275px">Tasa de riesgo<i></i><b></b></div><div class=kp style="left:316px;top:275px">Tasa de mora<i></i><b></b></div>
+<div class=kp style="left:18px;top:490px">Saldo de cartera<i></i><b></b></div><div class=kp style="left:316px;top:490px">Saldo en mora<i></i><b></b></div>
+<div id=gr><svg width=584 height=330 style="overflow:visible"><defs><linearGradient id=gg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color=#1f7ad1 stop-opacity=.28 /><stop offset=1 stop-color=#1f7ad1 stop-opacity=0 /></linearGradient></defs><path id=ar fill=url(#gg) /><path id=ln fill=none stroke=#1f7ad1 stroke-width=8 stroke-linecap=round stroke-linejoin=round /><circle id=pt r=13 fill=#1f7ad1 stroke=#fff stroke-width=6 /></svg></div>
+<div class=fi style="top:1058px"></div><div class=fi style="top:1134px;border-radius:20px 20px 50px 50px"></div>
+<svg id=s class=capa width=620 height=1240></svg><div id=h class=a style="left:0;top:0;transform:translateZ(6px)"></div><div id=fl class="a d3"></div></div></div>
+<div id=ve class=a></div><div id=tt></div><div id=pil class=a><div id=sub></div></div><img id=lg class=a src=logo_recortado.png>
+<script src=../anotaciones.js></script><script>
+const $=i=>document.getElementById(i),A=Anota,AZ='#1f7ad1',cl=A.cl,mix=(a,b,k)=>a+(b-a)*k,seg=(t,a,b)=>A.io((t-a)/(b-a));
+// Flecha 3D: 16 láminas apiladas dan el grosor
+for(let i=0;i<16;i++){const g=document.createElement('div');g.className='a';g.style.transform=`translateZ(${i*3-24}px)`;const c=i==15||i==0?AZ:'#0d4a86';
+ g.innerHTML=`<svg width=270 height=180><path d="M0 90 L112 6 L112 56 L262 56 L262 124 L112 124 L112 174 Z" fill="${c}" stroke="${c}" stroke-width=12 stroke-linejoin=round /></svg>`;$('fl').appendChild(g)}
+A.flecha($('s'),{ini:12.3,fin:15.1,dur:.9,grosor:9,color:AZ,d:'M210 760 C300 735 400 745 452 792'});
+A.etiqueta($('h'),{ini:11.9,fin:15.1,x:40,y:736,texto:'Punto más alto'});
+A.toque($('s'),{ini:16.1,fin:17.8,x:530,y:432,color:'#1d1d1f'});
+// Tomas del teléfono: t, x, y, z, rotX, rotY, rotZ
+const K=[[0,0,1150,-300,38,0,0],[1.7,0,470,-250,22,-14,4],[3.1,0,430,-250,18,-20,5],[4.5,30,330,-420,24,-30,9],[7.2,30,330,-400,20,-24,8],[8.4,-110,300,-250,8,-22,2],[10.9,-110,300,-230,6,-16,1],[12.1,0,-190,520,10,-8,0],[14.7,0,-195,560,6,6,0],[15.9,0,260,-160,6,12,-1],[18.6,0,250,-140,4,-4,0],[19.7,0,1500,-500,35,0,0]];
+const T=[[.2,3,'Tu cooperativa,<br>de un vistazo.'],[3.3,7.2,'Cuatro indicadores.<br>Una sola pantalla.'],[7.5,11,'Señala<br>lo que importa.'],[11.3,15,'Sigue la tendencia.'],[15.4,18.7,'Tocas. Y cambia.']];
+T.forEach(o=>{const d=document.createElement('div');d.className='a ti';d.innerHTML=o[2];$('tt').appendChild(d);o.e=d});
+const F=[[3.6,'Las tarjetas salen de la pantalla'],[7.9,'La flecha viene hacia ti y se aleja'],[11.8,'La cámara se acerca al gráfico'],[15.8,'Un toque cambia el indicador']];
+A.subtitulos($('sub'),F.map(f=>f[1].split(' ').map((p,i)=>({p,t:f[0]+i*.3}))));
+const P=[[36,250],[120,215],[205,232],[290,170],[375,185],[460,95],[548,130]],Q=[[36,100],[120,150],[205,125],[290,195],[375,170],[460,240],[548,215]];
+const cur=p=>p.map((q,i)=>{if(!i)return`M${q}`;const a=p[i-1],m=(a[0]+q[0])/2;return`C${m} ${a[1]} ${m} ${q[1]} ${q}`}).join(' ');
+function render(t){
+ A.render(t);let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],k=seg(t,a[0],b[0]),v=a.map((x,j)=>mix(x,b[j],k));
+ $('ph').style.transform=`translate3d(${v[1]}px,${v[2]}px,${v[3]}px) rotateX(${v[4]}deg) rotateY(${v[5]}deg) rotateZ(${v[6]}deg)`;$('ph').style.visibility=t>19.6?'hidden':'visible';
+ document.querySelectorAll('.kp').forEach((e,j)=>{let z=seg(t,4+j*.28,5+j*.28)*(1-seg(t,6.7,7.6))*150;if(j==1)z+=70*seg(t,8.1,8.9)*(1-seg(t,10.6,11.3));
+  e.style.transform=`translateZ(${z+1}px)`;e.style.boxShadow=`0 ${z*.35}px ${z*.6}px #1d1d1f${Math.round(z>1?38:0).toString(16).padStart(2,'0')}`;
+  const on=(j==1&&t>16.55);e.querySelector('i').style.background=on?AZ:'#d2d2d7'});
+ const n=A.out((t-7.7)/1.1),f=A.inn((t-10.1)/.9),h=Math.sin((t-8.8)*4.2)*cl((t-8.6)*2)*14;
+ $('fl').style.display=t<7.7||t>11?'none':'block';$('fl').style.opacity=1;
+ $('fl').style.transform=`translate3d(${612+h+500*(1-n)+900*f}px,${375-260*(1-n)-700*f}px,${110+1500*(1-n)-2600*f}px) rotateZ(${-8+30*(1-n)}deg) rotateX(${28+300*(1-n)+h*.6-200*f}deg)`;
+ const m=seg(t,16.55,17.5),R=P.map((q,j)=>[q[0],mix(q[1],Q[j][1],m)]),D=cur(R);
+ $('ln').setAttribute('d',D);const L=$('ln').getTotalLength(),r=t<11.2?1:seg(t,11.3,12.9),pt=$('ln').getPointAtLength(L*r);$('ln').setAttribute('stroke-dasharray',`${L*r} ${L+20}`);
+ $('ar').setAttribute('d',D+' L548 300 L36 300 Z');$('ar').style.opacity=r==1?1:cl((r-.7)/.3);$('pt').setAttribute('cx',pt.x);$('pt').setAttribute('cy',pt.y);$('pt').style.opacity=t>11.2&&t<16.2?1:0;
+ T.forEach(o=>{const p=A.out((t-o[0])/.9),q=cl((t-o[1]+.35)/.35);o.e.style.opacity=t<o[0]?0:p*(1-q);o.e.style.transform=`translateY(${(1-p)*36-q*16}px) scale(${.97+.03*p})`;o.e.style.filter=`blur(${(1-p)*12+q*8}px)`});
+ $('ve').style.opacity=t<19?cl((t-10.9)/.5)*(1-cl((t-15)/.5)):0;
+ const l=A.out((t-19.6)/1);$('lg').style.opacity=t<19.6?0:l;$('lg').style.transform=`scale(${.92+.08*l})`;$('lg').style.filter=`blur(${(1-l)*14}px)`;
+}render(0)</script></html>

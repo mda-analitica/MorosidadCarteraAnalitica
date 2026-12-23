@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang=es><meta charset=utf-8><title>Demo de anotaciones</title><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,'Segoe UI',sans-serif;background:linear-gradient(145deg,#132c25,#153a30 45%,#1d4d3f);color:#fff;position:relative}
+.a{position:absolute}#cam{inset:0}svg.capa{position:absolute;inset:0;overflow:visible}
+#ph{left:400px;top:150px;width:620px;height:950px;background:#f3f6f4;border-radius:56px;border:12px solid #0b1a16;overflow:hidden}
+#hd{height:170px;background:url(hdr_sector.png) center/cover;padding:46px 36px;font-size:33px;font-weight:700;line-height:1.2}
+.kp{position:absolute;width:262px;height:180px;background:#fff;border-radius:22px;padding:24px;font-size:25px;font-weight:600;color:#36524a;border:3px solid #dfe8e3}
+.kp i{display:block;height:34px;width:150px;border-radius:8px;background:#cfdcd5;margin-top:22px}.kp b{display:block;height:16px;width:96px;border-radius:8px;background:#dfe8e3;margin-top:16px}
+#gr{left:24px;top:600px;width:548px;height:300px;background:#fff;border-radius:22px;border:3px solid #dfe8e3}
+.etiqueta{position:absolute;background:#fff;color:#153a30;font-size:34px;font-weight:700;line-height:1.2;padding:18px 24px;border-radius:18px;box-shadow:0 10px 30px #0006}
+#nom{left:60px;width:310px;top:200px;font-size:50px;font-weight:700;line-height:1.12;letter-spacing:-.02em}
+#sub{left:60px;width:960px;top:1160px;height:130px;text-align:center;font-size:46px;font-weight:700;line-height:1.3;color:#fff}#sub .activa{color:#f2a81d}
+#gan{left:80px;width:920px;top:430px;font-size:112px;font-weight:700;line-height:1.06;letter-spacing:-.035em}
+#blk{left:240px;top:470px;width:600px;height:220px;background:#fff;border-radius:38px;display:flex;align-items:center;justify-content:center}#blk img{width:480px}
+</style>
+<div id=cam class=a><div id=ph class=a><div id=hd>Situación de la cartera de créditos</div>
+<div class=kp style="left:24px;top:195px">Tasa de riesgo<i></i><b></b></div><div class=kp style="left:310px;top:195px">Tasa de mora<i></i><b></b></div>
+<div class=kp style="left:24px;top:395px">Saldo de cartera<i></i><b></b></div><div class=kp style="left:310px;top:395px">Saldo en mora<i></i><b></b></div>
+<div id=gr class=a><svg width=542 height=294><path id=ln fill=none stroke=#1d6b54 stroke-width=8 stroke-linecap=round stroke-linejoin=round /></svg></div></div>
+<svg id=s class=capa width=1080 height=1350></svg><div id=h class=a style="left:0;top:0"></div></div>
+<div id=nom class=a></div><div id=sub class=a></div><div id=gan class=a>6 formas de señalar un dato</div><div id=blk class=a><img src=logo_recortado.png></div>
+<script src=../anotaciones.js></script><script>
+const $=i=>document.getElementById(i),S=$('s'),H=$('h'),A=Anota;
+// Centros en pantalla: riesgo 567,447 · mora 853,447 · cartera 567,647 · en mora 853,647 · gráfico 436..984 x 762..1062
+A.etiqueta(H,{ini:2.7,fin:5.9,x:60,y:760,w:270,texto:'Empieza por aquí'});
+A.flecha(S,{ini:3.2,fin:5.9,dur:1,d:'M190 745 C180 560 270 440 420 447'});
+A.flechaZoom(S,{ini:6.2,fin:9.6,x:722,y:447,ang:0});
+A.circulo(S,{ini:10,fin:12.8,x:567,y:647,rx:165,ry:112});
+A.subrayado(S,{ini:11,fin:12.8,x:462,y:640,w:200});
+A.foco(S,{ini:13.1,fin:16.1,x:722,y:557,w:262,h:180});
+A.camara($('cam'),[{ini:16.3,fin:20,zoom:1.6,x:710,y:912,cx:590,cy:700}]);
+A.circulo(S,{ini:17.3,fin:19.3,x:866,y:862,rx:36,ry:36,grosor:6});
+A.toque(S,{ini:20.5,fin:22.3,x:853,y:480});
+const P=[[40,220],[120,190],[200,205],[280,150],[360,165],[436,97],[505,125]],Q=[[40,90],[120,130],[200,110],[280,170],[360,150],[436,210],[505,190]];
+const esc=[[2.6,6,'Flecha que se alarga','La flecha crece hasta el dato'],[6,9.8,'Flecha que se acerca y se aleja','Viene hacia ti, señala y se va'],[9.8,12.9,'Círculo y subrayado','Como si lo marcaras a mano'],[12.9,16.3,'Foco','Todo se oscurece menos lo importante'],[16.3,20.1,'','La cámara se acerca al detalle'],[20.1,23,'Toque','Tocas una tarjeta y cambia el gráfico']];
+A.subtitulos($('sub'),esc.map(e=>e[3].split(' ').map((p,i)=>({p,t:e[0]+.3+i*.27}))));
+function render(t){
+ const g=A.out((t+.5)/.6)*(1-A.cl((t-2)/.35));$('gan').style.opacity=g;$('gan').style.transform=`translateY(${-60*A.cl((t-2)/.35)}px)`;
+ const f=A.cl((t-22.9)/.4),p=A.out((t-2.1)/.8);A.render(t);
+ $('ph').style.transform=`translateY(${(1-p)*900}px)`;$('cam').style.opacity=(1-f)*(t<2.1?0:1);
+ const e=esc.find(e=>t>=e[0]&&t<e[1]);$('nom').textContent=e?e[2]:'';if(e){const k=A.out((t-e[0])/.5);$('nom').style.opacity=k*(1-A.cl((t-e[1]+.25)/.25));$('nom').style.transform=`translateX(${(k-1)*50}px)`}
+ const m=A.io((t-20.95)/.7);$('ln').setAttribute('d','M'+P.map((q,i)=>`${q[0]} ${q[1]+(Q[i][1]-q[1])*m}`).join(' L'));
+ document.querySelectorAll('.kp')[1].style.borderColor=t>20.95?'#f2a81d':'#dfe8e3';
+ const b=A.out((t-23.2)/.6);$('blk').style.opacity=b;$('blk').style.transform=`scale(${.85+.15*b})`;
+}render(0)</script></html>
