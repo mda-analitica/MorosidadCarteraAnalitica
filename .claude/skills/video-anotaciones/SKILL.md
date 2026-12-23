@@ -32,8 +32,9 @@ Python necesita: numpy, scipy, soundfile, faster-whisper.
 - No inventar cifras: usar la grabación real o barras sin números.
 
 ## Videos de la app publicada
-- La app (https://coop-credito.lovable.app) incrusta el informe publicado de Power BI; se puede abrir con Playwright (450 px de ancho, deviceScaleFactor 3) y capturar pantallas reales.
+- La app (dirección reservada: pedirla al usuario) incrusta el informe publicado de Power BI; se puede abrir con Playwright (450 px de ancho, deviceScaleFactor 3) y capturar pantallas reales.
 - Instalar la fuente Selawik como sustituta de Segoe UI antes de capturar; sin ella los textos se cortan.
 - Revisar siempre "Filtros aplicados" en Por sector y usar "Limpiar filtros" antes de citar cifras nacionales.
+- No mostrar la dirección de la app en ningún video hasta que el usuario lo autorice.
 - No mostrar cifras de una cooperativa con nombre propio sin aprobación.
 - `app/idea1_recorrido.html`: recorrido con pregunta (29,5 s), cifras de septiembre de 2026.
