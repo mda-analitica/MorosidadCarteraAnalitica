@@ -38,3 +38,4 @@ Python necesita: numpy, scipy, soundfile, faster-whisper.
 - No mostrar la dirección de la app en ningún video hasta que el usuario lo autorice.
 - No mostrar cifras de una cooperativa con nombre propio sin aprobación.
 - `app/idea1_recorrido.html`: recorrido con pregunta (29,5 s), cifras de septiembre de 2026.
+- `cine/`: recorrido cinematográfico (34,8 s) con Remotion y tomas de `video-shotcraft` (foco sobre una tarjeta, página inclinada, foto de grupo). Copiar la carpeta fuera del repositorio, `npm install`, crear el sonido (`python src/musica_base.py m.wav 34.8 && python src/efectos.py m.wav public/rec/sonido.wav`) y `npx remotion render src/index.ts Recorrido salida.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell`. El video completo tarda unos 8 minutos; para corregir una escena, usar `--frames` y empalmar.
