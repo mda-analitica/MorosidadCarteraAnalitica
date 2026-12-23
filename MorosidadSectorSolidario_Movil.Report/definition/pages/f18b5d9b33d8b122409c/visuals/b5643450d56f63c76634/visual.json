@@ -3,10 +3,10 @@
   "name": "b5643450d56f63c76634",
   "position": {
     "x": 26.153846153846153,
-    "y": 2176.1538461538462,
+    "y": 2176.153846153846,
     "z": 61000,
-    "height": 212.30769230769229,
-    "width": 397.69230769230768,
+    "height": 212.3076923076923,
+    "width": 397.6923076923077,
     "tabOrder": 61000
   },
   "visual": {
@@ -442,6 +442,22 @@
           },
           "selector": {
             "metadata": "Medidas.Top 5 tasa riesgo"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Top 5 saldo"
           }
         }
       ]

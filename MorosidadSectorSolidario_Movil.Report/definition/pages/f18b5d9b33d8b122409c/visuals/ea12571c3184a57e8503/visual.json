@@ -3,10 +3,10 @@
   "name": "ea12571c3184a57e8503",
   "position": {
     "x": 16.923076923076923,
-    "y": 622.30769230769226,
+    "y": 622.3076923076923,
     "z": 37000,
     "height": 229.23076923076923,
-    "width": 412.30769230769232,
+    "width": 412.3076923076923,
     "tabOrder": 37000
   },
   "visual": {
@@ -151,6 +151,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -247,6 +254,13 @@
                   "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -271,7 +285,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.25D"
+                  "Value": "9D"
                 }
               }
             },

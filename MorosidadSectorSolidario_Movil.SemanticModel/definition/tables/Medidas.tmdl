@@ -12,10 +12,11 @@ table Medidas
 			        dm_Cuentas[Estado] = "VERDADERO"
 			    )
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: d2072960-139c-4534-836e-64ad45a79ee8
 
-		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+		formatStringDefinition =
+				VAR v = ABS([Saldo en riesgo])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Capital con mora mayor a 30 días (60 en vivienda), cuenta 84. Respeta los filtros de línea, modalidad, producto y altura.
 	measure 'Saldo en mora' =
@@ -28,10 +29,11 @@ table Medidas
 			        dm_Cuentas[Estado] = "VERDADERO"
 			    )
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: d1d9bac3-7c1c-4835-b17c-265b0006f214
 
-		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+		formatStringDefinition =
+				VAR v = ABS([Saldo en mora])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Cartera bruta de capital (cuenta 14, categorías A a E) de la línea o modalidad del contexto. Denominador de Tasa riesgo.
 	measure 'Saldo total' =
@@ -42,10 +44,11 @@ table Medidas
 			    ALLEXCEPT(dm_Cuentas, dm_Cuentas[Línea], dm_Cuentas[Modalidad], dm_Cuentas[Producto]),
 			    dm_Cuentas[Tipo] = "Riesgo"
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 672bd395-8f50-48a6-99d7-d7533acda709
 
-		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+		formatStringDefinition =
+				VAR v = ABS([Saldo total])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Capital total de la cuenta 84 (todas las franjas de mora) de la línea o modalidad del contexto. Denominador de Tasa mora.
 	measure 'Cartera total cuenta 84' =
@@ -56,8 +59,11 @@ table Medidas
 			    ALLEXCEPT(dm_Cuentas, dm_Cuentas[Línea], dm_Cuentas[Modalidad], dm_Cuentas[Producto]),
 			    dm_Cuentas[Tipo] = "Mora"
 			)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: ffb238bc-ca6f-5d2a-a645-f341bb66c39e
+
+		formatStringDefinition =
+				VAR v = ABS([Cartera total cuenta 84])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Indicador de cartera por mora: Saldo en mora / Cartera total cuenta 84, de la misma línea o modalidad. Queda en blanco si la entidad no reportó la cuenta 84 o si no hay saldo para esa franja (así el tooltip por altura solo muestra las franjas de la línea).
 	measure 'Tasa mora' =
@@ -89,8 +95,11 @@ table Medidas
 			    ALLEXCEPT(dm_Cuentas, dm_Cuentas[Línea], dm_Cuentas[Modalidad], dm_Cuentas[Producto]),
 			    dm_Cuentas[Tipo] = "Deterioro"
 			)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 081c6243-97f3-5c08-b08f-1afdf265bb1e
+
+		formatStringDefinition =
+				VAR v = ABS([Deterioro individual])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Deterioro general de cartera (1468). Solo se suma en el total de la entidad o del sector.
 	measure 'Deterioro general' =
@@ -101,13 +110,19 @@ table Medidas
 			    ALLEXCEPT(dm_Cuentas, dm_Cuentas[Línea], dm_Cuentas[Modalidad], dm_Cuentas[Producto]),
 			    dm_Cuentas[Tipo] = "Deterioro general"
 			)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: abd1ef4b-bb00-52f2-a3cb-ebefa3fb23d0
+
+		formatStringDefinition =
+				VAR v = ABS([Deterioro general])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Deterioro individual más deterioro general (este último solo cuando no hay filtro de línea o modalidad).
 	measure 'Deterioro total' = [Deterioro individual] + [Deterioro general]
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 960ad8ec-1700-5760-a0be-8350194caa07
+
+		formatStringDefinition =
+				VAR v = ABS([Deterioro total])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Indicador de cobertura de la cartera en riesgo: deterioro / cartera calificada en B, C, D y E. Por modalidad usa solo el deterioro individual; en el total suma también el deterioro general.
 	measure 'Cobertura cartera en riesgo' = DIVIDE([Deterioro total], [Saldo en riesgo])
@@ -180,8 +195,11 @@ table Medidas
 			        dm_Cuentas[Estado] = "VERDADERO"
 			    )
 			)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 30066e1a-8168-40ae-a6f2-98f0eaee70e4
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo en mora sin filtros])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Igual a Riesgo/Mora (no quita filtros). Se conserva porque lo usan visuales existentes.
 	measure 'Riesgo/Mora sin filtros' = [Riesgo/Mora]
@@ -235,8 +253,11 @@ table Medidas
 		lineageTag: eefe523f-778f-4f53-8f63-a654592a24fc
 
 	measure Saldo = CALCULATE(SUM(tb_Balance[VALOR EN PESOS]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 3deb1b1f-69ba-4bf0-9a0d-7661fc6e9846
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	measure 'Cantidad de entidades' = DISTINCTCOUNT(tb_Balance[CODIGO ENTIDAD])
 		formatString: 0
@@ -244,23 +265,35 @@ table Medidas
 
 	/// Saldo en mora de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Saldo en mora con entidad seleccionada' = CALCULATE([Saldo en mora], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 912a2da5-8af3-4a6a-bcd0-810bc972ca4c
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo en mora con entidad seleccionada])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Saldo en riesgo de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Saldo en riesgo con entidad seleccionada' = CALCULATE([Saldo en riesgo], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 7241d9b9-bee5-4f30-a959-2229849342bb
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo en riesgo con entidad seleccionada])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Saldo total de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Saldo total con entidad seleccionada' = CALCULATE([Saldo total], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: ee2fa52c-4f20-4f5e-8a3a-29fee87084f8
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo total con entidad seleccionada])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Cartera total cuenta 84 de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Cartera total cuenta 84 con entidad seleccionada' = CALCULATE([Cartera total cuenta 84], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 8993baf4-411b-5d63-9032-624380530426
+
+		formatStringDefinition =
+				VAR v = ABS([Cartera total cuenta 84 con entidad seleccionada])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Tasa mora de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Tasa mora con entidad seleccionada' = CALCULATE([Tasa mora], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
@@ -279,18 +312,27 @@ table Medidas
 
 	/// Deterioro individual de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Deterioro individual con entidad seleccionada' = CALCULATE([Deterioro individual], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: f6015d22-aa41-55e2-a0a3-c3b824aac388
+
+		formatStringDefinition =
+				VAR v = ABS([Deterioro individual con entidad seleccionada])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Deterioro general de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Deterioro general con entidad seleccionada' = CALCULATE([Deterioro general], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: f71b29f9-9472-5cf3-887e-880c5a6a9d59
+
+		formatStringDefinition =
+				VAR v = ABS([Deterioro general con entidad seleccionada])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Deterioro total de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Deterioro total con entidad seleccionada' = CALCULATE([Deterioro total], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 0325a4a8-2adc-5958-8e48-e42d17ace57b
+
+		formatStringDefinition =
+				VAR v = ABS([Deterioro total con entidad seleccionada])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Cobertura cartera en riesgo de las entidades elegidas en el segmentador de entidad seleccionada.
 	measure 'Cobertura cartera en riesgo con entidad seleccionada' = CALCULATE([Cobertura cartera en riesgo], TREATAS(VALUES(dm_EntidadSeleccionada[CODIGO ENTIDAD]), tb_Balance[CODIGO ENTIDAD]))
@@ -312,7 +354,7 @@ table Medidas
 		formatString: d/MM/yyyy
 		lineageTag: 371ccc61-be38-8c98-e49b-bd9f8f32b97c
 
-	measure 'Fecha de corte texto' = "Datos a " & FORMAT([Fecha de corte], "MMMM ""de"" yyyy")
+	measure 'Fecha de corte texto' = "Datos a " & FORMAT([Fecha de corte], "MMMM ""de"" yyyy", "es-CO")
 		lineageTag: 663a3447-1a38-7c24-4363-4d106ffa9f19
 
 	/// Fecha que publica la Supersolidaria en la página de entidades vigiladas que reportan información.
@@ -322,7 +364,7 @@ table Medidas
 			    IF(
 			        ISBLANK(f),
 			        "Supersolidaria: fecha de publicación no disponible",
-			        "Supersolidaria publicó el " & FORMAT(f, "d ""de"" MMMM ""de"" yyyy")
+			        "Supersolidaria publicó el " & FORMAT(f, "d ""de"" MMMM ""de"" yyyy", "es-CO")
 			    )
 		lineageTag: f02a7fe4-a5b8-2ad1-2d16-83f02abf5046
 
@@ -368,7 +410,7 @@ table Medidas
 			        TRUE(),
 			        ISBLANK(Nombre), "Elige tu entidad en «Su entidad cooperativa» para ver su posición.",
 			        ISBLANK(Pos), Nombre & " no tiene dato o no cumple los filtros de esta página.",
-			        Nombre & " es la número " & Pos & " entre " & Total & " entidades en tasa de mora (1 = la más baja)."
+			        Nombre & ": puesto " & Pos & " de " & Total & " en tasa de mora (1 = la más baja)"
 			    )
 		lineageTag: 8742b1a6-a2d5-a58b-1bdb-4ca442373a37
 
@@ -414,7 +456,7 @@ table Medidas
 			        TRUE(),
 			        ISBLANK(Nombre), "Elige tu entidad en «Su entidad cooperativa» para ver su posición.",
 			        ISBLANK(Pos), Nombre & " no tiene dato o no cumple los filtros de esta página.",
-			        Nombre & " es la número " & Pos & " entre " & Total & " entidades en tasa de riesgo (1 = la más baja)."
+			        Nombre & ": puesto " & Pos & " de " & Total & " en tasa de riesgo (1 = la más baja)"
 			    )
 		lineageTag: b72c2759-d57d-bb29-6205-4ad7b0542a51
 
@@ -460,7 +502,7 @@ table Medidas
 			        TRUE(),
 			        ISBLANK(Nombre), "Elige tu entidad en «Su entidad cooperativa» para ver su posición.",
 			        ISBLANK(Pos), Nombre & " no tiene dato o no cumple los filtros de esta página.",
-			        Nombre & " es la número " & Pos & " entre " & Total & " entidades en riesgo/mora (1 = la más baja)."
+			        Nombre & ": puesto " & Pos & " de " & Total & " en riesgo/mora (1 = la más baja)"
 			    )
 		lineageTag: 0d2fb648-4f0a-2b9c-5257-85ab513b6658
 
@@ -506,7 +548,7 @@ table Medidas
 			        TRUE(),
 			        ISBLANK(Nombre), "Elige tu entidad en «Su entidad cooperativa» para ver su posición.",
 			        ISBLANK(Pos), Nombre & " no tiene dato o no cumple los filtros de esta página.",
-			        Nombre & " es la número " & Pos & " entre " & Total & " entidades en saldo de cartera total (1 = la de mayor saldo)."
+			        Nombre & ": puesto " & Pos & " de " & Total & " en saldo de cartera (1 = el mayor)"
 			    )
 		lineageTag: f1ed7fc7-371e-a440-b27d-3f717fdef67a
 
@@ -552,7 +594,7 @@ table Medidas
 			        TRUE(),
 			        ISBLANK(Nombre), "Elige tu entidad en «Su entidad cooperativa» para ver su posición.",
 			        ISBLANK(Pos), Nombre & " no tiene dato o no cumple los filtros de esta página.",
-			        Nombre & " es la número " & Pos & " entre " & Total & " entidades en saldo en mora (1 = la de mayor saldo)."
+			        Nombre & ": puesto " & Pos & " de " & Total & " en saldo en mora (1 = el mayor)"
 			    )
 		lineageTag: b72c72e7-e705-aaa4-be07-fe7193d87697
 
@@ -562,8 +604,11 @@ table Medidas
 
 	/// Saldo en mora de la entidad seleccionada; vacío si no hay una línea seleccionada.
 	measure 'Detalle saldo en mora' = IF([Hay línea seleccionada], [Saldo en mora con entidad seleccionada])
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: c03097f0-416c-aa7f-c6ae-4806846aa1e5
+
+		formatStringDefinition =
+				VAR v = ABS([Detalle saldo en mora])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Tasa de mora de la entidad seleccionada; vacía si no hay una línea seleccionada.
 	measure 'Detalle tasa mora' = IF([Hay línea seleccionada], [Tasa mora con entidad seleccionada])
@@ -572,8 +617,11 @@ table Medidas
 
 	/// Saldo en riesgo (B a E) de la entidad seleccionada; vacío si no hay una línea seleccionada.
 	measure 'Detalle saldo en riesgo' = IF([Hay línea seleccionada], [Saldo en riesgo con entidad seleccionada])
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: b0aa7729-4939-57cc-25cf-b58c622ab53c
+
+		formatStringDefinition =
+				VAR v = ABS([Detalle saldo en riesgo])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Tasa de riesgo de la entidad seleccionada; vacía si no hay una línea seleccionada.
 	measure 'Detalle tasa riesgo' = IF([Hay línea seleccionada], [Tasa riesgo con entidad seleccionada])
@@ -581,11 +629,11 @@ table Medidas
 		lineageTag: 1aa80ec5-333e-e60d-5061-8031a8a30b19
 
 	/// Título del detalle de mora, o la invitación a tocar una línea cuando no hay selección.
-	measure 'Mensaje detalle mora' = IF([Hay línea seleccionada], "Mora de " & SELECTEDVALUE(dm_Cuentas[Línea]) & " por días de vencimiento", "Toca una línea de crédito en la gráfica de arriba para ver el detalle")
+	measure 'Mensaje detalle mora' = IF([Hay línea seleccionada], "Mora de " & SELECTEDVALUE(dm_Cuentas[Línea]) & " por días de vencimiento", "Toca una línea en la gráfica para ver su detalle")
 		lineageTag: feba3d6b-c097-c922-51ef-16ba15022489
 
 	/// Título del detalle de riesgo, o la invitación a tocar una línea cuando no hay selección.
-	measure 'Mensaje detalle riesgo' = IF([Hay línea seleccionada], "Riesgo de " & SELECTEDVALUE(dm_Cuentas[Línea]) & " por calificación", "Toca una línea de crédito en la gráfica de arriba para ver el detalle")
+	measure 'Mensaje detalle riesgo' = IF([Hay línea seleccionada], "Riesgo de " & SELECTEDVALUE(dm_Cuentas[Línea]) & " por calificación", "Toca una línea en la gráfica para ver su detalle")
 		lineageTag: 552e2c3a-cedd-5022-652f-8bf1e3efaeb7
 
 	/// 1 si la entidad (Su entidad) está entre las elegidas en «Entidades a comparar». Filtra la lista del paso 2.
@@ -597,14 +645,14 @@ table Medidas
 
 	/// Mes y año del último corte, con mayúscula inicial (ej. Agosto 2026). Para la franja de Inicio.
 	measure 'Corte texto corto' =
-			VAR t = FORMAT([Fecha de corte], "MMMM yyyy")
+			VAR t = FORMAT([Fecha de corte], "MMMM yyyy", "es-CO")
 			RETURN UPPER(LEFT(t, 1)) & MID(t, 2, 50)
 		lineageTag: b5068064-98bf-5301-a551-4a095fab27d2
 
 	/// Fecha de publicación de la Supersolidaria en formato dd/mm/aaaa. Para la franja de Inicio.
 	measure 'Fecha Supersolidaria corta' =
 			VAR f = MAX('Fecha Supersolidaria'[Fecha publicación])
-			RETURN IF(ISBLANK(f), "No disponible", FORMAT(f, "dd/MM/yyyy"))
+			RETURN IF(ISBLANK(f), "No disponible", FORMAT(f, "dd/MM/yyyy", "es-CO"))
 		lineageTag: bd44a948-3d52-5dc4-bf49-d936e38ce2c9
 
 	/// Número de entidades que reportaron en el último corte. Para la franja de Inicio.
@@ -617,7 +665,7 @@ table Medidas
 	/// Texto con cuántas entidades hay marcadas en 'Entidades a comparar' (página Benchmarking · filtros).
 	measure 'Entidades seleccionadas texto' =
 			VAR n = IF(ISFILTERED(dm_Entidades[SIGLA]), COUNTROWS(VALUES(dm_Entidades[SIGLA])), 0)
-			RETURN SWITCH(TRUE(), n = 0, "Ninguna seleccionada", n = 1, "1 seleccionada (elige al menos 2)", n & " seleccionadas")
+			RETURN SWITCH(TRUE(), n = 0, "Sin elegir: se compara con todas", n = 1, "1 seleccionada (elige al menos 2)", n & " seleccionadas")
 		lineageTag: 4c030f99-1479-56e2-9eb2-f4b5018b75f9
 
 	/// Texto bajo el buscador de la página Entidad · filtros (ej. 167 cooperativas, en orden alfabético).
@@ -640,15 +688,15 @@ table Medidas
 	/// Mes del corte anterior, ej. jul 2026.
 	measure 'Mes corte anterior texto' =
 			VAR d = [Fecha corte anterior]
-			RETURN LEFT(FORMAT(d, "MMMM"), 3) & " " & YEAR(d)
+			RETURN LEFT(FORMAT(d, "MMMM", "es-CO"), 3) & " " & YEAR(d)
 		lineageTag: 4a2b9c33-c32b-55b4-b5e5-4b5707ca1ed8
 
 	/// Línea bajo el título de Por sector.
-	measure 'Corte encabezado texto' = "Datos con corte a " & FORMAT([Fecha de corte], "MMMM ""de"" yyyy")
+	measure 'Corte encabezado texto' = "Datos con corte a " & FORMAT([Fecha de corte], "MMMM ""de"" yyyy", "es-CO")
 		lineageTag: e291225f-eef8-5ccd-b58b-b2008652bbf0
 
 	/// Título de la sección de indicadores de Por sector.
-	measure 'Resumen corte título' = "Resumen de " & FORMAT([Fecha de corte], "MMMM")
+	measure 'Resumen corte título' = "Resumen de " & FORMAT([Fecha de corte], "MMMM", "es-CO")
 		lineageTag: 2a077cc9-3084-5689-991f-3eb0db0b9f15
 
 	/// Tasa de riesgo en el último corte, con los filtros de entidad.
@@ -669,29 +717,41 @@ table Medidas
 	measure 'Saldo total corte' =
 			VAR f = [Fecha de corte]
 			RETURN CALCULATE([Saldo total], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 5c4d7eff-9f14-5368-8668-5f52d3b762ad
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo total corte])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Saldo en mora en el último corte.
 	measure 'Saldo en mora corte' =
 			VAR f = [Fecha de corte]
 			RETURN CALCULATE([Saldo en mora], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 91dd66aa-2cf6-5015-b23a-c6c938c70b73
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo en mora corte])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Saldo en riesgo (B a E) en el último corte.
 	measure 'Saldo en riesgo corte' =
 			VAR f = [Fecha de corte]
 			RETURN CALCULATE([Saldo en riesgo], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 1984855a-c102-5e5c-b672-636522400ff8
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo en riesgo corte])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Denominador de la tasa de mora en el último corte.
 	measure 'Cartera total cuenta 84 corte' =
 			VAR f = [Fecha de corte]
 			RETURN CALCULATE([Cartera total cuenta 84], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 9cd22011-8df5-522f-ab87-67a9c4a14982
+
+		formatStringDefinition =
+				VAR v = ABS([Cartera total cuenta 84 corte])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Tasa de riesgo en el corte anterior.
 	measure 'Tasa riesgo corte anterior' =
@@ -711,34 +771,40 @@ table Medidas
 	measure 'Saldo total corte anterior' =
 			VAR f = [Fecha corte anterior]
 			RETURN CALCULATE([Saldo total], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: eee52898-ffa1-5c50-a2c4-8fa22a421b2e
+
+		formatStringDefinition =
+				VAR v = ABS([Saldo total corte anterior])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Saldo en mora en el corte anterior.
 	measure 'Saldo en mora corte anterior' =
 			VAR f = [Fecha corte anterior]
 			RETURN CALCULATE([Saldo en mora], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f)
-		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: dac84738-6bae-578b-8514-33955317b4f5
 
+		formatStringDefinition =
+				VAR v = ABS([Saldo en mora corte anterior])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
+
 	/// Tarjeta de Por sector.
-	measure 'KPI tasa riesgo' = IF(ISBLANK([Tasa riesgo corte]), "Sin dato", FORMAT([Tasa riesgo corte], "0.00 %"))
+	measure 'KPI tasa riesgo' = IF(ISBLANK([Tasa riesgo corte]), "Sin dato", FORMAT([Tasa riesgo corte], "0.00 %", "es-CO"))
 		lineageTag: ad9e87bb-52cd-5471-b19b-b255d0da613e
 
 	/// Tarjeta de Por sector.
-	measure 'KPI tasa mora' = IF(ISBLANK([Tasa mora corte]), "Sin dato", FORMAT([Tasa mora corte], "0.00 %"))
+	measure 'KPI tasa mora' = IF(ISBLANK([Tasa mora corte]), "Sin dato", FORMAT([Tasa mora corte], "0.00 %", "es-CO"))
 		lineageTag: e449476e-8368-5ecd-8c37-9e292484e86a
 
 	/// Tarjeta de Por sector.
 	measure 'KPI saldo cartera' =
 			VAR v = [Saldo total corte]
-			RETURN IF(ISBLANK(v), "Sin dato", IF(ABS(v) >= 1E12, "$" & FORMAT(v / 1E12, IF(ABS(v) >= 1E13, "#,0.0", "#,0.00")) & " billones", "$" & FORMAT(v / 1E9, "#,0") & " mil millones"))
+			RETURN SWITCH(TRUE(), ISBLANK(v), "Sin dato", ABS(v) >= 1E13, "$" & FORMAT(v / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v) >= 1E12, "$" & FORMAT(v / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v) >= 1E11, "$" & FORMAT(v / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v) >= 1E9, "$" & FORMAT(v / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v) >= 1E8, "$" & FORMAT(v / 1E6, "#,0", "es-CO") & " mill.", ABS(v) >= 1E6, "$" & FORMAT(v / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v, "#,0", "es-CO"))
 		lineageTag: 287f3252-3e18-587f-9cd8-5475cc65b326
 
 	/// Tarjeta de Por sector.
 	measure 'KPI saldo en mora' =
 			VAR v = [Saldo en mora corte]
-			RETURN IF(ISBLANK(v), "Sin dato", IF(ABS(v) >= 1E12, "$" & FORMAT(v / 1E12, IF(ABS(v) >= 1E13, "#,0.0", "#,0.00")) & " billones", "$" & FORMAT(v / 1E9, "#,0") & " mil millones"))
+			RETURN SWITCH(TRUE(), ISBLANK(v), "Sin dato", ABS(v) >= 1E13, "$" & FORMAT(v / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v) >= 1E12, "$" & FORMAT(v / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v) >= 1E11, "$" & FORMAT(v / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v) >= 1E9, "$" & FORMAT(v / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v) >= 1E8, "$" & FORMAT(v / 1E6, "#,0", "es-CO") & " mill.", ABS(v) >= 1E6, "$" & FORMAT(v / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v, "#,0", "es-CO"))
 		lineageTag: 22cb4a12-a098-5884-afb9-3310f57ff192
 
 	/// Cambio en puntos porcentuales frente al corte anterior.
@@ -746,7 +812,7 @@ table Medidas
 			VAR a = [Tasa riesgo corte]
 			VAR b = [Tasa riesgo corte anterior]
 			VAR d = (a - b) * 100
-			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d), "0.00") & " pp " & IF(d < 0, "menos", IF(d > 0, "más", "igual")) & " que en " & [Mes corte anterior texto])
+			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d), "0.00", "es-CO") & " pp vs. " & [Mes corte anterior texto])
 		lineageTag: 6cb8af5f-9884-541d-94b6-4bfc1ba8a4f3
 
 	/// Cambio en puntos porcentuales frente al corte anterior.
@@ -754,7 +820,7 @@ table Medidas
 			VAR a = [Tasa mora corte]
 			VAR b = [Tasa mora corte anterior]
 			VAR d = (a - b) * 100
-			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d), "0.00") & " pp " & IF(d < 0, "menos", IF(d > 0, "más", "igual")) & " que en " & [Mes corte anterior texto])
+			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d), "0.00", "es-CO") & " pp vs. " & [Mes corte anterior texto])
 		lineageTag: c2022773-16d6-5216-9363-52713e239b78
 
 	/// Cambio porcentual frente al corte anterior.
@@ -762,7 +828,7 @@ table Medidas
 			VAR a = [Saldo total corte]
 			VAR b = [Saldo total corte anterior]
 			VAR d = DIVIDE(a, b) - 1
-			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d) * 100, "0.0") & " % " & IF(d < 0, "menos", IF(d > 0, "más", "igual")) & " que en " & [Mes corte anterior texto])
+			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d) * 100, "0.0", "es-CO") & " % vs. " & [Mes corte anterior texto])
 		lineageTag: 88da7af5-76f9-531a-819e-d0bb4e0186c4
 
 	/// Cambio porcentual frente al corte anterior.
@@ -770,7 +836,7 @@ table Medidas
 			VAR a = [Saldo en mora corte]
 			VAR b = [Saldo en mora corte anterior]
 			VAR d = DIVIDE(a, b) - 1
-			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d) * 100, "0.0") & " % " & IF(d < 0, "menos", IF(d > 0, "más", "igual")) & " que en " & [Mes corte anterior texto])
+			RETURN IF(ISBLANK(a) || ISBLANK(b), "", IF(d < 0, "▼ ", IF(d > 0, "▲ ", "= ")) & FORMAT(ABS(d) * 100, "0.0", "es-CO") & " % vs. " & [Mes corte anterior texto])
 		lineageTag: 036fc8e8-6264-551c-984e-afb7eb92c41b
 
 	/// Resumen de los filtros de la página Sector · filtros.
@@ -778,7 +844,7 @@ table Medidas
 			VAR nt = COUNTROWS(VALUES(dm_Entidades[TIPO ENTIDAD SOLIDARIA]))
 			VAR nd = COUNTROWS(VALUES(dm_Entidades[DEPARTAMENTO]))
 			VAR nm = COUNTROWS(VALUES(dm_Entidades[MUNICIPIO]))
-			VAR t = IF(ISFILTERED(dm_Entidades[TIPO ENTIDAD SOLIDARIA]), IF(nt = 1, SELECTEDVALUE(dm_Entidades[TIPO ENTIDAD SOLIDARIA]), nt & " tipos de entidad"), "Todas las entidades")
+			VAR t = IF(ISFILTERED(dm_Entidades[TIPO ENTIDAD SOLIDARIA]), IF(nt = 1, SUBSTITUTE(SUBSTITUTE(SELECTEDVALUE(dm_Entidades[TIPO ENTIDAD SOLIDARIA]), " de ahorro y credito", ""), " con ahorro y credito", ""), nt & " tipos de entidad"), "Todas las entidades")
 			VAR g = SWITCH(TRUE(),
 			    ISFILTERED(dm_Entidades[MUNICIPIO]), IF(nm = 1, SELECTEDVALUE(dm_Entidades[MUNICIPIO]), nm & " municipios"),
 			    ISFILTERED(dm_Entidades[DEPARTAMENTO]), IF(nd = 1, SELECTEDVALUE(dm_Entidades[DEPARTAMENTO]), nd & " departamentos"),
@@ -786,13 +852,17 @@ table Medidas
 			RETURN t & ", " & g
 		lineageTag: 8c20c45a-3672-58bd-934d-77a1b3406178
 
+	/// Línea de Benchmarking: qué filtros de Sector · filtros afectan la comparación.
+	measure 'Filtro activo texto' = "Muestra: " & [Filtros aplicados texto]
+		lineageTag: 9b92b920-37c6-58a9-aa35-3a59ed499efb
+
 	/// Título de la gráfica de evolución según el indicador elegido.
 	measure 'Evolución título' =
 			VAR o = SELECTEDVALUE('Indicadores gráfico de líneas'[Parámetro Orden], 0)
 			VAR i = SWITCH(o, 1, "Tasa de mora", 2, "Saldo de cartera", 3, "Saldo en mora", "Tasa de riesgo")
 			VAR f0 = CALCULATE(MIN(tb_Balance[Fecha reporte]), REMOVEFILTERS())
 			VAR f1 = [Fecha de corte]
-			RETURN i & ", " & LEFT(FORMAT(f0, "MMMM"), 3) & " " & YEAR(f0) & " a " & LEFT(FORMAT(f1, "MMMM"), 3) & " " & YEAR(f1)
+			RETURN i & ", " & LEFT(FORMAT(f0, "MMMM", "es-CO"), 3) & " " & YEAR(f0) & " a " & LEFT(FORMAT(f1, "MMMM", "es-CO"), 3) & " " & YEAR(f1)
 		lineageTag: 1ee65a04-7b67-5260-ae63-3d79eaf6b772
 
 	/// Subtítulo de la gráfica de evolución: valor inicial y final.
@@ -804,8 +874,8 @@ table Medidas
 			VAR v0 = SWITCH(i, "Tasa de mora", CALCULATE([Tasa mora], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), "Saldo de cartera", CALCULATE([Saldo total], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), "Saldo en mora", CALCULATE([Saldo en mora], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), CALCULATE([Tasa riesgo], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0))
 			VAR v1 = SWITCH(i, "Tasa de mora", CALCULATE([Tasa mora], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), "Saldo de cartera", CALCULATE([Saldo total], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), "Saldo en mora", CALCULATE([Saldo en mora], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), CALCULATE([Tasa riesgo], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1))
 			VAR esTasa = i IN {"Tasa de riesgo", "Tasa de mora"}
-			VAR t0 = IF(esTasa, FORMAT(v0, "0.00 %"), IF(ISBLANK(v0), "Sin dato", IF(ABS(v0) >= 1E12, "$" & FORMAT(v0 / 1E12, IF(ABS(v0) >= 1E13, "#,0.0", "#,0.00")) & " billones", "$" & FORMAT(v0 / 1E9, "#,0") & " mil millones")))
-			VAR t1 = IF(esTasa, FORMAT(v1, "0.00 %"), IF(ISBLANK(v1), "Sin dato", IF(ABS(v1) >= 1E12, "$" & FORMAT(v1 / 1E12, IF(ABS(v1) >= 1E13, "#,0.0", "#,0.00")) & " billones", "$" & FORMAT(v1 / 1E9, "#,0") & " mil millones")))
+			VAR t0 = IF(esTasa, FORMAT(v0, "0.00 %", "es-CO"), SWITCH(TRUE(), ISBLANK(v0), "Sin dato", ABS(v0) >= 1E13, "$" & FORMAT(v0 / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v0) >= 1E12, "$" & FORMAT(v0 / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v0) >= 1E11, "$" & FORMAT(v0 / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v0) >= 1E9, "$" & FORMAT(v0 / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v0) >= 1E8, "$" & FORMAT(v0 / 1E6, "#,0", "es-CO") & " mill.", ABS(v0) >= 1E6, "$" & FORMAT(v0 / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v0, "#,0", "es-CO")))
+			VAR t1 = IF(esTasa, FORMAT(v1, "0.00 %", "es-CO"), SWITCH(TRUE(), ISBLANK(v1), "Sin dato", ABS(v1) >= 1E13, "$" & FORMAT(v1 / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v1) >= 1E12, "$" & FORMAT(v1 / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v1) >= 1E11, "$" & FORMAT(v1 / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v1) >= 1E9, "$" & FORMAT(v1 / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v1) >= 1E8, "$" & FORMAT(v1 / 1E6, "#,0", "es-CO") & " mill.", ABS(v1) >= 1E6, "$" & FORMAT(v1 / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v1, "#,0", "es-CO")))
 			RETURN IF(ISBLANK(v0) || ISBLANK(v1), "", IF(v1 < v0, "Bajó", IF(v1 > v0, "Subió", "Se mantuvo")) & " de " & t0 & " a " & t1 & " (total con los filtros aplicados)")
 		lineageTag: c09460ab-91e2-51a6-920b-8d5d4339dec8
 
@@ -815,11 +885,11 @@ table Medidas
 		lineageTag: 3bc8f126-75c0-5636-a968-66a4e053ba4f
 
 	/// Referencia del sector bajo la gráfica de tasas por línea.
-	measure 'Tasas del sector texto' = "Mora del sector " & FORMAT(CALCULATE([Tasa mora corte], REMOVEFILTERS(dm_Cuentas[Línea])), "0.00 %") & "   ·   Riesgo del sector " & FORMAT(CALCULATE([Tasa riesgo corte], REMOVEFILTERS(dm_Cuentas[Línea])), "0.00 %")
+	measure 'Tasas del sector texto' = "Mora del sector " & FORMAT(CALCULATE([Tasa mora corte], REMOVEFILTERS(dm_Cuentas[Línea])), "0.00 %", "es-CO") & "   ·   Riesgo del sector " & FORMAT(CALCULATE([Tasa riesgo corte], REMOVEFILTERS(dm_Cuentas[Línea])), "0.00 %", "es-CO")
 		lineageTag: 439e8655-dd94-5207-83c4-0b4c7ca09184
 
 	/// Título de la tabla de mora por altura.
-	measure 'Detalle mora título' = IF([Hay línea seleccionada], SELECTEDVALUE(dm_Cuentas[Línea]) & ": mora por altura de mora", "Toca una línea en la gráfica de arriba para ver su detalle")
+	measure 'Detalle mora título' = IF([Hay línea seleccionada], SELECTEDVALUE(dm_Cuentas[Línea]) & ": mora por altura de mora", "Toca una línea en la gráfica para ver su detalle")
 		lineageTag: 185c0422-5664-528b-9f90-509be07e58d6
 
 	/// Título de la tabla de riesgo por calificación.
@@ -827,13 +897,16 @@ table Medidas
 		lineageTag: c399feea-4b82-578f-8c2f-74658f55a4cb
 
 	/// Subtítulo de las tablas de detalle.
-	measure 'Detalle saldo línea texto' = IF([Hay línea seleccionada], "Saldo de la línea: " & IF(ISBLANK([Saldo total corte]), "Sin dato", IF(ABS([Saldo total corte]) >= 1E12, "$" & FORMAT([Saldo total corte] / 1E12, IF(ABS([Saldo total corte]) >= 1E13, "#,0.0", "#,0.00")) & " billones", "$" & FORMAT([Saldo total corte] / 1E9, "#,0") & " mil millones")), "")
+	measure 'Detalle saldo línea texto' = IF([Hay línea seleccionada], "Saldo de la línea: " & SWITCH(TRUE(), ISBLANK([Saldo total corte]), "Sin dato", ABS([Saldo total corte]) >= 1E13, "$" & FORMAT([Saldo total corte] / 1E12, "#,0.0", "es-CO") & " bill.", ABS([Saldo total corte]) >= 1E12, "$" & FORMAT([Saldo total corte] / 1E12, "#,0.00", "es-CO") & " bill.", ABS([Saldo total corte]) >= 1E11, "$" & FORMAT([Saldo total corte] / 1E9, "#,0", "es-CO") & " mil mill.", ABS([Saldo total corte]) >= 1E9, "$" & FORMAT([Saldo total corte] / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS([Saldo total corte]) >= 1E8, "$" & FORMAT([Saldo total corte] / 1E6, "#,0", "es-CO") & " mill.", ABS([Saldo total corte]) >= 1E6, "$" & FORMAT([Saldo total corte] / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT([Saldo total corte], "#,0", "es-CO")), "")
 		lineageTag: a7437ada-024e-525d-8f10-f6adc01e516c
 
 	/// Saldo en mora por altura de la línea seleccionada (millones).
 	measure 'Detalle mora saldo' = IF([Hay línea seleccionada], [Saldo en mora corte])
-		formatString: \$#,0,,\ \M;(\$#,0,,\ \M);\$#,0,,\ \M
 		lineageTag: 79793a10-f4c5-504c-8696-8cf8c9c4644a
+
+		formatStringDefinition =
+				VAR v = ABS([Detalle mora saldo])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Aporte de cada altura a la tasa de mora de la línea. La suma es la tasa de mora de la línea.
 	measure 'Detalle mora aporte' = IF([Hay línea seleccionada], DIVIDE([Saldo en mora corte], [Cartera total cuenta 84 corte]))
@@ -842,8 +915,11 @@ table Medidas
 
 	/// Saldo en riesgo por calificación de la línea seleccionada (millones).
 	measure 'Detalle riesgo saldo' = IF([Hay línea seleccionada], [Saldo en riesgo corte])
-		formatString: \$#,0,,\ \M;(\$#,0,,\ \M);\$#,0,,\ \M
 		lineageTag: 03d41f95-da85-56b9-9716-74655941af5b
+
+		formatStringDefinition =
+				VAR v = ABS([Detalle riesgo saldo])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Aporte de cada calificación a la tasa de riesgo de la línea. La suma es la tasa de riesgo de la línea.
 	measure 'Detalle riesgo aporte' = IF([Hay línea seleccionada], DIVIDE([Saldo en riesgo corte], [Saldo total corte]))
@@ -857,10 +933,13 @@ table Medidas
 		formatString: 0
 		lineageTag: 1bf884f1-4015-5740-93f8-babc3cab1ff5
 
-	/// Saldo de cartera en billones, solo top 5.
-	measure 'Top 5 saldo' = IF(NOT ISBLANK([Top 5 posición]), [Saldo total corte] / 1E12)
-		formatString: \$#,0.00\ \b\i\l\l\.
+	/// Saldo de cartera, solo top 5.
+	measure 'Top 5 saldo' = IF(NOT ISBLANK([Top 5 posición]), [Saldo total corte])
 		lineageTag: c881ce59-0b70-5461-882b-4ba070d0c89e
+
+		formatStringDefinition =
+				VAR v = ABS([Top 5 saldo])
+				RETURN SWITCH(TRUE(), v >= 1E13, "\$#,0,,,,.0\ \b\i\l\l\.", v >= 1E12, "\$#,0,,,,.00\ \b\i\l\l\.", v >= 1E11, "\$#,0,,,.\ \m\i\l\ \m\i\l\l\.", v >= 1E9, "\$#,0,,,.0\ \m\i\l\ \m\i\l\l\.", v >= 1E8, "\$#,0,,.\ \m\i\l\l\.", v >= 1E6, "\$#,0,,.0\ \m\i\l\l\.", "\$#,0")
 
 	/// Participación en la cartera del sector, solo top 5.
 	measure 'Top 5 participación' = IF(NOT ISBLANK([Top 5 posición]), DIVIDE([Saldo total corte], CALCULATE([Saldo total corte], ALLSELECTED(dm_Entidades[SIGLA]))))

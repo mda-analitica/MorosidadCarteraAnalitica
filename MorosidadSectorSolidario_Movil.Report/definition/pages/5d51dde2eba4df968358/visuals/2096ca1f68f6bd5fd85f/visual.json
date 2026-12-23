@@ -3,10 +3,10 @@
   "name": "2096ca1f68f6bd5fd85f",
   "position": {
     "x": 16.153846153846153,
-    "y": 664.61538461538464,
+    "y": 664.6153846153846,
     "z": 13000,
-    "height": 33.076923076923073,
-    "width": 417.69230769230768,
+    "height": 33.07692307692307,
+    "width": 417.6923076923077,
     "tabOrder": 13000
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "9pt",
                       "color": "#2a7560"
                     }
                   }

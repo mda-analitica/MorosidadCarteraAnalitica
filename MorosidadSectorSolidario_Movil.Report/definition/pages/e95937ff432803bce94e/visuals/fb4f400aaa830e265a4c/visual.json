@@ -5,7 +5,7 @@
     "x": 170,
     "y": 170,
     "z": 8000,
-    "height": 44.285714285714292,
+    "height": 44.28571428571429,
     "width": 117.14285714285715,
     "tabOrder": 8000
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Publicó Supersolidaria",
+                    "value": "Publicado el",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "9pt",
                       "color": "#b8d4cc"
                     }
                   }

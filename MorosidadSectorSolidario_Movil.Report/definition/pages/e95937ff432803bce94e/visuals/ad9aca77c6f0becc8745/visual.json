@@ -3,7 +3,7 @@
   "name": "ad9aca77c6f0becc8745",
   "position": {
     "x": 302.14285714285717,
-    "y": 164.28571428571431,
+    "y": 164.2857142857143,
     "z": 7000,
     "height": 55.714285714285715,
     "width": 125.00000000000001,
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cooperativas reportantes",
+                    "value": "Cooperativas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "9pt",
                       "color": "#B8D4CC"
                     }
                   }

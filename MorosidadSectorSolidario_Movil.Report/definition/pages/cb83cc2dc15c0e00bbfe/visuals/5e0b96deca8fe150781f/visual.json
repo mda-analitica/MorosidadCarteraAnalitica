@@ -5,8 +5,8 @@
     "x": 26.153846153846153,
     "y": 160,
     "z": 25001,
-    "height": 53.846153846153847,
-    "width": 393.84615384615381,
+    "height": 53.84615384615385,
+    "width": 393.8461538461538,
     "tabOrder": 25001
   },
   "visual": {
@@ -106,44 +106,6 @@
                 ]
               }
             },
-            "selfFilter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "dm_EntidadSeleccionada",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Contains": {
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "d"
-                              }
-                            },
-                            "Property": "SIGLA"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "'cobelen'"
-                          }
-                        }
-                      }
-                    },
-                    "Annotations": {
-                      "PowerBI.MParameterBehavior": 1
-                    }
-                  }
-                ]
-              }
-            },
             "outlineColor": {
               "solid": {
                 "color": {
@@ -159,6 +121,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "selfFilterEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

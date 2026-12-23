@@ -3,10 +3,10 @@
   "name": "07b01b7c76ea4e807ac5",
   "position": {
     "x": 245.01347708894878,
-    "y": 409.43396226415092,
+    "y": 409.4339622641509,
     "z": 28000,
     "height": 20.485175202156334,
-    "width": 94.878706199460922,
+    "width": 94.87870619946092,
     "tabOrder": 28000
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Saldo en mora",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8.25pt",
+                      "fontSize": "9pt",
                       "color": "#5e6e69"
                     }
                   }

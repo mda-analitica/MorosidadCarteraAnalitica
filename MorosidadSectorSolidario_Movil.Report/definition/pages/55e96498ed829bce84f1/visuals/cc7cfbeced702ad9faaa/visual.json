@@ -22,7 +22,7 @@
                     "value": "Fuente: ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "9pt",
                       "color": "#8a938f"
                     }
                   },
@@ -30,7 +30,7 @@
                     "value": "Supersolidaria ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "9pt",
                       "color": "#8a938f"
                     },
                     "url": "https://www.supersolidaria.gov.co/es/content/entidades-vigiladas-que-reportan-informacion"
@@ -39,7 +39,7 @@
                     "value": "· MDA · Meta Data Analítica",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "9pt",
                       "color": "#8a938f"
                     }
                   }

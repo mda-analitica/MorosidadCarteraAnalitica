@@ -4,8 +4,8 @@
   "position": {
     "x": 28,
     "y": 204,
-    "z": 3000,
-    "height": 22,
+    "z": 4500,
+    "height": 26,
     "width": 394,
     "tabOrder": 3000
   },
@@ -22,7 +22,7 @@
                     "value": "1  ENTIDADES A COMPARAR (2 O MÁS)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8.25pt",
+                      "fontSize": "9pt",
                       "color": "#1F6B67",
                       "fontWeight": "bold"
                     }

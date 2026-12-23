@@ -6,7 +6,7 @@
     "y": 2208.4615384615386,
     "z": 26000,
     "height": 29.23076923076923,
-    "width": 417.69230769230768,
+    "width": 417.6923076923077,
     "tabOrder": 26000
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "9pt",
                       "color": "#2a7560"
                     }
                   }

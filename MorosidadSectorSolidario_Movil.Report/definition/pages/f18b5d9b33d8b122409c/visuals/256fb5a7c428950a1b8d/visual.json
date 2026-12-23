@@ -3,7 +3,7 @@
   "name": "256fb5a7c428950a1b8d",
   "position": {
     "x": 29.919137466307276,
-    "y": 409.43396226415092,
+    "y": 409.4339622641509,
     "z": 24000,
     "height": 20.485175202156334,
     "width": 97.03504043126685,
@@ -22,7 +22,7 @@
                     "value": "Saldo de cartera",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8.25pt",
+                      "fontSize": "9pt",
                       "color": "#5e6e69"
                     }
                   }
