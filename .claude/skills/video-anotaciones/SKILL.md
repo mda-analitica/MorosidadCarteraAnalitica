@@ -41,10 +41,16 @@ Python necesita: numpy, scipy, soundfile, faster-whisper.
 - `app/idea1_recorrido.html`: recorrido con pregunta (29,5 s), cifras de septiembre de 2026.
 - `cine/`: recorrido cinematográfico (34,8 s) con Remotion y tomas de `video-shotcraft` (foco sobre una tarjeta, página inclinada, foto de grupo). Copiar la carpeta fuera del repositorio, `npm install`, crear el sonido (`python src/musica_base.py m.wav 34.8 && python src/efectos.py m.wav public/rec/sonido.wav`) y `npx remotion render src/index.ts Recorrido salida.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell`. El video completo tarda unos 8 minutos; para corregir una escena, usar `--frames` y empalmar.
 - `cine/src/Consejo.tsx`: video 1 de la serie, "Tu consejo te va a preguntar por la mora" (41,2 s, composición `Consejo`). Sonido: `python src/musica_base.py m.wav 41.2 && python src/efectos_consejo.py m.wav public/rec/sonido1.wav`. `puestos.ts` trae los puestos de las 169 cooperativas a septiembre de 2026, sin nombres.
-- `cine/src/ConsejoV2.tsx`: versión 2 del video 1 (33 s, composición `ConsejoV2`): abre y cierra con un chat del consejo. Sonido: `musica_base.py` con `2<=i<12` en vez de `3<=i<13`, 33 s, y `efectos_consejo2.py` hacia `public/rec/sonido2.wav`.
+- `cine/src/ConsejoV2.tsx`: video 1 (40,2 s; `reloj()` frena 1,7 veces la parte de la app; composición `ConsejoV2`): abre y cierra con un chat del consejo. Sonido: `musica_base.py` con `2<=i<15` en vez de `3<=i<13`, 40.2 s, y `efectos_consejo2.py` hacia `public/rec/sonido2.wav`.
 
 ## Revisión comercial antes de entregar
 - El primer cuadro ya muestra la pregunta y algo que mirar (es la portada).
 - Si el video hace una pregunta, la responde.
 - Producto en pantalla antes de 5 s; un dato que signifique algo, no solo un número.
 - Termina con una pregunta o invitación para el espectador, y luego el cierre.
+- La parte donde se manipula la app va despacio: el usuario pidió frenarla. Cada paso se debe alcanzar a leer.
+
+## Introducciones de la serie (una distinta por video)
+`cine/src/Intros.tsx`, composiciones `Intro2` a `Intro6`, 6 s cada una; sonido con `efectos_intros.py base.wav public/rec/introN.wav N`.
+1 chat del consejo · 2 chat grupal (sector) · 3 cien monedas (línea de crédito) · 4 pronóstico del clima (Medellín) · 5 iceberg (informe por entidad) · 6 dominó (cobertura).
+Si una producción larga va lenta, repartirla en tramos con `--frames=a-b --muted --concurrency=1` y unirlos con ffmpeg.

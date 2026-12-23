@@ -3,7 +3,9 @@ import sys,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt
 m,sr=sf.read(sys.argv[1]);N=len(m);g=np.random.default_rng(7);S=np.zeros((N,2))
 T=lambda d:np.arange(int(d*sr))/sr
+rel=lambda g:g if g<143 else 143+(g-143)*529/313 if g<456 else g+216  # mismo reloj que ConsejoV2
 def pon(x,f,v,p=None):
+    f=rel(f)
     i=max(0,int(f/30*sr));x=x[:N-i];p=np.zeros(len(x)) if p is None else p[:len(x)];S[i:i+len(x),0]+=x*v*np.sqrt((1-p)/2);S[i:i+len(x),1]+=x*v*np.sqrt((1+p)/2)
 def aire(d,lo,hi,pico=.6):
     t=T(d);n=g.normal(size=len(t));k=t/d;o=np.zeros(len(t));B=8

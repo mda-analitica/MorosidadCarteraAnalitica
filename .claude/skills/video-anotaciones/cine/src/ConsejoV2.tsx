@@ -1,4 +1,4 @@
-// Video 1, versión 2: abre y cierra con la pregunta del consejo, y la responde. 100 BPM, 990 cuadros (33 s).
+// Video 1, versión 2: abre y cierra con la pregunta del consejo, y la responde. 100 BPM, 1206 cuadros (40,2 s).
 import React from 'react';
 import {AbsoluteFill,Audio,Easing,Img,interpolate,staticFile,useCurrentFrame} from 'remotion';
 import {U,W,H,C,cl,SAL,REB,r,pulso,cam,Mundo,caja,Telefono,Titulo,Pie,K} from './Recorrido';
@@ -6,9 +6,9 @@ import {Frase,Menu,Elegir,Barras,Franja} from './Consejo';
 import {P} from './puestos';
 const lin=(f:number,a:number[],b:number[])=>interpolate(f,a,b,cl);
 
-type M={t:string[];y:number;yo?:boolean;a:number};
-const Globo:React.FC<{f:number;m:M}>=({f,m})=>{const q=r(f,m.a,m.a+12,REB);if(q<=0)return null;return <div style={{position:'absolute',top:m.y*U,[m.yo?'right':'left']:16*U,maxWidth:345*U,background:m.yo?C.verde:'#fff',color:m.yo?'#fff':C.tinta,font:`600 ${23.5*U}px/1.24 Inter Display`,letterSpacing:'-.012em',padding:`${12*U}px ${18*U}px ${13*U}px`,borderRadius:24*U,[m.yo?'borderBottomRightRadius':'borderBottomLeftRadius']:7*U,boxShadow:`0 ${3*U}px ${10*U}px rgba(12,30,26,.10)`,transform:`scale(${.6+.4*q})`,transformOrigin:m.yo?'100% 100%':'0 100%',opacity:Math.min(1,q*2),whiteSpace:'nowrap'}}>{m.t.map((l,i)=><div key={i}>{l}</div>)}</div>};
-const Puntitos:React.FC<{f:number;a:number;b:number;y:number;yo?:boolean}>=({f,a,b,y,yo})=>f<a||f>=b?null:<div style={{position:'absolute',top:y*U,[yo?'right':'left']:16*U,background:yo?C.verde:'#fff',borderRadius:24*U,padding:`${19*U}px ${20*U}px`,display:'flex',gap:7*U,transform:`scale(${r(f,a,a+8,REB)})`,transformOrigin:yo?'100% 100%':'0 100%'}}>{[0,1,2].map(i=><div key={i} style={{width:9*U,height:9*U,borderRadius:9*U,background:yo?'#fff':'#7C918A',opacity:.35+.65*Math.max(0,Math.sin((f-a)/3.2-i*.9))}}/>)}</div>;
+export type M={t:string[];y:number;yo?:boolean;a:number};
+export const Globo:React.FC<{f:number;m:M}>=({f,m})=>{const q=r(f,m.a,m.a+12,REB);if(q<=0)return null;return <div style={{position:'absolute',top:m.y*U,[m.yo?'right':'left']:16*U,maxWidth:345*U,background:m.yo?C.verde:'#fff',color:m.yo?'#fff':C.tinta,font:`600 ${23.5*U}px/1.24 Inter Display`,letterSpacing:'-.012em',padding:`${12*U}px ${18*U}px ${13*U}px`,borderRadius:24*U,[m.yo?'borderBottomRightRadius':'borderBottomLeftRadius']:7*U,boxShadow:`0 ${3*U}px ${10*U}px rgba(12,30,26,.10)`,transform:`scale(${.6+.4*q})`,transformOrigin:m.yo?'100% 100%':'0 100%',opacity:Math.min(1,q*2),whiteSpace:'nowrap'}}>{m.t.map((l,i)=><div key={i}>{l}</div>)}</div>};
+export const Puntitos:React.FC<{f:number;a:number;b:number;y:number;yo?:boolean}>=({f,a,b,y,yo})=>f<a||f>=b?null:<div style={{position:'absolute',top:y*U,[yo?'right':'left']:16*U,background:yo?C.verde:'#fff',borderRadius:24*U,padding:`${19*U}px ${20*U}px`,display:'flex',gap:7*U,transform:`scale(${r(f,a,a+8,REB)})`,transformOrigin:yo?'100% 100%':'0 100%'}}>{[0,1,2].map(i=><div key={i} style={{width:9*U,height:9*U,borderRadius:9*U,background:yo?'#fff':'#7C918A',opacity:.35+.65*Math.max(0,Math.sin((f-a)/3.2-i*.9))}}/>)}</div>;
 const Chat:React.FC<{f:number;ms:M[];ks:K[];children?:React.ReactNode;style?:React.CSSProperties}>=({f,ms,ks,children,style})=><Mundo k={cam(f,ks)} style={style}><Telefono>
  <div style={{...caja(0,0,W,H),background:'#e9efec'}}/>
  <div style={{...caja(0,0,W,106),background:'#fff',borderBottom:`${U}px solid #dbe3e0`}}/>
@@ -35,7 +35,10 @@ const Ranking:React.FC<{f:number}>=({f})=>{const sal=r(f,636,652),yo=P[78],q=r(f
   <div style={{position:'absolute',left:0,width:1080,top:1112,textAlign:'center',font:'700 60px Inter Display',letterSpacing:'-.025em',color:C.brillo,opacity:r(f,498,512)*(1-pulso(f,544,552,582,594)),transform:`translateY(${24*(1-r(f,498,514,SAL))}px)`,fontVariantNumeric:'tabular-nums'}}>{mas} tienen más {q>.5?'riesgo':'mora'}</div>
  </AbsoluteFill>};
 
-export const ConsejoV2:React.FC=()=>{const f=useCurrentFrame();
+// La parte de la app va 1,7 veces más despacio (cuadros 143 a 672); lo demás conserva su ritmo.
+export const DUR=1206;
+const reloj=(x:number)=>x<143?x:x<672?143+(x-143)*313/529:x-216;
+export const ConsejoV2:React.FC=()=>{const f=reloj(useCurrentFrame());
  const noche=Math.max(1-r(f,134,148),pulso(f,398,410,838,852)),l=r(f,934,950,SAL);
  return <AbsoluteFill style={{background:'radial-gradient(120% 80% at 50% 65%,#fff 0,#f4f6f5 55%,#dfe6e3 100%)',overflow:'hidden'}}>
   <AbsoluteFill style={{background:'radial-gradient(90% 65% at 50% 60%,#1d4238 0,#0b1a17 58%,#050c0a 100%)',opacity:noche}}/>
