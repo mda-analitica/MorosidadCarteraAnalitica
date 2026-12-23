@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang=es><meta charset=utf-8><title>Idea 1: recorrido con pregunta</title><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter Display',Inter,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(120% 80% at 50% 70%,#fff 0,#f5f5f7 55%,#e3e6ea 100%);color:#1d1d1f;position:relative}
+.a{position:absolute}#esc{inset:0;perspective:2400px;perspective-origin:50% 50%}
+#ph,.d3{transform-style:preserve-3d}#ph{left:230px;top:55px;width:620px;height:1240px;border-radius:70px;background:#f3f4f4;box-shadow:0 0 0 13px #1d1d1f,0 0 0 17px #a1a1a6,0 70px 110px 10px #1d1d1f40}
+#pa{inset:0;border-radius:70px;overflow:hidden;background:#f3f4f4}.pg{left:0;top:0;width:620px;height:1240px;background:#f3f4f4;overflow:hidden}
+.pg img{position:absolute;left:0;top:56px;width:620px}.st{left:0;top:0;width:620px;height:57px;background:linear-gradient(90deg,#122b24,#1a4437);z-index:3}
+.lad{top:56px;width:10px;height:232px}#is{left:225px;top:12px;width:170px;height:42px;border-radius:21px;background:#000;transform:translateZ(1px)}
+.lv{position:absolute;background-image:url(img/sector.jpg);background-size:620px auto;border-radius:16px}
+svg.capa{position:absolute;inset:0;overflow:visible;transform:translateZ(4px)}
+.etiqueta{position:absolute;background:#1d1d1f;color:#fff;font-size:27px;font-weight:700;padding:10px 18px;border-radius:24px;white-space:nowrap}
+#fl{left:0;top:0;width:0;height:0}#fl svg{position:absolute;left:0;top:-90px;overflow:visible}
+.ti{left:30px;width:1020px;top:80px;text-align:center;font-size:88px;font-weight:700;line-height:1.05;letter-spacing:-.035em}
+#ve{left:0;top:0;width:1080px;height:350px;background:linear-gradient(#f3f4f6 72%,#f3f4f600)}
+.pi{left:0;width:1080px;top:1222px;text-align:center}.pi span{display:inline-block;background:#1d1d1fe6;border-radius:40px;padding:15px 34px;font-size:36px;font-weight:600;color:#fff}
+#fin{left:0;width:1080px;top:430px;text-align:center}#fin img{width:480px}#fin b{display:block;margin-top:70px;font-size:66px;letter-spacing:-.03em;color:#00427f}#fin p{margin:26px auto 0;font-size:34px;line-height:1.4;color:#6e6e73;width:760px}
+</style>
+<div id=esc class=a><div id=ph class=a><div id=pa class=a><div id=p1 class="a pg"><img src=img/inicio.jpg></div><div id=p2 class="a pg"><div id=sc class=a><img src=img/sector.jpg><div id=tapa class=a style="background:#f3f4f4;left:10px;width:600px;top:485px;height:262px;opacity:0"></div><div class="a lad" style="left:0;background:#122b24"></div><div class="a lad" style="left:610px;background:#1b4a3c"></div></div></div><div id=p3 class="a pg"><img src=img/elegir.jpg></div><div class="a st"></div></div>
+<div id=is class=a></div><div id=lv class="a d3"></div><svg id=s2 class=capa width=620 height=1240 style="clip-path:inset(0 round 70px);transform:translateZ(3px)"></svg><svg id=s class=capa width=620 height=1240></svg><div id=h class=a style="left:0;top:0;transform:translateZ(8px)"></div><div id=fl class="a d3"></div></div></div>
+<div id=ve class=a></div><div id=tt></div><div id=fin class=a><img src=../ejemplo/logo_recortado.png><b>coop-credito.lovable.app</b><p>Datos públicos de Supersolidaria, con corte a septiembre de 2026</p></div>
+<script src=../anotaciones.js></script><script>
+const $=i=>document.getElementById(i),A=Anota,AZ='#1f7ad1',cl=A.cl,mix=(a,b,k)=>a+(b-a)*k,seg=(t,a,b)=>A.io((t-a)/(b-a));
+const E=620/418,X=x=>(x-16)*E,Y=y=>(y-14)*E+56; // de la captura de Por sector a coordenadas del teléfono
+for(let i=0;i<16;i++){const g=document.createElement('div');g.className='a';g.style.transform=`translateZ(${i*3-24}px)`;const c=i==15||i==0?AZ:'#0d4a86';
+ g.innerHTML=`<svg width=270 height=180><path d="M0 90 L112 6 L112 56 L262 56 L262 124 L112 124 L112 174 Z" fill="${c}" stroke="${c}" stroke-width=12 stroke-linejoin=round /></svg>`;$('fl').appendChild(g)}
+const LV=[[25,306],[231,306],[25,396],[231,396]].map(([x,y])=>{const d=document.createElement('div');d.className='lv';d.style.cssText+=`left:${X(x)}px;top:${Y(y)}px;width:${194*E}px;height:${80*E}px;background-position:${-X(x)}px ${-(Y(y)-56)}px`;$('lv').appendChild(d);return d});
+const S1=490,S2=1010;
+A.toque($('s'),{ini:5.9,fin:7,x:430,y:(343-5)*620/430+56,color:'#fff'});
+A.etiqueta($('h'),{ini:12.5,fin:15.4,x:112,y:Y(629)-S1-62,texto:'8,33 %'});
+A.flecha($('s'),{ini:12.9,fin:15.4,dur:1.1,grosor:9,color:'#1d1d1f',d:`M250 ${Y(629)-S1-32} C400 ${Y(629)-S1-20} 470 ${Y(700)-S1} 462 ${Y(774)-S1-26}`});
+A.etiqueta($('h'),{ini:13.8,fin:15.4,x:478,y:Y(774)-S1-30,texto:'7,49 %'});
+A.foco($('s2'),{ini:16.9,fin:20.3,x:8,y:Y(968)-S2-14,w:604,h:23*E+28,r:18,color:AZ});
+A.toque($('s'),{ini:22.6,fin:24.2,x:330,y:(220-5)*620/430+56,color:AZ});
+const K=[[0,0,560,-260,34,-6,1],[1.8,0,400,-250,20,-14,4],[3.4,0,380,-250,16,-18,4],[5.2,0,330,-150,8,-8,1],[7.1,0,320,-140,8,-10,2],[8.3,-110,310,-240,14,-24,5],[11.2,-110,300,-220,8,-18,3],[12.3,0,190,470,8,-7,0],[15.4,0,185,500,5,5,0],[16.6,0,300,430,6,7,0],[20.3,0,295,460,4,-4,0],[21.6,0,300,-120,8,12,-2],[24.4,0,290,-90,4,-2,0],[25.4,0,1500,-500,35,0,0]];
+const T=[[-.8,3.3,'¿Dónde está la mora<br>de las cooperativas?'],[3.5,7,'169 cooperativas.<br>Una sola app.'],[7.3,11.2,'La foto<br>de todo el país.'],[11.5,15.4,'El riesgo<br>viene bajando.'],[15.8,20.3,'El 63 % está en<br>consumo sin libranza.'],[20.7,24.5,'Ahora busca<br>la tuya.']];
+const N=[[8.9,11.2,'Tasa de mora: 0,23 puntos menos que en agosto'],[12.4,15.4,'Tasa de riesgo, octubre de 2025 a septiembre de 2026'],[17,20.3,'Participación en el saldo en mora'],[21.4,24.4,'Escribe su sigla o elígela de la lista']];
+const mk=(o,c,h)=>{const d=document.createElement('div');d.className='a '+c;d.innerHTML=h;$('tt').appendChild(d);o.e=d};T.forEach(o=>mk(o,'ti',o[2]));N.forEach(o=>mk(o,'pi',`<span>${o[2]}</span>`));
+function render(t){
+ A.render(t);let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],k=seg(t,a[0],b[0]),v=a.map((x,j)=>mix(x,b[j],k));
+ $('ph').style.transform=`translate3d(${v[1]}px,${v[2]}px,${v[3]}px) rotateX(${v[4]}deg) rotateY(${v[5]}deg) rotateZ(${v[6]}deg)`;$('ph').style.visibility=t>25.3?'hidden':'visible';
+ const e2=seg(t,6.5,7.3),e3=seg(t,20.5,21.4);$('p1').style.transform=`translateX(${-180*e2}px)`;$('p2').style.transform=`translateX(${620*(1-e2)-180*e3}px)`;$('p3').style.transform=`translateX(${620*(1-e3)}px)`;
+ $('sc').style.transform=`translateY(${-S1*seg(t,11.2,12.3)-(S2-S1)*seg(t,15.4,16.6)}px)`;
+ $('tapa').style.opacity=t>7.6&&t<11.15?1:0;$('lv').style.display=t>7.5&&t<11.2?'block':'none';LV.forEach((e,j)=>{let z=seg(t,7.6+j*.15,8.4+j*.15)*(1-seg(t,10.5,11.15))*110;if(j==1)z+=60*seg(t,8.6,9.2)*(1-seg(t,10.4,11.1));e.style.transform=`translateZ(${z+1}px)`;e.style.boxShadow=`0 ${z*.35}px ${z*.6}px rgba(29,29,31,${cl(z/60)*.22})`});
+ const n=A.out((t-8.2)/1),f=A.inn((t-10.3)/.8),h=Math.sin((t-9.2)*4.2)*cl((t-9)*2)*14;
+ $('fl').style.display=t<8.2||t>11.1?'none':'block';$('fl').style.transform=`translate3d(${X(425)+8+h+500*(1-n)+900*f}px,${Y(346)-260*(1-n)-700*f}px,${175+1450*(1-n)-2600*f}px) rotateZ(${-8+30*(1-n)}deg) rotateX(${28+300*(1-n)+h*.6-200*f}deg)`;
+ T.forEach(o=>{const p=A.out((t-o[0])/.9),q=cl((t-o[1]+.35)/.35);o.e.style.opacity=t<o[0]?0:p*(1-q);o.e.style.transform=`translateY(${(1-p)*36-q*16}px)`;o.e.style.filter=`blur(${(1-p)*12+q*8}px)`});
+ N.forEach(o=>{const p=A.out((t-o[0])/.5);o.e.style.opacity=t<o[0]?0:p*(1-cl((t-o[1]+.3)/.3));o.e.style.transform=`translateY(${(1-p)*30}px)`});
+ $('ve').style.opacity=cl((t-11.4)/.5)*(1-cl((t-15.5)/.6));
+ [...$('fin').children].forEach((e,j)=>{const l=A.out((t-25.2-j*.35)/.9);e.style.opacity=t<25.2?0:l;e.style.transform=`translateY(${(1-l)*30}px)`});
+}render(0)</script></html>
