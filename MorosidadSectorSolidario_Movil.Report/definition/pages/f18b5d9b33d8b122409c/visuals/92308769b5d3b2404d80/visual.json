@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "92308769b5d3b2404d80",
   "position": {
-    "x": 26,
-    "y": 616,
-    "z": 36000,
-    "height": 34,
-    "width": 398,
-    "tabOrder": 36000
+    "x": 20,
+    "y": 566,
+    "z": 38500,
+    "height": 40,
+    "width": 410,
+    "tabOrder": 32500
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Parámetro 2"
+                      "Entity": "Indicadores gráfico de líneas"
                     }
                   },
                   "Property": "Parámetro"
                 }
               },
-              "queryRef": "Parámetro 2.Parámetro",
+              "queryRef": "Indicadores gráfico de líneas.Parámetro",
               "nativeQueryRef": "Parámetro"
             }
           ]
@@ -48,7 +48,7 @@
                 "From": [
                   {
                     "Name": "p",
-                    "Entity": "Parámetro 2",
+                    "Entity": "Indicadores gráfico de líneas",
                     "Type": 0
                   }
                 ],
@@ -72,7 +72,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''dm_Entidades''[Filtros todos]'"
+                                "Value": "'''Medidas''[Tasa riesgo]'"
                               }
                             }
                           ]
@@ -86,7 +86,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Entity": "Parámetro 2"
+                                  "Entity": "Indicadores gráfico de líneas"
                                 }
                               },
                               "Property": "Parámetro"
@@ -100,7 +100,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''dm_Entidades''[Filtros todos]'"
+                                      "Value": "'''Medidas''[Tasa riesgo]'"
                                     }
                                   }
                                 ]
@@ -113,7 +113,7 @@
                                 "Column": {
                                   "Expression": {
                                     "SourceRef": {
-                                      "Entity": "Parámetro 2"
+                                      "Entity": "Indicadores gráfico de líneas"
                                     }
                                   },
                                   "Property": "Parámetro Campos"
@@ -124,7 +124,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Total sector"
+                            "0": "Tasa de riesgo"
                           }
                         ]
                       }
@@ -176,7 +176,7 @@
             "rectangleRoundedCurve": {
               "expr": {
                 "Literal": {
-                  "Value": "16L"
+                  "Value": "8L"
                 }
               }
             }
@@ -224,7 +224,7 @@
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -279,11 +279,25 @@
             "leftMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "2L"
                 }
               }
             },
             "bottomMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "rightMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "topMargin": {
               "expr": {
                 "Literal": {
                   "Value": "0L"
@@ -568,7 +582,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desagregar la evolución por'"
+                  "Value": "'Elige el indicador que muestra la gráfica de evolución'"
                 }
               }
             }
@@ -577,48 +591,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cd1d215220ba0e2ac97f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dm_Cuentas"
-              }
-            },
-            "Property": "Línea"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "isHiddenInViewMode": true,
-        "isLockedInViewMode": true,
-        "objects": {
-          "general": [
-            {
-              "properties": {}
-            }
-          ]
-        }
-      },
-      {
-        "name": "b57afc5f6e2db0c0a092",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dm_Entidades"
-              }
-            },
-            "Property": "MUNICIPIO"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      }
-    ]
   }
 }

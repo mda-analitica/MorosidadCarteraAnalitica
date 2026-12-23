@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Toca un indicador para ver su evolución",
+                    "value": "Al último corte, con los filtros aplicados",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
