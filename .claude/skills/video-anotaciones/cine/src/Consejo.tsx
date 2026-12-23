@@ -32,7 +32,7 @@ const CS:K[]=[[356,213,300,1.9,8,22,-2,860],[388,190,316,2.42,5,10,-1,850],[496,
 const Elegir:React.FC<{f:number}>=({f})=>{let n=0;MARCAS.forEach((m,i)=>{if(f>=m)n=i});const y=24;
  const fila=(t:number,fy:number,w=230)=>{const o=pulso(f,t-1,t+3,t+10,t+22);return o<=0?null:<div style={{...caja(34*e,y+(fy-14)*e,w*e,28*e),borderRadius:8*U,background:C.mora,opacity:.26*o}}/>};
  return <Mundo k={cam(f,CS)} style={{opacity:r(f,354,370)*(1-r(f,574,588)),filter:f>570?`blur(${18*r(f,570,588)}px)`:f<372?`blur(${14*(1-r(f,354,372))}px)`:undefined}}>
- <Telefono><div style={{...caja(0,y,W,798*e),overflow:'hidden'}}>{[1,2,3,4,5].map(i=><Img key={i} src={img('g'+i)} style={{...caja(0,0,W,798*e),opacity:i-1<n?1:i-1==n?r(f,MARCAS[n]-1,MARCAS[n]+4):0}}/>)}</div>
+ <Telefono><div style={{...caja(0,y,W,798*e),overflow:'hidden'}}>{[1,2,3,4,5].map(i=><Img key={i} src={img('g'+i)} style={{...caja(0,0,W,798*e),opacity:i==1||i-1<n?1:i-1==n?r(f,MARCAS[n]-1,MARCAS[n]+4):0}}/>)}</div>
   {MARCAS.map(t=><React.Fragment key={t}>{fila(t,280)}</React.Fragment>)}</Telefono>
  {f>=508&&f<560&&<div style={{position:'absolute',left:32*e*U,top:(y+577*e)*U,transform:`translateZ(${18*r(f,510,524,REB)*(1-r(f,544,556))*U}px)`,opacity:pulso(f,508,512,548,558)}}>
   <Rec x={32*e} y={577*e} w={240*e} h={30*e} rad={9} style={{boxShadow:`0 ${10*U}px ${26*U}px rgba(12,30,26,.4)`}}><Img src={img('g5')} style={caja(0,0,W,798*e)}/></Rec><Haz w={240*e} h={30*e} rad={9} t={r(f,514,544,Easing.linear)} op={pulso(f,512,516,538,548)}/></div>}
