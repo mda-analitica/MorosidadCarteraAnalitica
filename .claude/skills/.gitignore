@@ -1,0 +1,4 @@
+# Texto de Apple sin licencia libre: queda en local, no en el repositorio publico
+apple-design-skill/references/hig/*
+!apple-design-skill/references/hig/liquid-glass.md
+apple-design-skill/references/hig-lookup.md
