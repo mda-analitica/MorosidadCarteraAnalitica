@@ -28,6 +28,7 @@ Python necesita: numpy, scipy, soundfile, faster-whisper.
 ## Reglas de estilo
 - Una sola anotación a la vez; un color de acento (azul del logo `#1f7ad1`).
 - Primer segundo: la pregunta o el hallazgo, nunca el logo. El logo va al final.
+- Cierre de todos los videos: unos 3 segundos con la frase "Información comparable para decidir mejor. En línea con el CONPES 4051 de 2021." y después solo el logo. No decir "respaldado por" ni "cumple" el CONPES: es una política pública (2021 a 2025) dirigida a entidades del Estado.
 - Títulos de dos líneas como máximo. Subtítulos siempre, porque muchos ven sin sonido.
 - No inventar cifras: usar la grabación real o barras sin números.
 
