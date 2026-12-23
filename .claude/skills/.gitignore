@@ -2,3 +2,6 @@
 apple-design-skill/references/hig/*
 !apple-design-skill/references/hig/liquid-glass.md
 apple-design-skill/references/hig-lookup.md
+# Musica y sonidos de terceros: quedan en local, no en el repositorio publico
+video-shotcraft/**/*.mp3
+video-shotcraft/**/*.wav
