@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "98ba151ba3ef46e4a17d",
   "position": {
-    "x": 22.857142857142858,
-    "y": 170,
+    "x": 30,
+    "y": 173,
     "z": 6000,
-    "height": 50,
-    "width": 125.00000000000001,
+    "height": 22,
+    "width": 120,
     "tabOrder": 6000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Corte de datos",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#b8d4cc"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]
@@ -54,6 +54,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

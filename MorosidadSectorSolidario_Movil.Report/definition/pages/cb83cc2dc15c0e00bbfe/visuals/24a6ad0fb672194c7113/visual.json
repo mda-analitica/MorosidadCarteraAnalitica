@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "24a6ad0fb672194c7113",
   "position": {
-    "x": 11.875,
-    "y": 1529.875,
+    "x": 16,
+    "y": 1826,
     "z": 18000,
-    "height": 34.375,
-    "width": 426.25,
+    "height": 44,
+    "width": 418,
     "tabOrder": 18000
   },
   "visual": {
@@ -22,16 +22,16 @@
                     "value": "Cobertura = Provisión ÷ cartera en riesgo (B a E). Fuente: ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#8a938f"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   },
                   {
                     "value": "Supersolidaria ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#8a938f"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     },
                     "url": "https://www.supersolidaria.gov.co/es/content/entidades-vigiladas-que-reportan-informacion"
                   },
@@ -39,8 +39,8 @@
                     "value": "· MDA",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#8a938f"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]
@@ -71,6 +71,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

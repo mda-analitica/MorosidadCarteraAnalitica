@@ -3,7 +3,7 @@
   "name": "cb83cc2dc15c0e00bbfe",
   "displayName": "Cobertura de cartera",
   "displayOption": "FitToWidth",
-  "height": 1580,
+  "height": 1886,
   "width": 450,
   "objects": {
     "background": [
@@ -52,6 +52,16 @@
     {
       "source": "5a662e584ec45be1fbd8",
       "target": "07fa3f77418db41d788b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a662e584ec45be1fbd8",
+      "target": "970f62c9133550edb3f7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a662e584ec45be1fbd8",
+      "target": "a27f742efbd0514b9850",
       "type": "NoFilter"
     }
   ]

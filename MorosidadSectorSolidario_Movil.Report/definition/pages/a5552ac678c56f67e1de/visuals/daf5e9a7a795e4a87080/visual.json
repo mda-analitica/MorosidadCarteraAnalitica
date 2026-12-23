@@ -3,10 +3,10 @@
   "name": "daf5e9a7a795e4a87080",
   "position": {
     "x": 30,
-    "y": 712,
+    "y": 720,
     "z": 15000,
-    "height": 46,
-    "width": 150,
+    "height": 51,
+    "width": 156,
     "tabOrder": 15000
   },
   "visual": {
@@ -47,7 +47,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#1F6B67'"
                     }
                   }
                 }
@@ -56,7 +56,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "100D"
                 }
               }
             }
@@ -72,7 +72,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6F2F1'"
+                      "Value": "'#1F6B67'"
                     }
                   }
                 }
@@ -81,7 +81,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "88D"
                 }
               }
             }
@@ -108,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'✕  Limpiar selección'"
+                  "Value": "'Limpiar'"
                 }
               }
             },
@@ -126,7 +126,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "12D"
                 }
               }
             },
@@ -154,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'✕  Limpiar selección'"
+                  "Value": "'Limpiar'"
                 }
               }
             },
@@ -172,7 +172,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "12D"
                 }
               }
             },
@@ -202,35 +202,10 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F6B67'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1.5D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],

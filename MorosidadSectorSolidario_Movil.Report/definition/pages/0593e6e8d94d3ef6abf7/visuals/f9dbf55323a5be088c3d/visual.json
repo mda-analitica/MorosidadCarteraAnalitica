@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "f9dbf55323a5be088c3d",
   "position": {
-    "x": 30,
-    "y": 172.30769230769229,
+    "x": 32,
+    "y": 174,
     "z": 9000,
-    "height": 30,
+    "height": 26,
     "width": 390,
     "tabOrder": 9000
   },
@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "SU ENTIDAD COOPERATIVA",
+                    "value": "Su entidad cooperativa",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "10pt",
-                      "color": "#1b4b3d"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -41,6 +42,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

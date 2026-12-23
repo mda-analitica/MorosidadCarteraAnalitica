@@ -3,10 +3,10 @@
   "name": "642af11e79a21ac2e9af",
   "position": {
     "x": 16,
-    "y": 86,
+    "y": 78,
     "z": 5000,
-    "height": 54,
-    "width": 418,
+    "height": 46,
+    "width": 428,
     "tabOrder": 5000
   },
   "visual": {
@@ -21,9 +21,10 @@
                   {
                     "value": "¿Qué cooperativa quieres ver?",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "16pt",
-                      "color": "#ffffff"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "20pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -41,6 +42,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

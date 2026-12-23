@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "7b3b207bfaae604eaae4",
   "position": {
-    "x": 23.404255319148938,
-    "y": 302.1276595744681,
+    "x": 16,
+    "y": 268,
     "z": 11000,
-    "height": 29.787234042553195,
-    "width": 196.8085106382979,
+    "height": 34,
+    "width": 360,
     "tabOrder": 11000
   },
   "visual": {
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "EVOLUCIÓN MENSUAL",
+                    "value": "Evolución",
                     "textStyle": {
-                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#605e5c"
+                      "fontSize": "16pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -55,6 +55,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

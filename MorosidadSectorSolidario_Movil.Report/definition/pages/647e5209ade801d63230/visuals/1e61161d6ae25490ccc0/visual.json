@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "1e61161d6ae25490ccc0",
   "position": {
-    "x": 30,
-    "y": 258,
+    "x": 27,
+    "y": 246,
     "z": 8000,
-    "height": 62,
-    "width": 390,
+    "height": 66,
+    "width": 396,
     "tabOrder": 8000
   },
   "visual": {
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#252423'"
+                      "Value": "'#1C2321'"
                     }
                   }
                 }
@@ -225,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'DEPARTAMENTO'"
+                  "Value": "'Departamento'"
                 }
               }
             },
@@ -234,7 +234,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#605E5C'"
+                      "Value": "'#5E6E69'"
                     }
                   }
                 }
@@ -243,14 +243,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

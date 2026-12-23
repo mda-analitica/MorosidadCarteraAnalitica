@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "b54fe50f5566d42c3e65",
   "position": {
-    "x": 30,
-    "y": 412,
+    "x": 32,
+    "y": 400,
     "z": 6000,
-    "height": 44,
-    "width": 390,
+    "height": 46,
+    "width": 386,
     "tabOrder": 6000
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Los filtros se aplican a toda la página Por sector: indicadores, evolución, líneas y cooperativas.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#5E6E69"
                     }
                   }

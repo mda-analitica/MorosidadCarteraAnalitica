@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "5c0fa2dd682133374906",
   "position": {
-    "x": 190,
-    "y": 712,
+    "x": 196,
+    "y": 720,
     "z": 14000,
-    "height": 46,
-    "width": 230,
+    "height": 51,
+    "width": 224,
     "tabOrder": 14000
   },
   "visual": {
@@ -47,7 +47,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#008282'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -56,7 +56,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "100D"
                 }
               }
             }
@@ -72,9 +72,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B4B3D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
                 }
               }
             }
@@ -101,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ver benchmarking  →'"
+                  "Value": "'Ver benchmarking  ›'"
                 }
               }
             },
@@ -119,7 +126,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -147,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ver benchmarking  →'"
+                  "Value": "'Ver benchmarking  ›'"
                 }
               }
             },
@@ -165,7 +172,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -199,31 +206,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#008282'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],

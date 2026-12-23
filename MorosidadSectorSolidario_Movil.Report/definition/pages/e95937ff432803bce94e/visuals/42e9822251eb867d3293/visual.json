@@ -3,9 +3,9 @@
   "name": "42e9822251eb867d3293",
   "position": {
     "x": 16,
-    "y": 310,
+    "y": 324,
     "z": 19000,
-    "height": 66,
+    "height": 72,
     "width": 418,
     "tabOrder": 19000
   },
@@ -22,8 +22,8 @@
                     "value": "Indicadores por sector",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12.75pt",
-                      "color": "#FFFFFF",
+                      "fontSize": "13pt",
+                      "color": "#1C2321",
                       "fontWeight": "bold"
                     }
                   }
@@ -35,8 +35,8 @@
                     "value": "Calidad de cartera y morosidad del sector",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.4pt",
-                      "color": "#D6EFEA"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]
@@ -62,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F6B67'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -93,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F6B67'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -102,7 +102,106 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C2321'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
                 }
               }
             }
@@ -115,21 +214,21 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "13D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "68D"
                 }
               }
             },

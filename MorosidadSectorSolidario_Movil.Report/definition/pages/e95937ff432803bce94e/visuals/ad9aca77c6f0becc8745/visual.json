@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "ad9aca77c6f0becc8745",
   "position": {
-    "x": 302.14285714285717,
-    "y": 164.2857142857143,
+    "x": 314,
+    "y": 173,
     "z": 7000,
-    "height": 55.714285714285715,
-    "width": 125.00000000000001,
+    "height": 22,
+    "width": 120,
     "tabOrder": 7000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Cooperativas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#B8D4CC"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]
@@ -54,6 +54,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

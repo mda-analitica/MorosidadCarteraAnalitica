@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "7c3a6db1e57c783c06a0",
   "position": {
-    "x": 12,
-    "y": 76,
+    "x": 16,
+    "y": 78,
     "z": 10000,
-    "height": 54,
-    "width": 426,
+    "height": 46,
+    "width": 428,
     "tabOrder": 9000
   },
   "visual": {
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Morosidad por cooperativas de ahorro y crédito",
+                    "value": "Benchmarking",
                     "textStyle": {
-                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#ffffff"
+                      "fontSize": "24pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -55,6 +55,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

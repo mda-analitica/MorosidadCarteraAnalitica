@@ -256,6 +256,11 @@
           "name": "MDA_Apple.json",
           "path": "MDA_Apple.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "ico_chevron_gris.png",
+          "path": "ico_chevron_gris.png",
+          "type": "Image"
         }
       ]
     },

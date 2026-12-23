@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "c8b20b51f23f9f1bb67d",
   "position": {
-    "x": 401.5897122896634,
-    "y": 584.43588961087846,
+    "x": 398,
+    "y": 632,
     "z": 24000,
-    "height": 24,
-    "width": 24,
+    "height": 20,
+    "width": 20,
     "tabOrder": 24000
   },
   "visual": {
@@ -20,7 +20,7 @@
                 "ResourcePackageItem": {
                   "PackageName": "RegisteredResources",
                   "PackageType": 1,
-                  "ItemName": "ico_chevron.png"
+                  "ItemName": "ico_chevron_gris.png"
                 }
               }
             }

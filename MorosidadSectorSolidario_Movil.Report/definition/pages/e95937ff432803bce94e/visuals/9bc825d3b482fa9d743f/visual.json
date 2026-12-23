@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "9bc825d3b482fa9d743f",
   "position": {
-    "x": 238,
-    "y": 756,
+    "x": 250,
+    "y": 752,
     "z": 32000,
-    "height": 28,
-    "width": 200,
+    "height": 24,
+    "width": 184,
     "tabOrder": 32000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "MDA · Meta Data Analítica",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#5D6F6A"
+                      "fontSize": "10pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ],
@@ -55,6 +55,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

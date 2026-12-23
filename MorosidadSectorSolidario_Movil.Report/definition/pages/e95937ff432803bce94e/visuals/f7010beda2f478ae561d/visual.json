@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "f7010beda2f478ae561d",
   "position": {
-    "x": 12,
-    "y": 756,
+    "x": 16,
+    "y": 752,
     "z": 31000,
-    "height": 28,
-    "width": 260,
+    "height": 24,
+    "width": 250,
     "tabOrder": 31000
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Fuente de los datos: ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#3F5A54"
                     }
                   },
@@ -30,7 +30,7 @@
                     "value": "Supersolidaria",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#1F6B67"
                     },
                     "url": "https://www.supersolidaria.gov.co/es/content/entidades-vigiladas-que-reportan-informacion"
@@ -39,7 +39,7 @@
                     "value": ".",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#3F5A54"
                     }
                   }
@@ -71,6 +71,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

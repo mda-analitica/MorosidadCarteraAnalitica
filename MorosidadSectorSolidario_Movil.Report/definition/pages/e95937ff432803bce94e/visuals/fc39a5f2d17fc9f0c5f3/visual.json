@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "fc39a5f2d17fc9f0c5f3",
   "position": {
-    "x": 135.71428571428572,
-    "y": 10.714285714285715,
+    "x": 180,
+    "y": 28,
     "z": 13000,
-    "height": 35,
-    "width": 298.5714285714286,
+    "height": 24,
+    "width": 254,
     "tabOrder": 13000
   },
   "visual": {
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "● SECTOR SOLIDARIO",
+                    "value": "Sector solidario",
                     "textStyle": {
-                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#49caa5"
+                      "fontSize": "11pt",
+                      "color": "#5E6E69",
+                      "fontWeight": "bold"
                     }
                   }
                 ],
@@ -56,6 +56,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "029b81c19d3d108c1511",
   "position": {
-    "x": 29.999999999999996,
-    "y": 171.81818181818181,
+    "x": 27,
+    "y": 222,
     "z": 13000,
-    "height": 54.54545454545454,
-    "width": 389.99999999999994,
+    "height": 64,
+    "width": 396,
     "tabOrder": 13000
   },
   "visual": {
@@ -128,7 +128,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#252423'"
+                      "Value": "'#1C2321'"
                     }
                   }
                 }
@@ -177,7 +177,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'LÍNEA DE CRÉDITO'"
+                  "Value": "'Línea de crédito'"
                 }
               }
             },
@@ -186,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#605E5C'"
+                      "Value": "'#5E6E69'"
                     }
                   }
                 }
@@ -195,14 +195,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

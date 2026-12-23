@@ -176,8 +176,8 @@ table Medidas
 		lineageTag: 5bdabf19-95f4-438b-b656-c8e64f87d506
 
 	measure 'Color barra seleccionada móvil' =
-			IF(SELECTEDVALUE(dm_Entidades[SIGLA]) = SELECTEDVALUE(dm_EntidadSeleccionada[SIGLA]), "#008282",  // teal de marca
-			    "#2A7560") // verde 2
+			IF(SELECTEDVALUE(dm_Entidades[SIGLA]) = SELECTEDVALUE(dm_EntidadSeleccionada[SIGLA]), "#2A9D86",  // la entidad elegida
+			    "#7C918A") // las demás
 		lineageTag: 6f1c2a4e-3b7d-4c59-9a61-0d8e5b7c1f23
 
 	measure 'Tasa mora sin filtros' = CALCULATE([Tasa mora], ALL(dm_Entidades[SIGLA]), dm_Entidades[SIGLA] = SELECTEDVALUE(dm_EntidadSeleccionada[SIGLA]))
@@ -877,6 +877,32 @@ table Medidas
 			VAR f1 = FORMAT([Fecha de corte], "MMMM ""de"" yyyy", "es-CO")
 			RETURN UPPER(LEFT(f0, 1)) & MID(f0, 2, 50) & " a " & f1
 		lineageTag: c09460ab-91e2-51a6-920b-8d5d4339dec8
+
+	/// Título de la gráfica de evolución: qué pasó con el indicador elegido.
+	measure 'Evolución entidad título' =
+			VAR o = SELECTEDVALUE('Parámetro'[Parámetro Orden], 1)
+			VAR f0 = CALCULATE(MIN(tb_Balance[Fecha reporte]), REMOVEFILTERS())
+			VAR f1 = [Fecha de corte]
+			VAR v0 = SWITCH(o, 0, CALCULATE([Riesgo/Mora con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 1, CALCULATE([Saldo en mora con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 2, CALCULATE([Saldo en riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 3, CALCULATE([Saldo total con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 4, CALCULATE([Tasa mora con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 5, CALCULATE([Tasa riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 6, CALCULATE([Cobertura cartera en riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0))
+			VAR v1 = SWITCH(o, 0, CALCULATE([Riesgo/Mora con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 1, CALCULATE([Saldo en mora con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 2, CALCULATE([Saldo en riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 3, CALCULATE([Saldo total con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 4, CALCULATE([Tasa mora con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 5, CALCULATE([Tasa riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 6, CALCULATE([Cobertura cartera en riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1))
+			VAR t0 = IF(o IN {4, 5, 6}, FORMAT(v0, "0.00 %", "es-CO"), IF(o IN {0}, FORMAT(v0, "0.00", "es-CO"), SWITCH(TRUE(), ABS(v0) >= 1E13, "$" & FORMAT(v0 / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v0) >= 1E12, "$" & FORMAT(v0 / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v0) >= 1E11, "$" & FORMAT(v0 / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v0) >= 1E9, "$" & FORMAT(v0 / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v0) >= 1E8, "$" & FORMAT(v0 / 1E6, "#,0", "es-CO") & " mill.", ABS(v0) >= 1E6, "$" & FORMAT(v0 / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v0, "#,0", "es-CO"))))
+			VAR t1 = IF(o IN {4, 5, 6}, FORMAT(v1, "0.00 %", "es-CO"), IF(o IN {0}, FORMAT(v1, "0.00", "es-CO"), SWITCH(TRUE(), ABS(v1) >= 1E13, "$" & FORMAT(v1 / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v1) >= 1E12, "$" & FORMAT(v1 / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v1) >= 1E11, "$" & FORMAT(v1 / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v1) >= 1E9, "$" & FORMAT(v1 / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v1) >= 1E8, "$" & FORMAT(v1 / 1E6, "#,0", "es-CO") & " mill.", ABS(v1) >= 1E6, "$" & FORMAT(v1 / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v1, "#,0", "es-CO"))))
+			VAR n = SWITCH(o, 0, "La relación riesgo/mora", 1, "El saldo en mora", 2, "El saldo en riesgo", 3, "El saldo de cartera", 4, "La tasa de mora", 5, "La tasa de riesgo", 6, "La cobertura")
+			RETURN IF(ISBLANK(v0) || ISBLANK(v1), n & ": sin datos", IF(t0 = t1, n & " se mantuvo en " & t1, n & IF(v1 < v0, " bajó", " subió") & " de " & t0 & " a " & t1))
+		lineageTag: 813f67ff-5b01-5b94-99e9-f01227f9658d
+
+	/// Título de la gráfica de evolución: qué pasó con el indicador elegido.
+	measure 'Evolución cobertura título' =
+			VAR o = SELECTEDVALUE('Indicador cobertura'[Indicador cobertura Orden], 0)
+			VAR f0 = CALCULATE(MIN(tb_Balance[Fecha reporte]), REMOVEFILTERS())
+			VAR f1 = [Fecha de corte]
+			VAR v0 = SWITCH(o, 0, CALCULATE([Cobertura cartera en riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 1, CALCULATE([Cobertura individual con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 2, CALCULATE([Cobertura individual CDE con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 3, CALCULATE([Deterioro sobre cartera bruta con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 4, CALCULATE([Deterioro total con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 5, CALCULATE([Deterioro individual con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0), 6, CALCULATE([Deterioro general con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f0))
+			VAR v1 = SWITCH(o, 0, CALCULATE([Cobertura cartera en riesgo con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 1, CALCULATE([Cobertura individual con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 2, CALCULATE([Cobertura individual CDE con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 3, CALCULATE([Deterioro sobre cartera bruta con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 4, CALCULATE([Deterioro total con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 5, CALCULATE([Deterioro individual con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1), 6, CALCULATE([Deterioro general con entidad seleccionada], REMOVEFILTERS(Calendario), tb_Balance[Fecha reporte] = f1))
+			VAR t0 = IF(o IN {0, 1, 2, 3}, FORMAT(v0, "0.00 %", "es-CO"), SWITCH(TRUE(), ABS(v0) >= 1E13, "$" & FORMAT(v0 / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v0) >= 1E12, "$" & FORMAT(v0 / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v0) >= 1E11, "$" & FORMAT(v0 / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v0) >= 1E9, "$" & FORMAT(v0 / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v0) >= 1E8, "$" & FORMAT(v0 / 1E6, "#,0", "es-CO") & " mill.", ABS(v0) >= 1E6, "$" & FORMAT(v0 / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v0, "#,0", "es-CO")))
+			VAR t1 = IF(o IN {0, 1, 2, 3}, FORMAT(v1, "0.00 %", "es-CO"), SWITCH(TRUE(), ABS(v1) >= 1E13, "$" & FORMAT(v1 / 1E12, "#,0.0", "es-CO") & " bill.", ABS(v1) >= 1E12, "$" & FORMAT(v1 / 1E12, "#,0.00", "es-CO") & " bill.", ABS(v1) >= 1E11, "$" & FORMAT(v1 / 1E9, "#,0", "es-CO") & " mil mill.", ABS(v1) >= 1E9, "$" & FORMAT(v1 / 1E9, "#,0.0", "es-CO") & " mil mill.", ABS(v1) >= 1E8, "$" & FORMAT(v1 / 1E6, "#,0", "es-CO") & " mill.", ABS(v1) >= 1E6, "$" & FORMAT(v1 / 1E6, "#,0.0", "es-CO") & " mill.", "$" & FORMAT(v1, "#,0", "es-CO")))
+			VAR n = SWITCH(o, 0, "La cobertura total", 1, "La cobertura individual", 2, "La cobertura C, D y E", 3, "La provisión sobre cartera", 4, "La provisión", 5, "La provisión", 6, "La provisión")
+			RETURN IF(ISBLANK(v0) || ISBLANK(v1), n & ": sin datos", IF(t0 = t1, n & " se mantuvo en " & t1, n & IF(v1 < v0, " bajó", " subió") & " de " & t0 & " a " & t1))
+		lineageTag: e4c5c46f-3889-5af5-84bd-345a0d013da9
 
 	/// Mensaje de la gráfica de participación: la línea con más saldo en mora.
 	measure 'Concentración mora título' =

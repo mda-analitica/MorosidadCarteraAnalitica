@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3692e0ceeb7e4438cda4",
   "position": {
-    "x": 12.142857142857144,
-    "y": 55.714285714285715,
+    "x": 16,
+    "y": 72,
     "z": 14000,
-    "height": 74.285714285714292,
-    "width": 425.71428571428572,
+    "height": 76,
+    "width": 424,
     "tabOrder": 14000
   },
   "visual": {
@@ -24,7 +24,7 @@
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "color": "#ffffff"
+                      "color": "#1C2321"
                     }
                   },
                   {
@@ -33,7 +33,7 @@
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "color": "#49caa5"
+                      "color": "#1F6B67"
                     }
                   },
                   {
@@ -42,7 +42,7 @@
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "color": "#ffffff"
+                      "color": "#1C2321"
                     }
                   }
                 ]
@@ -73,6 +73,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -3,9 +3,9 @@
   "name": "4b215a3ea21ac9d92ae0",
   "position": {
     "x": 16,
-    "y": 310,
+    "y": 324,
     "z": 33000,
-    "height": 66,
+    "height": 72,
     "width": 418,
     "tabOrder": 33000
   },
@@ -78,7 +78,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "81D"
+                  "Value": "94D"
                 }
               }
             }
@@ -103,7 +103,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "65D"
+                  "Value": "88D"
                 }
               }
             }
@@ -152,7 +152,7 @@
             "rectangleRoundedCurve": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "18L"
                 }
               }
             }

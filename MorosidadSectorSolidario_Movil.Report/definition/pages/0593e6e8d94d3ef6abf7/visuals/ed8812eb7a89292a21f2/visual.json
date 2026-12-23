@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "ed8812eb7a89292a21f2",
   "position": {
-    "x": 23.846153846153847,
-    "y": 53.846153846153847,
+    "x": 16,
+    "y": 120,
     "z": 8000,
-    "height": 32.307692307692307,
-    "width": 410,
+    "height": 24,
+    "width": 418,
     "tabOrder": 8000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "COBERTURA DE CARTERA",
+                    "value": "Cobertura de cartera",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "9pt",
-                      "color": "#49caa5"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]
@@ -41,6 +41,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

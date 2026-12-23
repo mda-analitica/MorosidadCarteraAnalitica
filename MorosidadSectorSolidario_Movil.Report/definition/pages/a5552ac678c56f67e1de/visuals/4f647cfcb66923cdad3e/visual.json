@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "4f647cfcb66923cdad3e",
   "position": {
-    "x": 12.307692307692307,
-    "y": 132.30769230769229,
+    "x": 16,
+    "y": 124,
     "z": 8000,
-    "height": 30,
-    "width": 425.38461538461536,
+    "height": 24,
+    "width": 424,
     "tabOrder": 8000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Elige tu entidad y el grupo con el que quieres compararla",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.75pt",
-                      "color": "#b8d4cc"
+                      "fontSize": "11pt",
+                      "color": "#5E6E69"
                     }
                   }
                 ]
@@ -41,6 +41,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

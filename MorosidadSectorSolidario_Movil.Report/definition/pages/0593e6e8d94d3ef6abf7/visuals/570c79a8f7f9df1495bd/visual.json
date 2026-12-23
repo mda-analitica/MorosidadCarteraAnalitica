@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "570c79a8f7f9df1495bd",
   "position": {
-    "x": 16.153846153846153,
-    "y": 512.30769230769226,
+    "x": 16,
+    "y": 724,
     "z": 12000,
-    "height": 45.38461538461538,
-    "width": 417.69230769230768,
+    "height": 51,
+    "width": 418,
     "tabOrder": 12000
   },
   "visual": {
@@ -47,7 +47,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#008282'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -56,7 +56,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "100D"
                 }
               }
             }
@@ -72,9 +72,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B4B3D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
                 }
               }
             }
@@ -101,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ver cobertura  →'"
+                  "Value": "'Ver cobertura  ›'"
                 }
               }
             },
@@ -119,7 +126,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -147,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ver cobertura  →'"
+                  "Value": "'Ver cobertura  ›'"
                 }
               }
             },
@@ -165,7 +172,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -199,31 +206,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#008282'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],

@@ -3,10 +3,10 @@
   "name": "14340ea39644e3b8bea0",
   "position": {
     "x": 16,
-    "y": 560,
+    "y": 16,
     "z": 11000,
-    "height": 42,
-    "width": 418,
+    "height": 51,
+    "width": 104,
     "tabOrder": 11000
   },
   "visual": {
@@ -47,7 +47,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#1F6B67'"
                     }
                   }
                 }
@@ -56,7 +56,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "100D"
                 }
               }
             }
@@ -72,9 +72,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F3F5F4'"
+                      "Value": "'#1F6B67'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
                 }
               }
             }
@@ -101,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'← Volver'"
+                  "Value": "'‹  Menú'"
                 }
               }
             },
@@ -110,7 +117,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B4B3D'"
+                      "Value": "'#1F6B67'"
                     }
                   }
                 }
@@ -119,7 +126,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -147,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'← Volver'"
+                  "Value": "'‹  Menú'"
                 }
               }
             },
@@ -156,7 +163,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B4B3D'"
+                      "Value": "'#1F6B67'"
                     }
                   }
                 }
@@ -165,7 +172,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -195,35 +202,10 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#008282'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -240,24 +222,10 @@
             "rectangleRoundedCurve": {
               "expr": {
                 "Literal": {
-                  "Value": "14L"
+                  "Value": "10L"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "tileShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'rectangleRounded'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ]

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "0b68cddb576bb012b97a",
   "position": {
-    "x": 12,
-    "y": 164,
+    "x": 16,
+    "y": 162,
     "z": 4000,
-    "height": 29,
-    "width": 426,
+    "height": 26,
+    "width": 418,
     "tabOrder": 4000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Busca por nombre",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#183A30",
+                      "fontSize": "12pt",
+                      "color": "#1C2321",
                       "fontWeight": "bold"
                     }
                   }
@@ -42,6 +42,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

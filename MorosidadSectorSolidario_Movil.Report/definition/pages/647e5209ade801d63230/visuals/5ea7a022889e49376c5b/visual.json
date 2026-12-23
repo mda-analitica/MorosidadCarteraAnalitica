@@ -3,10 +3,10 @@
   "name": "5ea7a022889e49376c5b",
   "position": {
     "x": 16,
-    "y": 88,
+    "y": 78,
     "z": 4000,
-    "height": 50,
-    "width": 418,
+    "height": 46,
+    "width": 428,
     "tabOrder": 4000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Filtra el sector",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "15pt",
-                      "color": "#FFFFFF",
+                      "fontSize": "24pt",
+                      "color": "#1C2321",
                       "fontWeight": "bold"
                     }
                   }
