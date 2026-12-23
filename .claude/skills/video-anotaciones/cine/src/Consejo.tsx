@@ -5,11 +5,11 @@ import {U,W,H,ST,C,cl,SU,SAL,REB,r,pulso,cam,Mundo,caja,Telefono,Haz,Titulo,Pie,
 import {P} from './puestos';
 const img=(n:string)=>staticFile(`rec/${n}.png`);
 const CORT=[[0,420],[420,765],[765,1087],[1087,1367]];
-const Pag:React.FC<{p:string}>=({p})=><>{CORT.map(([a,b],i)=><Img key={i} src={img(p+i)} style={{...caja(0,a,W,b-a),height:(b-a)*U+1}}/>)}</>;
-const Rec:React.FC<{x:number;y:number;w:number;h:number;rad:number;style?:React.CSSProperties;children:React.ReactNode}>=({x,y,w,h,rad,style,children})=>
+export const Pag:React.FC<{p:string}>=({p})=><>{CORT.map(([a,b],i)=><Img key={i} src={img(p+i)} style={{...caja(0,a,W,b-a),height:(b-a)*U+1}}/>)}</>;
+export const Rec:React.FC<{x:number;y:number;w:number;h:number;rad:number;style?:React.CSSProperties;children:React.ReactNode}>=({x,y,w,h,rad,style,children})=>
  <div style={{position:'relative',width:w*U,height:h*U,borderRadius:rad*U,overflow:'hidden',background:'#fff',...style}}><div style={{position:'absolute',left:-x*U,top:-y*U}}>{children}</div></div>;
 // Frase cinética centrada: cada palabra llega desenfocada.
-const Frase:React.FC<{f:number;a:number;b:number;t:string[];y:number;s:number;c:string;paso?:number;peso?:number;res?:string}>=({f,a,b,t,y,s,c,paso=5,peso=700,res})=>{if(f<a||f>b)return null;let n=0;const o=r(f,b-12,b);
+export const Frase:React.FC<{f:number;a:number;b:number;t:string[];y:number;s:number;c:string;paso?:number;peso?:number;res?:string}>=({f,a,b,t,y,s,c,paso=5,peso=700,res})=>{if(f<a||f>b)return null;let n=0;const o=r(f,b-12,b);
  return <div style={{position:'absolute',left:40,width:1000,top:y,transform:`translateY(-50%) scale(${1+.03*r(f,a,b,Easing.linear)+.08*o})`,textAlign:'center',font:`${peso} ${s}px/1.08 Inter Display`,letterSpacing:'-.035em',color:c,opacity:1-o,filter:o>0?`blur(${14*o}px)`:undefined}}>
  {t.map((l,i)=><div key={i}>{l.split(' ').map((p,j,z)=>{const q=r(f,a+n*paso,a+n++*paso+22,SAL);return <span key={j} style={{display:'inline-block',whiteSpace:'pre',opacity:q,color:p.replace('.','')===res?C.brillo:undefined,filter:`blur(${18*(1-q)}px)`,transform:`translateY(${46*(1-q)}px) scale(${1.12-.12*q})`}}>{p+(j<z.length-1?' ':'')}</span>})}</div>)}</div>};
 const Toque:React.FC<{f:number;a:number;x:number;y:number}>=({f,a,x,y})=>f<a-8||f>a+34?null:<div style={{position:'absolute',left:x*U,top:y*U,transform:`translateZ(${26*U}px)`}}>
@@ -19,7 +19,7 @@ const e=W/450; // las capturas de 450 px se ajustan al ancho del teléfono
 
 // 3. Menú
 const CM:K[]=[[236,213,430,1.35,10,-30,4,900],[292,213,440,1.62,6,-14,1.5,880],[336,213,474,2.3,2,-3,0,860],[366,213,474,3.4,0,0,0,860]];
-const Menu:React.FC<{f:number}>=({f})=>{const sub=r(f,300,316,REB);return <Mundo k={cam(f,CM)} style={{opacity:r(f,232,246)*(1-r(f,352,364)),transform:`translateY(${700*(1-r(f,232,268,SAL))}px)`,filter:f>348?`blur(${18*r(f,348,364)}px)`:undefined}}>
+export const Menu:React.FC<{f:number}>=({f})=>{const sub=r(f,300,316,REB);return <Mundo k={cam(f,CM)} style={{opacity:r(f,232,246)*(1-r(f,352,364)),transform:`translateY(${700*(1-r(f,232,268,SAL))}px)`,filter:f>348?`blur(${18*r(f,348,364)}px)`:undefined}}>
  <Telefono><Img src={img('inicio')} style={caja(0,24,W,e*1000)}/><div style={{...caja(0,0,W,H),background:C.noche,opacity:.34*sub}}/></Telefono>
  <div style={{position:'absolute',left:16*e*U,top:(24+438*e)*U,transform:`translateZ(${(2+22*sub)*U}px)`,opacity:sub>.01?1:0}}>
   <Rec x={16*e} y={438*e} w={418*e} h={72*e} rad={17} style={{boxShadow:`0 ${18*sub*U}px ${38*sub*U}px rgba(7,17,15,.45)`}}><Img src={img('inicio')} style={caja(0,0,W,e*1000)}/></Rec>
@@ -29,7 +29,7 @@ const Menu:React.FC<{f:number}>=({f})=>{const sub=r(f,300,316,REB);return <Mundo
 // 4. Selección
 const MARCAS=[384,408,432,456,480];
 const CS:K[]=[[356,213,300,1.9,8,22,-2,860],[388,190,316,2.42,5,10,-1,850],[496,196,316,2.56,3,4,0,850],[526,196,560,2.6,4,-8,1,850],[552,213,600,2.5,2,-2,0,850],[584,213,640,3.3,0,0,0,850]];
-const Elegir:React.FC<{f:number}>=({f})=>{let n=0;MARCAS.forEach((m,i)=>{if(f>=m)n=i});const y=24;
+export const Elegir:React.FC<{f:number}>=({f})=>{let n=0;MARCAS.forEach((m,i)=>{if(f>=m)n=i});const y=24;
  const fila=(t:number,fy:number,w=230)=>{const o=pulso(f,t-1,t+3,t+10,t+22);return o<=0?null:<div style={{...caja(34*e,y+(fy-14)*e,w*e,28*e),borderRadius:8*U,background:C.mora,opacity:.26*o}}/>};
  return <Mundo k={cam(f,CS)} style={{opacity:r(f,354,370)*(1-r(f,574,588)),filter:f>570?`blur(${18*r(f,570,588)}px)`:f<372?`blur(${14*(1-r(f,354,372))}px)`:undefined}}>
  <Telefono><div style={{...caja(0,y,W,798*e),overflow:'hidden'}}>{[1,2,3,4,5].map(i=><Img key={i} src={img('g'+i)} style={{...caja(0,0,W,798*e),opacity:i==1||i-1<n?1:i-1==n?r(f,MARCAS[n]-1,MARCAS[n]+4):0}}/>)}</div>
@@ -41,7 +41,7 @@ const Elegir:React.FC<{f:number}>=({f})=>{let n=0;MARCAS.forEach((m,i)=>{if(f>=m
 // 5. Barras de mora
 const BAR=[[868.1,186],[896.6,169],[925,147.8],[953.5,128.6],[982,55]],SC=640;
 const CB:K[]=[[576,213,420,1.7,14,20,-3,850],[634,213,330,2.5,12,-12,2,830],[700,213,322,2.56,4,6,-1,830],[790,213,318,2.62,0,0,0,830],[812,213,318,3.2,0,0,0,830]];
-const Barras:React.FC<{f:number}>=({f})=>{const sc=SC*r(f,584,632),v=ST-sc,foco=r(f,712,726),pop=r(f,714,730,REB);const g=(i:number)=>r(f,634+(4-i)*7,662+(4-i)*7,SAL);
+export const Barras:React.FC<{f:number}>=({f})=>{const sc=SC*r(f,584,632),v=ST-sc,foco=r(f,712,726),pop=r(f,714,730,REB);const g=(i:number)=>r(f,634+(4-i)*7,662+(4-i)*7,SAL);
  return <Mundo k={cam(f,CB)} style={{opacity:r(f,576,590)*(1-r(f,796,810)),filter:f>794?`blur(${16*r(f,794,810)}px)`:f<592?`blur(${14*(1-r(f,576,592))}px)`:undefined}}>
  <Telefono><div style={{position:'absolute',left:0,top:v*U}}><Pag p="bl"/>
   {BAR.map(([y,w],i)=><React.Fragment key={i}><div style={{...caja(173.5,y,w*g(i),22),background:i==2?C.mora:'#7C918A'}}/>
@@ -62,7 +62,7 @@ const Puesto:React.FC<{f:number}>=({f})=>{const sal=r(f,984,1002),yo=P[78];
   <div style={{position:'absolute',left:yx-4,top:BASE-yh*r(f,820,846,SAL),width:PASO+6,height:yh*r(f,820,846,SAL),borderRadius:4,background:C.brillo,boxShadow:`0 0 ${36*en}px ${C.mora}`}}/>
   <div style={{position:'absolute',left:yx+2,top:BASE-yh-24,transform:`translate(-50%,-100%) scale(${en})`,transformOrigin:'50% 100%',background:'#fff',color:C.tinta,borderRadius:26,padding:'14px 30px 18px',textAlign:'center',whiteSpace:'nowrap',boxShadow:'0 20px 50px rgba(0,0,0,.5)'}}><div style={{font:'600 34px Inter Display',color:'#4d5e59'}}>CIDESA</div><div style={{font:'700 92px/1 Inter Display',letterSpacing:'-.04em',fontVariantNumeric:'tabular-nums'}}>{n}</div></div>
  </AbsoluteFill>};
-const Franja:React.FC<{f:number;a:number;b:number;y:number}>=({f,a,b,y})=>{const o=pulso(f,a,a+12,b-9,b),k=2.42/U;return o<=0?null:<div style={{position:'absolute',left:540,top:1200,opacity:o,transform:`translate(-50%,-50%) translateY(${30*(1-r(f,a,a+16,SAL))}px) scale(${k})`,width:397*U,height:44*U}}><Rec x={15} y={y} w={397} h={44} rad={12} style={{position:'relative'}}><Pag p="b"/></Rec></div>};
+export const Franja:React.FC<{f:number;a:number;b:number;y:number;top?:number}>=({f,a,b,y,top=1200})=>{const o=pulso(f,a,a+12,b-9,b),k=2.42/U;return o<=0?null:<div style={{position:'absolute',left:540,top,opacity:o,transform:`translate(-50%,-50%) translateY(${30*(1-r(f,a,a+16,SAL))}px) scale(${k})`,width:397*U,height:44*U}}><Rec x={15} y={y} w={397} h={44} rad={12} style={{position:'relative'}}><Pag p="b"/></Rec></div>};
 
 // 1 y 2: fondo de 169 puntos, uno por cooperativa
 const Puntos:React.FC<{f:number}>=({f})=><>{P.map((_,i)=>{const x=60+(i%13)*80,y=70+Math.floor(i/13)*101,d=Math.hypot(x-540,y-675),o=.10+.13*Math.max(0,Math.sin(d/90-f/9)),en=r(f,d/22,d/22+20);return <div key={i} style={{position:'absolute',left:x-4,top:y-4,width:8,height:8,borderRadius:4,background:C.brillo,opacity:o*en}}/>})}</>;

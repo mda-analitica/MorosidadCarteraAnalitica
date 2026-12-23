@@ -41,3 +41,10 @@ Python necesita: numpy, scipy, soundfile, faster-whisper.
 - `app/idea1_recorrido.html`: recorrido con pregunta (29,5 s), cifras de septiembre de 2026.
 - `cine/`: recorrido cinematográfico (34,8 s) con Remotion y tomas de `video-shotcraft` (foco sobre una tarjeta, página inclinada, foto de grupo). Copiar la carpeta fuera del repositorio, `npm install`, crear el sonido (`python src/musica_base.py m.wav 34.8 && python src/efectos.py m.wav public/rec/sonido.wav`) y `npx remotion render src/index.ts Recorrido salida.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell`. El video completo tarda unos 8 minutos; para corregir una escena, usar `--frames` y empalmar.
 - `cine/src/Consejo.tsx`: video 1 de la serie, "Tu consejo te va a preguntar por la mora" (41,2 s, composición `Consejo`). Sonido: `python src/musica_base.py m.wav 41.2 && python src/efectos_consejo.py m.wav public/rec/sonido1.wav`. `puestos.ts` trae los puestos de las 169 cooperativas a septiembre de 2026, sin nombres.
+- `cine/src/ConsejoV2.tsx`: versión 2 del video 1 (33 s, composición `ConsejoV2`): abre y cierra con un chat del consejo. Sonido: `musica_base.py` con `2<=i<12` en vez de `3<=i<13`, 33 s, y `efectos_consejo2.py` hacia `public/rec/sonido2.wav`.
+
+## Revisión comercial antes de entregar
+- El primer cuadro ya muestra la pregunta y algo que mirar (es la portada).
+- Si el video hace una pregunta, la responde.
+- Producto en pantalla antes de 5 s; un dato que signifique algo, no solo un número.
+- Termina con una pregunta o invitación para el espectador, y luego el cierre.
