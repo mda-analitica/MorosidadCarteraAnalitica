@@ -35,13 +35,13 @@ export const Monedas:React.FC<{f:number;solo?:boolean}>=({f,solo})=>{return <><N
  <Pie f={f} a={96} b={400} t="Consumo sin libranza, septiembre de 2026"/></>}</>};
 
 // 4. Pronóstico del clima de la cartera
-const Icono:React.FC<{t:number;f:number;s?:number}>=({t,f,s=84})=>{const sol=<g><circle cx={t==1?62:50} cy={t==1?36:50} r={t==1?19:23} fill="#ffd166"/>{Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+f/50,x=t==1?62:50,y=t==1?36:50,R=t==1?25:31;return <line key={i} x1={x+R*Math.cos(a)} y1={y+R*Math.sin(a)} x2={x+(R+8)*Math.cos(a)} y2={y+(R+8)*Math.sin(a)} stroke="#ffd166" strokeWidth={5} strokeLinecap="round"/>})}</g>;
+export const Icono:React.FC<{t:number;f:number;s?:number}>=({t,f,s=84})=>{const sol=<g><circle cx={t==1?62:50} cy={t==1?36:50} r={t==1?19:23} fill="#ffd166"/>{Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+f/50,x=t==1?62:50,y=t==1?36:50,R=t==1?25:31;return <line key={i} x1={x+R*Math.cos(a)} y1={y+R*Math.sin(a)} x2={x+(R+8)*Math.cos(a)} y2={y+(R+8)*Math.sin(a)} stroke="#ffd166" strokeWidth={5} strokeLinecap="round"/>})}</g>;
  const nube=(c:string,dy=0)=><path d={`M26 ${66+dy}a15 15 0 0 1 2-30 22 22 0 0 1 42-3 17 17 0 0 1 4 33z`} fill={c}/>;const ray=Math.sin(f*1.7)>-.55?1:.35;
  return <svg width={s} height={s} viewBox="0 0 100 100" style={{overflow:'visible'}}>{t<2&&sol}{t==1&&nube('#eef5f3',10)}{t==2&&nube('#dfe9e6',4)}{t>2&&nube(t==4?'#9fb3ad':'#cfdcd8',-6)}
  {t==3&&[34,50,66].map((x,i)=>{const q=(f/16+i*.33)%1;return <line key={x} x1={x-q*4} y1={68+q*16} x2={x-3-q*4} y2={78+q*16} stroke="#8fd3ff" strokeWidth={5} strokeLinecap="round" opacity={1-q*.7}/>})}
  {t==4&&<path d="M53 58L38 80h12l-5 18 20-25H53z" fill="#ffd166" opacity={ray}/>}</svg>};
 const CLIMA:[string,string,number][]=[['Consumo con libranza','1,16 %',0],['Vivienda','3,78 %',1],['Comercial','5,77 %',2],['Consumo sin libranza','7,09 %',3],['Microcrédito','9,79 %',4]];
-const Clima:React.FC<{f:number}>=({f})=>{const t=r(f,104,118),rel=f>104&&(f<107||f>111&&f<113)?.55:0;return <>
+export const Clima:React.FC<{f:number;t1?:string[]}>=({f,t1=['Hoy, el clima de','la cartera.']})=>{const t=r(f,104,118),rel=f>104&&(f<107||f>111&&f<113)?.55:0;return <>
  <AbsoluteFill style={{background:'linear-gradient(#2f8f86,#1d6a68 45%,#143f42)'}}/><AbsoluteFill style={{background:'linear-gradient(#17262b,#1c3a3d 50%,#0d2224)',opacity:t}}/>
  {[0,1,2].map(i=><div key={i} style={{position:'absolute',left:-300+i*420+((f*(1.2+i*.5))%300),top:240+i*130,width:620,height:230,borderRadius:'50%',background:'radial-gradient(closest-side,rgba(255,255,255,.20),rgba(255,255,255,0))'}}/>)}
  {t>0&&Array.from({length:70},(_,i)=>{const q=(random('l'+i)+f*.045*(1+random('v'+i)*.5))%1;return <div key={i} style={{position:'absolute',left:random('x'+i)*1180-40-q*90,top:q*1500-80,width:3,height:64,borderRadius:3,background:'#bfe6ff',opacity:.28*t,transform:'rotate(4deg)'}}/>})}
@@ -49,7 +49,7 @@ const Clima:React.FC<{f:number}>=({f})=>{const t=r(f,104,118),rel=f>104&&(f<107|
  <div style={{position:'absolute',left:60,top:682,width:960,borderRadius:48,background:'rgba(255,255,255,.15)',boxShadow:'inset 0 0 0 2px rgba(255,255,255,.18)',padding:'10px 0'}}>
  {CLIMA.map(([n,v,ic],i)=>{const q=r(f,8+i*13,28+i*13,SAL),m=i==4?r(f,106,120,REB):0;return <div key={n} style={{display:'flex',alignItems:'center',height:106,margin:'0 14px',padding:'0 26px',borderRadius:34,opacity:q*(i<4?1-.55*t:1),transform:`translateY(${36*(1-q)}px) scale(${1+.045*m})`,background:`rgba(255,255,255,${.97*Math.min(1,m)})`,color:m>.5?C.tinta:'#fff',font:'600 44px Inter Display',letterSpacing:'-.015em'}}><Icono t={ic} f={f}/><div style={{marginLeft:30,flex:1}}>{n}</div><div style={{fontWeight:700,fontVariantNumeric:'tabular-nums'}}>{v}</div></div>})}</div>
  <AbsoluteFill style={{background:'#eaf6ff',opacity:rel}}/>
- <Titulo f={f} a={-60} b={104} t={['Hoy, el clima de','la cartera.']} c="#fff"/><Titulo f={f} a={108} b={400} t={['Hay tormenta en','microcrédito.']} c="#fff"/>
+ <Titulo f={f} a={-60} b={104} t={t1} c="#fff"/><Titulo f={f} a={108} b={400} t={['Hay tormenta en','microcrédito.']} c="#fff"/>
  <Pie f={f} a={118} b={400} t="Mora por línea, septiembre de 2026"/></>};
 
 // 5. Iceberg: el promedio y lo que esconde
