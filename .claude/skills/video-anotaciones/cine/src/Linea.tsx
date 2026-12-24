@@ -49,7 +49,7 @@ export const Linea:React.FC=()=>{const f=useCurrentFrame(),ini=r(f,176,190),noch
   <Titulo f={f} a={810} b={926} t={['Más de seis meses:','$487 mil millones.']} c={C.tinta}/>
   <Titulo f={f} a={934} b={1022} t={['$487 de cada $758.','Casi dos de cada tres.']} c="#fff"/>
   <Pie f={f} a={330} b={476} t="Todo el país, septiembre de 2026"/>
-  <Frase f={f} a={1024} b={1118} t={['¿Cuánto de tu mora','lleva más de','seis meses?']} y={675} s={112} c="#fff" paso={3}/>
+  <Frase f={f} a={1024} b={1108} t={['¿Cuánto de tu mora','lleva más de','seis meses?']} y={675} s={112} c="#fff" paso={3}/>
   <Cierre f={f} a={1104}/>
   <Audio src={staticFile('rec/sonido_linea.wav')}/>
  </AbsoluteFill>};

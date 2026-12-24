@@ -28,9 +28,9 @@ export const Grupo:React.FC<{f:number}>=({f})=>{const s=80*r(f,56,70)+70*r(f,84,
 
 // 3. Cien monedas: 64 llevan más de seis meses
 export const Monedas:React.FC<{f:number;solo?:boolean}>=({f,solo})=>{return <><Noche/>
- {Array.from({length:100},(_,i)=>{const col=i%10,fil=9-Math.floor(i/10),a=-34+i*.62+random('m'+i)*8,q=interpolate(f,[a,a+15],[0,1],{...cl,easing:Easing.bounce}),x=540+(col-4.5)*82,y=430+fil*82;
+ <div style={{position:'absolute',inset:0,transformOrigin:'540px 800px',transform:`scale(${1+.05*interpolate(f,[60,190],[0,1],cl)})`}}>{Array.from({length:100},(_,i)=>{const col=i%10,fil=9-Math.floor(i/10),a=-34+i*.62+random('m'+i)*8,q=interpolate(f,[a,a+15],[0,1],{...cl,easing:Easing.bounce}),x=540+(col-4.5)*82,y=430+fil*82;
   const vieja=i<64,d=(col+(9-fil))*1.4,k=r(f,78+d,92+d),v=vieja?r(f,78+d,96+d,REB):0,giro=vieja?Math.cos(Math.PI*2*r(f,78+d,100+d)):1;
-  return <div key={i} style={{position:'absolute',left:x-37,top:y-37-(1-q)*1150,width:74,height:74,borderRadius:'50%',transform:`scale(${(1+.07*v)*Math.max(.12,Math.abs(giro))},${1+.07*v})`,opacity:vieja?1:1-.84*k,background:'radial-gradient(circle at 34% 28%,#ffe9ae 0,#f0bf55 42%,#b9812a 100%)',boxShadow:`inset 0 0 0 5px #d99f3c,0 8px 18px rgba(0,0,0,.45)${v>0?`,0 0 ${26*v}px rgba(240,191,85,.55)`:''}`,color:'#7c5312',font:'700 38px/74px Inter Display',textAlign:'center'}}>$</div>})}
+  return <div key={i} style={{position:'absolute',left:x-37,top:y-37-(1-q)*1150,width:74,height:74,borderRadius:'50%',transform:`scale(${(1+.07*v)*Math.max(.12,Math.abs(giro))},${1+.07*v})`,opacity:vieja?1:1-.84*k,background:'radial-gradient(circle at 34% 28%,#ffe9ae 0,#f0bf55 42%,#b9812a 100%)',boxShadow:`inset 0 0 0 5px #d99f3c,0 8px 18px rgba(0,0,0,.45)${v>0?`,0 0 ${26*v}px rgba(240,191,85,.55)`:''}`,color:'#7c5312',font:'700 38px/74px Inter Display',textAlign:'center'}}>$</div>})}</div>
  <Velo/>{!solo&&<><Titulo f={f} a={-60} b={78} t={['De cada $100 en mora','de consumo sin libranza…']} c="#fff"/><Titulo f={f} a={82} b={400} t={['$64 llevan más','de seis meses.']} c="#fff"/>
  <Pie f={f} a={96} b={400} t="Consumo sin libranza, septiembre de 2026"/></>}</>};
 
