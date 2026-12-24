@@ -1,4 +1,4 @@
-// Video 6: el clima de tu ciudad. Ejemplo: Medellín. 1424 cuadros (47,5 s).
+// Video 6: el clima de tu ciudad. Ejemplo: Medellín. 1842 cuadros (61,4 s).
 import React from 'react';
 import {AbsoluteFill,Audio,Easing,Img,interpolate,random,staticFile,useCurrentFrame} from 'remotion';
 import {U,W,H,ST,C,cl,SAL,REB,r,pulso,cam,Mundo,caja,Telefono,Haz,Titulo,Pie,K} from './Recorrido';
@@ -6,9 +6,9 @@ import {Frase,Menu,Rec,Toque} from './Consejo';
 import {Clima,Icono,Noche,Velo} from './Intros';
 import {Hoja} from './Sector';
 import {Cierre} from './Linea';
-export const DURD=1424;
+export const DURD=1842;
 const lin=(f:number,a:number[],b:number[])=>interpolate(f,a,b,cl),e=W/450,img=(n:string)=>staticFile(`rec/xd${n}.png`);
-const Pag:React.FC=()=><>{[0,1,2].map(j=><Img key={j} src={img(''+j)} style={{...caja(0,j*600,W,600),height:600*U+1}}/>)}</>;
+const Pag:React.FC=()=><>{[0,1,2,3,4].map(j=><Img key={j} src={img(''+j)} style={{...caja(0,j*600,W,600),height:(j<4?600:300)*U+1}}/>)}</>;
 const entra=(f:number,a:number,b:number):React.CSSProperties=>({opacity:r(f,a,a+14)*(1-r(f,b-14,b)),filter:f<a+16?`blur(${14*(1-r(f,a,a+16))}px)`:f>b-18?`blur(${18*r(f,b-18,b)}px)`:undefined});
 
 // Página del sector con todo el país: se toca Editar
@@ -55,19 +55,40 @@ const Mitad:React.FC<{f:number;izq?:boolean}>=({f,izq})=>{const q=r(f,1084,1106,
  <div style={{position:'absolute',left:120,top:470,transform:`scale(${.7+.3*r(f,1094,1114,REB)})`}}><Icono t={izq?4:0} f={f} s={300}/></div>
  <div style={{position:'absolute',left:0,width:540,top:830,opacity:r(f,1100,1116)}}><div style={{font:'700 120px/1 Inter Display',letterSpacing:'-.04em'}}>{izq?'9,8 %':'1,2 %'}</div><div style={{font:'600 42px/1.5 Inter Display'}}>{n}</div></div></div>};
 
-export const Ciudad:React.FC=()=>{const f=useCurrentFrame(),k=r(f,60,76),s=r(f,238,252),sp=r(f,1184,1198);
+// Las cinco más grandes de la ciudad
+const S3=1862,FY=(i:number)=>2207+i*24.9;
+const KT:K[]=[[1186,213,300,1.8,10,20,-2,860],[1224,213,396,2.44,3,6,-1,860],[1316,213,404,2.54,0,-2,0,860]];
+const KT2:K[]=[[1414,213,340,1.9,8,-16,2,860],[1444,213,398,2.46,2,-4,0,860],[1536,220,404,2.6,0,2,0,860]];
+const Tabla:React.FC<{f:number}>=({f})=>{const b=f>1400,sc=b?S3:1500+(S3-1500)*r(f,1200,1236),o=b?r(f,1456,1470):0,al=b?r(f,1456,1474,REB):0;return <Mundo k={cam(f,b?KT2:KT)} style={b?entra(f,1414,1540):entra(f,1186,1322)}>
+ <Telefono><div style={{position:'absolute',left:0,top:(ST-sc)*U}}><Pag/>{!b&&[0,1,2,3,4].map(i=>{const q=r(f,1244+i*10,1258+i*10);return <div key={i} style={{...caja(24,FY(i)+.6,380,24.4),background:'#fff',opacity:1-q}}/>})}
+  {!b&&[0,1,2,3,4].map(i=><div key={i} style={{...caja(22,FY(i),384,24.6),borderRadius:6*U,background:C.mora,opacity:.16*pulso(f,1246+i*10,1254+i*10,1260+i*10,1276+i*10)}}/>)}</div>
+  <div style={{...caja(0,0,W,H),background:C.noche,opacity:.5*o}}/></Telefono>
+ {o>0&&[[44,92],[297,52]].map(([x,w],i)=><div key={i} style={{position:'absolute',left:x*U,top:(2162+ST-sc)*U,transform:`translateZ(${18*al*U}px)`,opacity:Math.min(1,o*3)}}><Rec x={x} y={2162} w={w} h={170} rad={12} style={{boxShadow:`0 ${12*U}px ${30*U}px rgba(0,0,0,.5)`}}><Pag/></Rec>{i==1&&<Haz w={w} h={170} rad={12} t={r(f,1462,1508,Easing.linear)} op={pulso(f,1460,1466,1498,1508)}/>}</div>)}</Mundo>};
+// Parte de la cartera de la ciudad que suma cada una (toda la cartera = 100 %)
+const CINCO:[string,number,string][]=[['COOPETRABAN',15.1,'#1C4F40'],['COOGRANADA',11.4,'#1F6F5F'],['COBELEN',10.9,'#2A9D86'],['CREARCOOP',10.1,'#4FB89F'],['AYC COLANTA',9.2,'#86D3BF']];
+const Mitades:React.FC<{f:number}>=({f})=>{const X=100,A=300,B=1180,h=B-430,m=r(f,1384,1400,SAL);let y=B;return <div style={{position:'absolute',inset:0,...entra(f,1308,1424),transformOrigin:'540px 900px',transform:`scale(${1+.035*r(f,1308,1424,Easing.linear)})`}}>
+ <div style={{position:'absolute',left:X,top:430,width:A,height:h,borderRadius:30,background:'#dfe7e4',boxShadow:'inset 0 0 0 4px #c9d5d0'}}/>
+ <div style={{position:'absolute',left:X,top:430,width:A,height:h,borderRadius:30,overflow:'hidden'}}>{CINCO.map(([n,v,c],i)=>{const q=r(f,1324+i*11,1340+i*11,SAL),k=v/100*h;y-=k;return <div key={n} style={{position:'absolute',left:0,top:y-430+k*(1-q),width:A,height:k*q-3,background:c}}/>})}</div>
+ {(()=>{let z=B;return CINCO.map(([n,v,c],i)=>{const k=v/100*h;z-=k;const q=r(f,1328+i*11,1346+i*11,SAL);return <div key={n} style={{position:'absolute',left:X+A+44,top:z+k/2-30,font:'700 46px/60px Inter Display',letterSpacing:'-.02em',color:C.tinta,opacity:q,transform:`translateX(${-30*(1-q)}px)`,whiteSpace:'nowrap'}}><span style={{display:'inline-block',width:26,height:26,borderRadius:8,background:c,marginRight:20}}/>{n}</div>})})()}
+ <div style={{position:'absolute',left:X-40,top:430+h/2-3,width:(A+80)*m,height:6,borderRadius:3,background:'#C9772B'}}/><div style={{position:'absolute',left:X+A+450,top:430+h/2-40,font:'700 50px/80px Inter Display',color:'#C9772B',opacity:m}}>La mitad</div>
+ <div style={{position:'absolute',left:X-60,top:B+16,width:A+120,textAlign:'center',font:'600 34px Inter Display',color:'#5E6E69'}}>Cartera de Medellín</div></div>};
+
+export const Ciudad:React.FC=()=>{const f=useCurrentFrame(),k=r(f,60,76),s=r(f,238,252),sp=r(f,1184,1198),nf=r(f,1526,1540);
  return <AbsoluteFill style={{background:'radial-gradient(120% 80% at 50% 65%,#fff 0,#f4f6f5 55%,#dfe6e3 100%)',overflow:'hidden'}}>
   {f>=244&&f<374&&<Menu f={lin(f,[244,372],[234,364])} fy={324}/>}
   {f>=364&&f<436&&<Pais f={f}/>}
   {f>=424&&f<594&&<Filtro f={f}/>}
   {f>=582&&f<694&&<Cifra f={f}/>}
   {f>=780&&f<1102&&<Lineas f={f}/>}
-  <Velo c="#f5f7f6" o={pulso(f,250,262,1104,1108)}/>
+  {f>=1186&&f<1324&&<Tabla f={f}/>}
+  {f>=1414&&f<1542&&<Tabla f={f}/>}
+  <Velo c="#f5f7f6" o={Math.max(pulso(f,250,262,1104,1108),f>1186?1-r(f,1540,1541):0)}/>
   {f>=682&&f<792&&<Termos f={f}/>}
+  {f>=1308&&f<1426&&<Mitades f={f}/>}
   {f>=62&&f<254&&<AbsoluteFill style={{opacity:1-s,filter:s>0?`blur(${14*s}px)`:undefined}}><Clima f={f-62} t1={['Miremos Medellín: hoy,','el clima de la cartera.']}/></AbsoluteFill>}
   {f<78&&<AbsoluteFill style={{opacity:1-k}}><Noche/></AbsoluteFill>}
-  {f>=1084&&f<1200&&<><Mitad f={f} izq/><Mitad f={f}/></>}
-  {f>=1184&&<AbsoluteFill style={{opacity:sp*(1-r(f,1290,1304))}}><Noche/></AbsoluteFill>}
+  {f>=1084&&f<1200&&<AbsoluteFill style={{opacity:1-sp,filter:sp>0?`blur(${14*sp}px)`:undefined}}><Mitad f={f} izq/><Mitad f={f}/></AbsoluteFill>}
+  {f>=1526&&<AbsoluteFill style={{opacity:nf*(1-r(f,1708,1722))}}><Noche/></AbsoluteFill>}
   <Frase f={f} a={-40} b={74} t={['¿Y cómo están','las cooperativas','de tu ciudad?']} y={675} s={112} c="#fff" paso={4} res="ciudad?"/>
   <Titulo f={f} a={256} b={370} t={['¿Quieres ver','los datos?']} c={C.tinta}/>
   <Titulo f={f} a={374} b={582} t={['Elige tu','ciudad.']} c={C.tinta}/>
@@ -78,7 +99,12 @@ export const Ciudad:React.FC=()=>{const f=useCurrentFrame(),k=r(f,60,76),s=r(f,2
   <Titulo f={f} a={990} b={1088} t={['En consumo con libranza','es apenas 1,2 %.']} c={C.tinta} s={84}/>
   <Titulo f={f} a={1096} b={1190} t={['Una misma ciudad,','dos realidades.']} c="#fff"/>
   <Pie f={f} a={600} b={678} t="Medellín, septiembre de 2026"/><Pie f={f} a={906} b={1084} t="Medellín, septiembre de 2026"/>
-  <Frase f={f} a={1192} b={1290} t={['¿Y por qué es','importante poder','comparar?']} y={675} s={112} c="#fff" paso={4} res="comparar?"/>
-  <Cierre f={f} a={1286}/>
+  <Titulo f={f} a={1200} b={1318} t={['¿Y cuáles son las más','grandes de Medellín?']} c={C.tinta}/>
+  <Titulo f={f} a={1322} b={1426} t={['Estas cinco reúnen más de','la mitad de la cartera.']} c={C.tinta} s={80}/>
+  <Titulo f={f} a={1430} b={1530} t={['Y su mora es distinta:','va de 2,2 % a 9 %.']} c={C.tinta}/>
+  <Pie f={f} a={1232} b={1314} t="Medellín, septiembre de 2026"/><Pie f={f} a={1450} b={1526} t="Medellín, septiembre de 2026"/>
+  <Frase f={f} a={1536} b={1612} t={['Eso es conocer','tu territorio.']} y={675} s={122} c="#fff" paso={4} res="territorio"/>
+  <Frase f={f} a={1610} b={1708} t={['¿Y por qué es','importante poder','comparar?']} y={675} s={112} c="#fff" paso={4} res="comparar?"/>
+  <Cierre f={f} a={1704}/>
   <Audio src={staticFile('rec/sonido_ciudad.wav')}/>
  </AbsoluteFill>};

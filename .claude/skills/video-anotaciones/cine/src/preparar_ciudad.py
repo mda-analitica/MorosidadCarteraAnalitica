@@ -20,3 +20,5 @@ print('BARRAS',(x0+1)/4,out)
 import re
 p='src/rec/Ciudad.tsx';t=open(p).read()
 t=t.replace('/*BX*/0',str((x0+1)/4)).replace('/*BA*/[]',str([[o[0],o[1],o[3]] for o in out]));open(p,'w').write(t)
+g=Image.open(V+'g2.png').convert('RGB') # tabla de las más grandes
+g.crop((0,7200,1708,9600)).save(O+'3.png');g.crop((0,9600,1708,10800)).save(O+'4.png')
