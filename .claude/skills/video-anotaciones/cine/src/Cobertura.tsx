@@ -52,7 +52,7 @@ const Informe:React.FC<{f:number}>=({f})=>{const sc=S1+(S2-S1)*r(f,1112,1162),fo
   {al>.01&&<div style={{position:'absolute',left:20*U,top:(1265+ST-sc)*U,transform:`translateZ(${20*al*U}px)`,opacity:Math.min(1,al*3)}}><Rec x={20} y={1265} w={394} h={42} rad={13} style={{boxShadow:`0 ${12*U}px ${30*U}px rgba(0,0,0,.5)`}}><Pag/></Rec><Haz w={394} h={42} rad={13} t={r(f,1244,1288,Easing.linear)} op={pulso(f,1242,1248,1278,1288)}/></div>}
   <Toque f={f} a={T1} x={213} y={774+ST-S1}/><Toque f={f} a={O1} x={150} y={801+ST-S1}/><Toque f={f} a={T2} x={213} y={774+ST-S1}/><Toque f={f} a={O2} x={150} y={856+ST-S1}/></Mundo>};
 
-export const Cobertura:React.FC=()=>{const f=useCurrentFrame(),s0=r(f,250,264),noche=pulso(f,1334,1348,1448,1462),z=r(f,178,214);
+export const Cobertura:React.FC=()=>{const f=useCurrentFrame(),s0=r(f,250,264),noche=pulso(f,1334,1348,1448,1462),z=.2*r(f,96,184,Easing.linear)+.8*r(f,178,214);
  return <AbsoluteFill style={{background:'radial-gradient(120% 80% at 50% 65%,#fff 0,#f4f6f5 55%,#dfe6e3 100%)',overflow:'hidden'}}>
   <AbsoluteFill style={{background:'radial-gradient(90% 65% at 50% 60%,#1d4238 0,#0b1a17 58%,#050c0a 100%)',opacity:noche}}/>
   {f>=256&&f<390&&<Menu f={lin(f,[256,386],[234,364])} fy={606}/>}
