@@ -12,19 +12,19 @@ export const Rec:React.FC<{x:number;y:number;w:number;h:number;rad:number;style?
 export const Frase:React.FC<{f:number;a:number;b:number;t:string[];y:number;s:number;c:string;paso?:number;peso?:number;res?:string}>=({f,a,b,t,y,s,c,paso=5,peso=700,res})=>{if(f<a||f>b)return null;let n=0;const o=r(f,b-12,b);
  return <div style={{position:'absolute',left:40,width:1000,top:y,transform:`translateY(-50%) scale(${1+.03*r(f,a,b,Easing.linear)+.08*o})`,textAlign:'center',font:`${peso} ${s}px/1.08 Inter Display`,letterSpacing:'-.035em',color:c,opacity:1-o,filter:o>0?`blur(${14*o}px)`:undefined}}>
  {t.map((l,i)=><div key={i}>{l.split(' ').map((p,j,z)=>{const q=r(f,a+n*paso,a+n++*paso+22,SAL);return <span key={j} style={{display:'inline-block',whiteSpace:'pre',opacity:q,color:p.replace('.','')===res?C.brillo:undefined,filter:`blur(${18*(1-q)}px)`,transform:`translateY(${46*(1-q)}px) scale(${1.12-.12*q})`}}>{p+(j<z.length-1?' ':'')}</span>})}</div>)}</div>};
-const Toque:React.FC<{f:number;a:number;x:number;y:number}>=({f,a,x,y})=>f<a-8||f>a+34?null:<div style={{position:'absolute',left:x*U,top:y*U,transform:`translateZ(${26*U}px)`}}>
+export const Toque:React.FC<{f:number;a:number;x:number;y:number}>=({f,a,x,y})=>f<a-8||f>a+34?null:<div style={{position:'absolute',left:x*U,top:y*U,transform:`translateZ(${26*U}px)`}}>
  {[0,1].map(i=>{const q=r(f,a+i*7,a+24+i*7,SAL);return <div key={i} style={{position:'absolute',left:-36*U*q,top:-36*U*q,width:72*U*q,height:72*U*q,borderRadius:'50%',border:`${2.5*U}px solid ${C.mora}`,boxSizing:'border-box',opacity:1-q}}/>})}
  <div style={{position:'absolute',left:-12*U,top:-12*U,width:24*U,height:24*U,borderRadius:'50%',background:C.mora,opacity:.85*pulso(f,a-8,a-2,a+16,a+26),transform:`scale(${1.6-.6*r(f,a-8,a+4)})`}}/></div>;
 const e=W/450; // las capturas de 450 px se ajustan al ancho del teléfono
 
 // 3. Menú
 const CM:K[]=[[236,213,430,1.35,10,-30,4,900],[292,213,440,1.62,6,-14,1.5,880],[336,213,474,2.3,2,-3,0,860],[366,213,474,3.4,0,0,0,860]];
-export const Menu:React.FC<{f:number}>=({f})=>{const sub=r(f,300,316,REB);return <Mundo k={cam(f,CM)} style={{opacity:r(f,232,246)*(1-r(f,352,364)),transform:`translateY(${700*(1-r(f,232,268,SAL))}px)`,filter:f>348?`blur(${18*r(f,348,364)}px)`:undefined}}>
+export const Menu:React.FC<{f:number;fy?:number}>=({f,fy=438})=>{const sub=r(f,300,316,REB),k=cam(f,CM);k[2]+=(fy-438)*e*r(f,292,336);return <Mundo k={k} style={{opacity:r(f,232,246)*(1-r(f,352,364)),transform:`translateY(${700*(1-r(f,232,268,SAL))}px)`,filter:f>348?`blur(${18*r(f,348,364)}px)`:undefined}}>
  <Telefono><Img src={img('inicio')} style={caja(0,24,W,e*1000)}/><div style={{...caja(0,0,W,H),background:C.noche,opacity:.34*sub}}/></Telefono>
- <div style={{position:'absolute',left:16*e*U,top:(24+438*e)*U,transform:`translateZ(${(2+22*sub)*U}px)`,opacity:sub>.01?1:0}}>
-  <Rec x={16*e} y={438*e} w={418*e} h={72*e} rad={17} style={{boxShadow:`0 ${18*sub*U}px ${38*sub*U}px rgba(7,17,15,.45)`}}><Img src={img('inicio')} style={caja(0,0,W,e*1000)}/></Rec>
+ <div style={{position:'absolute',left:16*e*U,top:(24+fy*e)*U,transform:`translateZ(${(2+22*sub)*U}px)`,opacity:sub>.01?1:0}}>
+  <Rec x={16*e} y={fy*e} w={418*e} h={72*e} rad={17} style={{boxShadow:`0 ${18*sub*U}px ${38*sub*U}px rgba(7,17,15,.45)`}}><Img src={img('inicio')} style={caja(0,0,W,e*1000)}/></Rec>
   <Haz w={418*e} h={72*e} rad={17} t={r(f,308,346,Easing.linear)} op={pulso(f,306,310,340,350)}/></div>
- <Toque f={f} a={328} x={250} y={24+474*e}/></Mundo>};
+ <Toque f={f} a={328} x={250} y={24+(fy+36)*e}/></Mundo>};
 
 // 4. Selección
 const MARCAS=[384,408,432,456,480];

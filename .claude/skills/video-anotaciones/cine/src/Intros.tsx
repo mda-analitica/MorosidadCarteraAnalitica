@@ -4,23 +4,25 @@ import {AbsoluteFill,Audio,Easing,interpolate,random,staticFile,useCurrentFrame}
 import {U,W,H,C,cl,SAL,REB,r,pulso,cam,Mundo,caja,Telefono,Titulo,Pie,K} from './Recorrido';
 import {Frase} from './Consejo';
 import {Globo,Puntitos} from './ConsejoV2';
-const Noche:React.FC=()=><AbsoluteFill style={{background:'radial-gradient(90% 65% at 50% 60%,#1d4238 0,#0b1a17 58%,#050c0a 100%)'}}/>;
-const Velo:React.FC<{c?:string;o?:number}>=({c='#0a1815',o=.97})=><div style={{position:'absolute',left:0,top:0,width:1080,height:400,background:`linear-gradient(${c} 62%,${c}00)`,opacity:o}}/>;
+export const Noche:React.FC=()=><AbsoluteFill style={{background:'radial-gradient(90% 65% at 50% 60%,#1d4238 0,#0b1a17 58%,#050c0a 100%)'}}/>;
+export const Velo:React.FC<{c?:string;o?:number}>=({c='#0a1815',o=.97})=><div style={{position:'absolute',left:0,top:0,width:1080,height:400,background:`linear-gradient(${c} 62%,${c}00)`,opacity:o}}/>;
 
 // 2. Chat grupal: cada gerente opina distinto
 const GENTE:[string,string,string,number,number][]=[['Marta','¿Cómo ven el riesgo este año?','#2A9D86',120,-20],['Julián','Aquí subió.','#C9772B',200,24],['Rosa','Aquí bajó bastante.','#5B6FB5',280,46],['Andrés','Yo lo veo igual.','#A34E72',360,64]];
 const KG:K[]=[[0,213,222,2.28,5,8,-1,850],[90,213,214,2.4,2,-2,0,850],[180,213,206,2.52,0,0,0,850]];
-const Grupo:React.FC<{f:number}>=({f})=>{const s=80*r(f,56,70)+70*r(f,84,98),b=r(f,116,130);return <><Noche/>
+export const Cabeza:React.FC<{escribe:boolean}>=({escribe})=><>
+  <div style={{...caja(0,0,W,106),background:'#fff',borderBottom:`${U}px solid #dbe3e0`}}/>
+  {['#2A9D86','#C9772B','#5B6FB5'].map((c,i)=><div key={i} style={{...caja(16+i*15,57,34,34),borderRadius:'50%',background:c,border:`${2*U}px solid #fff`,boxSizing:'border-box'}}/>)}
+  <div style={{position:'absolute',left:92*U,top:53*U,font:`700 ${20*U}px Inter Display`,color:C.tinta,whiteSpace:'nowrap'}}>Gerentes del sector</div>
+  <div style={{position:'absolute',left:92*U,top:78*U,font:`500 ${14*U}px Inter Display`,color:'#5E6E69',whiteSpace:'nowrap'}}>{escribe?'escribiendo…':'Marta, Julián, Rosa, Andrés y tú'}</div></>;
+export const Grupo:React.FC<{f:number}>=({f})=>{const s=80*r(f,56,70)+70*r(f,84,98),b=r(f,116,130);return <><Noche/>
  <Mundo k={cam(f,KG)} style={{filter:b>0?`blur(${16*b}px)`:undefined,opacity:1-.72*b}}><Telefono><div style={{...caja(0,0,W,H),background:'#e9efec'}}/>
   <div style={{position:'absolute',left:0,top:-s*U,width:W*U,height:H*U}}>
    {GENTE.map(([n,t,c,y,a])=><React.Fragment key={n}><div style={{...caja(14,y+20,38,38),borderRadius:'50%',background:c,color:'#fff',font:`700 ${17*U}px/${38*U}px Inter Display`,textAlign:'center',transform:`scale(${r(f,a,a+12,REB)})`}}>{n[0]}</div>
     <div style={{position:'absolute',left:64*U,top:(y-2)*U,font:`700 ${14*U}px Inter Display`,color:c,opacity:r(f,a,a+8)}}>{n}</div>
     <div style={{position:'absolute',left:44*U,top:0,width:380*U}}><Globo f={f} m={{t:[t],y:y+17,a}}/></div></React.Fragment>)}
    <Globo f={f} m={{t:['¿Y en todo el sector?'],y:444,yo:true,a:90}}/></div>
-  <div style={{...caja(0,0,W,106),background:'#fff',borderBottom:`${U}px solid #dbe3e0`}}/>
-  {['#2A9D86','#C9772B','#5B6FB5'].map((c,i)=><div key={i} style={{...caja(16+i*15,57,34,34),borderRadius:'50%',background:c,border:`${2*U}px solid #fff`,boxSizing:'border-box'}}/>)}
-  <div style={{position:'absolute',left:92*U,top:53*U,font:`700 ${20*U}px Inter Display`,color:C.tinta,whiteSpace:'nowrap'}}>Gerentes del sector</div>
-  <div style={{position:'absolute',left:92*U,top:78*U,font:`500 ${14*U}px Inter Display`,color:'#5E6E69',whiteSpace:'nowrap'}}>{f>8&&f<88?'escribiendo…':'Marta, Julián, Rosa, Andrés y tú'}</div></Telefono></Mundo>
+  <Cabeza escribe={f>8&&f<88}/></Telefono></Mundo>
  <Velo o={.97*(1-b)}/><Titulo f={f} a={-60} b={124} t={['Todos opinan','sobre el riesgo.']} c="#fff"/>
  <Frase f={f} a={124} b={400} t={['¿Y qué dicen','los datos?']} y={675} s={132} c="#fff" paso={4} res="datos?"/></>};
 

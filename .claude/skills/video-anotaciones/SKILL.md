@@ -54,3 +54,4 @@ Python necesita: numpy, scipy, soundfile, faster-whisper.
 `cine/src/Intros.tsx`, composiciones `Intro2` a `Intro6`, 6 s cada una; sonido con `efectos_intros.py base.wav public/rec/introN.wav N`.
 1 chat del consejo · 2 chat grupal (sector) · 3 cien monedas (línea de crédito) · 4 pronóstico del clima (Medellín) · 5 iceberg (informe por entidad) · 6 dominó (cobertura).
 Si una producción larga va lenta, repartirla en tramos con `--frames=a-b --muted --concurrency=1` y unirlos con ffmpeg.
+- Video 2, `Sector.tsx` (40,8 s): guion aprobado. Imágenes `xm*`, `xr*` (reales) y `xm0*`, `xr0*` (sin la línea, para dibujarla) hechas con `preparar_sector.py`. Sonido: `efectos_sector.py` hacia `sonido_sector.wav`.
