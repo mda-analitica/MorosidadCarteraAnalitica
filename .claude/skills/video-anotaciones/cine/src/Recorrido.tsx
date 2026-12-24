@@ -114,8 +114,8 @@ const Cierre:React.FC<{f:number}>=({f})=>{const logo=r(f,910,926,SAL),va=r(f,930
    <Img src={img('logo')} style={{position:'absolute',width:600,opacity:logo,transform:`scale(${1.35-.35*logo+.03*r(f,926,1008,Easing.linear)})`,filter:`blur(${12*(1-logo)}px)`}}/></AbsoluteFill>
  </AbsoluteFill>};
 
-export const Titulo:React.FC<{f:number;a:number;b:number;t:string[];c:string}>=({f,a,b,t,c})=>{if(f<a||f>b)return null;let n=0;const s=r(f,b-10,b);
- return <div style={{position:'absolute',left:30,width:1020,top:84,textAlign:'center',font:'700 88px/1.06 Inter Display',letterSpacing:'-.035em',color:c,opacity:1-s,transform:`translateY(${-18*s}px)`,filter:s>0?`blur(${8*s}px)`:undefined}}>
+export const Titulo:React.FC<{f:number;a:number;b:number;t:string[];c:string;s?:number;y?:number}>=({f,a,b,t,c,s:tam=88,y=84})=>{if(f<a||f>b)return null;let n=0;const s=r(f,b-10,b);
+ return <div style={{position:'absolute',left:30,width:1020,top:y,textAlign:'center',font:`700 ${tam}px/1.06 Inter Display`,letterSpacing:'-.035em',color:c,opacity:1-s,transform:`translateY(${-18*s}px)`,filter:s>0?`blur(${8*s}px)`:undefined}}>
  {t.map((l,i)=><div key={i}>{l.split(' ').map((p,j)=>{const q=r(f,a+n*3,a+n++*3+20,SAL);return <span key={j} style={{display:'inline-block',whiteSpace:'pre',opacity:q,filter:`blur(${14*(1-q)}px)`,transform:`translateY(${40*(1-q)}px)`}}>{p+(j<l.split(' ').length-1?' ':'')}</span>})}</div>)}</div>};
 export const Pie:React.FC<{f:number;a:number;b:number;t:string}>=({f,a,b,t})=>{const o=pulso(f,a,a+12,b-9,b);return o<=0?null:<div style={{position:'absolute',left:0,width:1080,top:1252,textAlign:'center',opacity:o,transform:`translateY(${24*(1-r(f,a,a+16,SAL))}px)`}}><span style={{display:'inline-block',background:'#1C2321',border:'1.5px solid #ffffff2e',borderRadius:40,padding:'14px 34px',font:'600 36px Inter Display',color:'#fff'}}>{t}</span></div>};
 

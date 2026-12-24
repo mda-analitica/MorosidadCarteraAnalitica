@@ -66,4 +66,5 @@ Si una producción larga va lenta, repartirla en tramos con `--frames=a-b --mute
 - Video 4, `Busca.tsx` (46,8 s): busca tu cooperativa, ejemplo CODEMA. Imágenes `xb0`-`xb8` (búsqueda letra por letra) y `xe*` (informe) hechas con `preparar_busca.py`. Sonido: `efectos_busca.py` hacia `sonido_busca.wav`.
 
 ## Orden aprobado de la serie (cada video termina con la pregunta que abre el siguiente)
-1 El consejo · 2 El sector · 3 Dónde está la mora · 4 Busca la tuya · 5 Cobertura ("Y si no te pagan, ¿estás preparado?") · 6 Medellín ("¿Y cómo están las cooperativas de tu ciudad?") · 7 Por qué existe, CONPES 4051.
+1 El consejo · 2 El sector · 3 Dónde está la mora · 4 Busca la tuya · 5 Cobertura ("Y si no te pagan, ¿estás preparado?") · 6 Medellín (empieza con "¿Y cómo están las cooperativas de tu ciudad?") · 7 Por qué existe, CONPES 4051.
+- Video 5, `Cobertura.tsx` (52,8 s): cobertura, ejemplo CIDESA. Termina en "¿Y en tu cooperativa, cuál está mejor cubierto?". Imágenes `xc*` hechas con `preparar_cobertura.py`; sonido `efectos_cobertura.py` hacia `sonido_cobertura.wav`. La cobertura total incluye la provisión general; la de cada línea solo su propia provisión.

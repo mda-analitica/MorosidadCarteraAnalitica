@@ -70,7 +70,7 @@ export const Iceberg:React.FC<{f:number;cif?:boolean;fijo?:number}>=({f,cif=true
 
 // 6. Dominó: la provisión detiene la caída
 const ANG=[61,60,58,55,50,43,32,12];
-const Domino:React.FC<{f:number}>=({f})=>{const SU0=1060,h=300,t=44,s=88,x0=72,gol=74,imp=f>=gol?Math.exp(-(f-gol)/7)*Math.sin((f-gol)*1.5):0,q=r(f,84,100);
+export const Domino:React.FC<{f:number;fin?:number}>=({f,fin=400})=>{const SU0=1060,h=300,t=44,s=88,x0=72,gol=74,imp=f>=gol?Math.exp(-(f-gol)/7)*Math.sin((f-gol)*1.5):0,q=r(f,84,100);
  return <><Noche/><div style={{position:'absolute',inset:0,transformOrigin:'780px 900px',transform:`translate(${imp*5}px,${imp*4}px) scale(${1+.05*r(f,0,74)+.03*q})`}}>
  <div style={{position:'absolute',left:-100,top:SU0,width:1300,height:500,background:'linear-gradient(#16342d,#07110f 70%)',borderTop:'3px solid #2f5a4f'}}/>
  {ANG.map((a,i)=>{const ini=8+i*8,k=interpolate(f,[ini,ini+10,gol+2],[0,Math.min(1,[.3,.32,.34,.37,.42,.5,.7,1][i]),1],{...cl,easing:Easing.in(Easing.quad)});return <div key={i} style={{position:'absolute',left:x0+i*s,top:SU0-h,width:t,height:h,borderRadius:8,background:i?'linear-gradient(90deg,#f7faf9,#c9d6d2)':'linear-gradient(90deg,#ffd98a,#e0a445)',transformOrigin:'100% 100%',transform:`rotate(${a*k}deg)`,boxShadow:'0 10px 30px rgba(0,0,0,.35)'}}><div style={{position:'absolute',left:6,right:6,top:h/2-1.5,height:3,background:'rgba(20,50,42,.28)'}}/></div>})}
@@ -78,8 +78,8 @@ const Domino:React.FC<{f:number}>=({f})=>{const SU0=1060,h=300,t=44,s=88,x0=72,g
  {[[0,7],[1,5]].map(([c,n])=>Array.from({length:n},(_,i)=><div key={c+'-'+i} style={{position:'absolute',left:918+c*66,top:SU0-26-i*24+Math.abs(imp)*-3*(i+1)/3,width:62,height:26,borderRadius:'31px / 9px',background:'linear-gradient(90deg,#ffe3a0,#c98f35)',borderBottom:'3px solid #94651d',boxSizing:'border-box'}}/>))}
  </div>
  <div style={{position:'absolute',left:60,top:1096,font:'600 38px Inter Display',color:'#f0bf55',opacity:1-r(f,70,84)}}>Un crédito en mora</div>
- <div style={{position:'absolute',right:24,top:1096,width:330,textAlign:'right',font:'600 38px/1.15 Inter Display',color:'#ffe3a0',opacity:r(f,84,98)}}>El ahorro de tus asociados</div>
- <Titulo f={f} a={-60} b={78} t={['Cuando un crédito','deja de pagarse…']} c="#fff"/><Titulo f={f} a={82} b={400} t={['¿qué protege el ahorro','de tus asociados?']} c="#fff"/></>};
+ <div style={{position:'absolute',right:24,top:1096,width:330,textAlign:'right',font:'600 38px/1.15 Inter Display',color:'#ffe3a0',opacity:r(f,84,98)*(1-r(f,fin-10,fin))}}>El ahorro de tus asociados</div>
+ <Titulo f={f} a={-60} b={78} t={['Cuando un crédito','deja de pagarse…']} c="#fff"/><Titulo f={f} a={82} b={fin} t={['¿qué protege el ahorro','de tus asociados?']} c="#fff"/></>};
 
 const LISTA=[Grupo,Monedas,Clima,Iceberg,Domino];
 export const Intro:React.FC<{n:number}>=({n})=>{const f=useCurrentFrame(),E=LISTA[n-2];return <AbsoluteFill style={{overflow:'hidden',background:C.noche}}><E f={f}/><Audio src={staticFile(`rec/intro${n}.wav`)}/></AbsoluteFill>};
