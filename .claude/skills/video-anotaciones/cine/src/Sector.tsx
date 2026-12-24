@@ -53,7 +53,7 @@ export const Sector:React.FC=()=>{const f=useCurrentFrame(),ini=r(f,170,184),l=r
   {f>=482&&f<866&&<Evol f={f}/>}
   {f>=852&&f<1028&&<Vuelta f={f}/>}
   {f<186&&<AbsoluteFill style={{opacity:1-ini,transform:`scale(${1+.12*ini})`,filter:ini>0?`blur(${14*ini}px)`:undefined}}><Grupo f={f}/></AbsoluteFill>}
-  <Velo c="#f5f7f6" o={pulso(f,184,196,846,856)}/><Velo o={.97*pulso(f,850,862,1008,1020)}/>
+  <Velo c="#f5f7f6" o={pulso(f,184,196,863,867)}/><Velo o={.97*pulso(f,850,862,1008,1020)}/>
   <Titulo f={f} a={186} b={300} t={['Mira todo','el sector.']} c={C.tinta}/>
   <Titulo f={f} a={306} b={480} t={['169 cooperativas.','Una sola pantalla.']} c={C.tinta}/>
   <Titulo f={f} a={TR+24} b={TM-4} t={['El riesgo bajó:','de 8,33 % a 7,49 %.']} c={C.tinta}/>
