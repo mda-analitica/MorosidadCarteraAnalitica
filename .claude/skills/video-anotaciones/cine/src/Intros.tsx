@@ -27,12 +27,12 @@ export const Grupo:React.FC<{f:number}>=({f})=>{const s=80*r(f,56,70)+70*r(f,84,
  <Frase f={f} a={124} b={400} t={['¿Y qué dicen','los datos?']} y={675} s={132} c="#fff" paso={4} res="datos?"/></>};
 
 // 3. Cien monedas: 64 llevan más de seis meses
-const Monedas:React.FC<{f:number}>=({f})=>{return <><Noche/>
+export const Monedas:React.FC<{f:number;solo?:boolean}>=({f,solo})=>{return <><Noche/>
  {Array.from({length:100},(_,i)=>{const col=i%10,fil=9-Math.floor(i/10),a=-34+i*.62+random('m'+i)*8,q=interpolate(f,[a,a+15],[0,1],{...cl,easing:Easing.bounce}),x=540+(col-4.5)*82,y=430+fil*82;
   const vieja=i<64,d=(col+(9-fil))*1.4,k=r(f,78+d,92+d),v=vieja?r(f,78+d,96+d,REB):0,giro=vieja?Math.cos(Math.PI*2*r(f,78+d,100+d)):1;
   return <div key={i} style={{position:'absolute',left:x-37,top:y-37-(1-q)*1150,width:74,height:74,borderRadius:'50%',transform:`scale(${(1+.07*v)*Math.max(.12,Math.abs(giro))},${1+.07*v})`,opacity:vieja?1:1-.84*k,background:'radial-gradient(circle at 34% 28%,#ffe9ae 0,#f0bf55 42%,#b9812a 100%)',boxShadow:`inset 0 0 0 5px #d99f3c,0 8px 18px rgba(0,0,0,.45)${v>0?`,0 0 ${26*v}px rgba(240,191,85,.55)`:''}`,color:'#7c5312',font:'700 38px/74px Inter Display',textAlign:'center'}}>$</div>})}
- <Velo/><Titulo f={f} a={-60} b={78} t={['De cada $100','en mora…']} c="#fff"/><Titulo f={f} a={82} b={400} t={['$64 llevan más','de seis meses.']} c="#fff"/>
- <Pie f={f} a={96} b={400} t="Consumo sin libranza, septiembre de 2026"/></>};
+ <Velo/>{!solo&&<><Titulo f={f} a={-60} b={78} t={['De cada $100 en mora','de consumo sin libranza…']} c="#fff"/><Titulo f={f} a={82} b={400} t={['$64 llevan más','de seis meses.']} c="#fff"/>
+ <Pie f={f} a={96} b={400} t="Consumo sin libranza, septiembre de 2026"/></>}</>};
 
 // 4. Pronóstico del clima de la cartera
 const Icono:React.FC<{t:number;f:number;s?:number}>=({t,f,s=84})=>{const sol=<g><circle cx={t==1?62:50} cy={t==1?36:50} r={t==1?19:23} fill="#ffd166"/>{Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+f/50,x=t==1?62:50,y=t==1?36:50,R=t==1?25:31;return <line key={i} x1={x+R*Math.cos(a)} y1={y+R*Math.sin(a)} x2={x+(R+8)*Math.cos(a)} y2={y+(R+8)*Math.sin(a)} stroke="#ffd166" strokeWidth={5} strokeLinecap="round"/>})}</g>;

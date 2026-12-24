@@ -7,7 +7,7 @@ import {Globo,Puntitos} from './ConsejoV2';
 import {Grupo,Cabeza,Velo} from './Intros';
 export const DURS=1224;
 const lin=(f:number,a:number[],b:number[])=>interpolate(f,a,b,cl);
-const Hoja:React.FC<{p:string}>=({p})=><>{[0,1].map(j=><Img key={j} src={staticFile(`rec/x${p}${j}.png`)} style={{...caja(0,j*600,W,600),height:600*U+1}}/>)}</>;
+export const Hoja:React.FC<{p:string}>=({p})=><>{[0,1].map(j=><Img key={j} src={staticFile(`rec/x${p}${j}.png`)} style={{...caja(0,j*600,W,600),height:600*U+1}}/>)}</>;
 
 // 3. Las cuatro cifras
 const TAR=[[13.4,227],[219.5,227],[13.4,346],[219.5,346]];

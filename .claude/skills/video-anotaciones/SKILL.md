@@ -55,3 +55,5 @@ Python necesita: numpy, scipy, soundfile, faster-whisper.
 1 chat del consejo · 2 chat grupal (sector) · 3 cien monedas (línea de crédito) · 4 pronóstico del clima (Medellín) · 5 iceberg (informe por entidad) · 6 dominó (cobertura).
 Si una producción larga va lenta, repartirla en tramos con `--frames=a-b --muted --concurrency=1` y unirlos con ffmpeg.
 - Video 2, `Sector.tsx` (40,8 s): guion aprobado. Imágenes `xm*`, `xr*` (reales) y `xm0*`, `xr0*` (sin la línea, para dibujarla) hechas con `preparar_sector.py`. Sonido: `efectos_sector.py` hacia `sonido_sector.wav`.
+- Video 3, `Linea.tsx` (41,4 s): guion aprobado. Imágenes `xl0*` (sin elegir línea) y `xl1*` (consumo sin libranza elegida). `Cierre` es el final común de la serie. Sonido: `efectos_linea.py` hacia `sonido_linea.wav`.
+- Al salir un teléfono, el fondo claro del título (`Velo`) debe durar hasta que haya salido del todo.
