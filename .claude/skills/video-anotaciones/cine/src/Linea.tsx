@@ -20,7 +20,7 @@ const BP=[[141,194.5],[172.75,42.75],[204,33],[235.5,29.5],[266.6,7]],XB=154.5;
 const CAM:K[]=[[186,213,330,1.45,12,24,-3,860],[238,213,380,2.2,5,8,-1,860],[290,213,402,2.42,2,-3,0,860],[376,213,402,2.5,0,2,0,860],[480,213,402,2.52,0,-2,0,860],[530,213,402,2.44,2,3,0,860],[702,213,402,2.52,0,-2,0,860],[734,213,402,2.44,0,0,0,860],[800,213,402,2.48,2,3,0,860],[930,213,402,2.56,0,-2,0,860]];
 const Fila:React.FC<{f:number;a:number;b:number;y:number;h:number;x:number;w:number;p:string;sc:number}>=({f,a,b,y,h,x,w,p,sc})=>{const q=r(f,a,a+16,REB)*(1-r(f,b-12,b));return q<=.01?null:<div style={{position:'absolute',left:x*U,top:(y+Y0+ST-sc)*U,transform:`translateZ(${18*q*U}px)`,opacity:Math.min(1,q*3)}}>
  <Rec x={x} y={y+Y0} w={w} h={h} rad={12} style={{boxShadow:`0 ${12*q*U}px ${30*q*U}px rgba(0,0,0,.5)`}}><Todo p={p}/></Rec><Haz w={w} h={h} rad={12} t={r(f,a+4,a+44,Easing.linear)} op={pulso(f,a+2,a+8,a+34,a+44)}/></div>};
-const App:React.FC<{f:number}>=({f})=>{const sc=703*r(f,226,296)+363*r(f,484,524)+244*r(f,TAP+14,TAP+56),dos=r(f,TAP+3,TAP+11);
+export const App:React.FC<{f:number}>=({f})=>{const sc=703*r(f,226,296)+363*r(f,484,524)+244*r(f,TAP+14,TAP+56),dos=r(f,TAP+3,TAP+11);
  const osc=pulso(f,384,398,466,480)+pulso(f,544,558,686,700)+pulso(f,846,860,918,930);
  return <Mundo k={cam(f,CAM)} style={{opacity:r(f,186,200),transform:`translateY(${700*(1-r(f,186,222,SAL))}px) translateX(${-1500*r(f,922,938,Easing.in(Easing.cubic))}px)`}}>
  <Telefono><div style={{position:'absolute',left:0,top:(ST-sc)*U}}><Todo p="l0"/>

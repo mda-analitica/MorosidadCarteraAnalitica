@@ -57,3 +57,9 @@ Si una producción larga va lenta, repartirla en tramos con `--frames=a-b --mute
 - Video 2, `Sector.tsx` (40,8 s): guion aprobado. Imágenes `xm*`, `xr*` (reales) y `xm0*`, `xr0*` (sin la línea, para dibujarla) hechas con `preparar_sector.py`. Sonido: `efectos_sector.py` hacia `sonido_sector.wav`.
 - Video 3, `Linea.tsx` (41,4 s): guion aprobado. Imágenes `xl0*` (sin elegir línea) y `xl1*` (consumo sin libranza elegida). `Cierre` es el final común de la serie. Sonido: `efectos_linea.py` hacia `sonido_linea.wav`.
 - Al salir un teléfono, el fondo claro del título (`Velo`) debe durar hasta que haya salido del todo.
+- Video 3 definitivo: `Historia.tsx` (43,7 s), reemplaza a `Linea.tsx`, que queda porque aporta `App` y `Cierre`. Sonido: `efectos_historia.py` hacia `sonido_historia.wav`.
+
+## Cómo contar (pedido del usuario)
+- Contar una historia: un hecho, una pregunta, la búsqueda en la app, la respuesta y qué significa. No una lista de cifras.
+- El público son gerentes, no expertos en matemáticas: una sola cifra por escena, frases completas que se entiendan leídas de corrido y ninguna cuenta mental.
+- Antes de producir, leer solo los textos en orden: si no se entienden sin las imágenes, reescribirlos.
