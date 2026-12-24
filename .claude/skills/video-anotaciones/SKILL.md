@@ -63,3 +63,7 @@ Si una producción larga va lenta, repartirla en tramos con `--frames=a-b --mute
 - Contar una historia: un hecho, una pregunta, la búsqueda en la app, la respuesta y qué significa. No una lista de cifras.
 - El público son gerentes, no expertos en matemáticas: una sola cifra por escena, frases completas que se entiendan leídas de corrido y ninguna cuenta mental.
 - Antes de producir, leer solo los textos en orden: si no se entienden sin las imágenes, reescribirlos.
+- Video 4, `Busca.tsx` (46,8 s): busca tu cooperativa, ejemplo CODEMA. Imágenes `xb0`-`xb8` (búsqueda letra por letra) y `xe*` (informe) hechas con `preparar_busca.py`. Sonido: `efectos_busca.py` hacia `sonido_busca.wav`.
+
+## Orden aprobado de la serie (cada video termina con la pregunta que abre el siguiente)
+1 El consejo · 2 El sector · 3 Dónde está la mora · 4 Busca la tuya · 5 Cobertura ("Y si no te pagan, ¿estás preparado?") · 6 Medellín ("¿Y cómo están las cooperativas de tu ciudad?") · 7 Por qué existe, CONPES 4051.

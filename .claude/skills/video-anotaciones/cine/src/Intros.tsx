@@ -53,7 +53,7 @@ const Clima:React.FC<{f:number}>=({f})=>{const t=r(f,104,118),rel=f>104&&(f<107|
  <Pie f={f} a={118} b={400} t="Mora por línea, septiembre de 2026"/></>};
 
 // 5. Iceberg: el promedio y lo que esconde
-const Iceberg:React.FC<{f:number}>=({f})=>{const b=interpolate(f,[62,112],[0,1],{...cl,easing:Easing.bezier(.6,0,.2,1)}),y=-640*b,o=Math.sin(f/16)*5;
+export const Iceberg:React.FC<{f:number;cif?:boolean;fijo?:number}>=({f,cif=true,fijo})=>{const fx=fijo!==undefined,b=fx?fijo:interpolate(f,[62,112],[0,1],{...cl,easing:Easing.bezier(.6,0,.2,1)}),y=-640*b,o=Math.sin(f/16)*5;
  return <><AbsoluteFill style={{background:'linear-gradient(#f4faf9,#cfe6e2 60%,#a9d3cc)'}}/><div style={{position:'absolute',left:0,top:y,width:1080,height:2300}}>
  <svg width={1080} height={2300} style={{position:'absolute',inset:0,overflow:'visible'}}><defs><linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2A9D86"/><stop offset=".28" stopColor="#14564c"/><stop offset="1" stopColor="#04100e"/></linearGradient><linearGradient id="hie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bdeee3"/><stop offset="1" stopColor="#2b7c6f"/></linearGradient></defs>
  <rect y={860} width={1080} height={1500} fill="url(#mar)"/>
@@ -63,10 +63,10 @@ const Iceberg:React.FC<{f:number}>=({f})=>{const b=interpolate(f,[62,112],[0,1],
   <polygon points="250,862 350,650 450,560 540,420 640,540 720,600 840,862" fill="#ffffff"/><polygon points="540,420 640,540 720,600 840,862 650,862 600,640" fill="#d4e7e3"/><polygon points="250,862 350,650 450,560 430,740 390,862" fill="#ecf5f3"/></g>
  <path d={`M0 ${862} ${Array.from({length:19},(_,i)=>`L${i*60} ${862+Math.sin(i*.9+f/7)*6}`).join(' ')} L1080 890 L0 890Z`} fill="#2A9D86" opacity={.75}/>
  {Array.from({length:22},(_,i)=>{const q=(random('b'+i)+f*.004*(1+random('w'+i)))%1;return <circle key={i} cx={60+random('c'+i)*960} cy={2200-q*1300} r={3+random('r'+i)*7} fill="#d9fff5" opacity={.22}/>})}</svg>
- <div style={{position:'absolute',left:0,width:1080,top:672+o,textAlign:'center',color:C.tinta,opacity:1-r(f,82,94)}}><div style={{font:'700 96px/1 Inter Display',letterSpacing:'-.045em'}}>1,4 %</div><div style={{font:'600 34px Inter Display',color:'#4d5e59'}}>mora total</div></div>
- <div style={{position:'absolute',left:0,width:1080,top:1180+o,textAlign:'center',color:'#fff',opacity:r(f,92,108),transform:`scale(${.8+.2*r(f,92,114,REB)})`,textShadow:'0 6px 30px rgba(0,30,25,.45)'}}><div style={{font:'700 220px/1 Inter Display',letterSpacing:'-.05em'}}>19,19 %</div><div style={{font:'600 52px Inter Display',marginTop:8}}>en consumo sin libranza</div></div></div>
- <Velo c="#0a2420" o={.97*r(f,84,100)}/><Titulo f={f} a={-60} b={82} t={['Tu mora','se ve bien.']} c={C.tinta}/><Titulo f={f} a={96} b={400} t={['Hasta que miras','debajo.']} c="#fff"/>
- <Pie f={f} a={112} b={400} t="Caso real, septiembre de 2026"/></>};
+ <div style={{position:'absolute',left:0,width:1080,top:672+o,textAlign:'center',color:C.tinta,opacity:!cif?0:fx?1:1-r(f,82,94)}}><div style={{font:'700 96px/1 Inter Display',letterSpacing:'-.045em'}}>1,4 %</div><div style={{font:'600 34px Inter Display',color:'#4d5e59'}}>mora total</div></div>
+ <div style={{position:'absolute',left:0,width:1080,top:1180+o,textAlign:'center',color:'#fff',opacity:!cif?0:fx?1:r(f,92,108),transform:`scale(${fx?1:.8+.2*r(f,92,114,REB)})`,textShadow:'0 6px 30px rgba(0,30,25,.45)'}}><div style={{font:'700 220px/1 Inter Display',letterSpacing:'-.05em'}}>{fx?'19 %':'19,19 %'}</div><div style={{font:'600 52px Inter Display',marginTop:8}}>en consumo sin libranza</div></div></div>
+ {!fx&&<><Velo c="#0a2420" o={.97*r(f,84,100)}/><Titulo f={f} a={-60} b={82} t={['Tu mora','se ve bien.']} c={C.tinta}/><Titulo f={f} a={96} b={400} t={['Hasta que miras','debajo.']} c="#fff"/>
+ {cif&&<Pie f={f} a={112} b={400} t="Caso real, septiembre de 2026"/>}</>}</>};
 
 // 6. Dominó: la provisión detiene la caída
 const ANG=[61,60,58,55,50,43,32,12];
