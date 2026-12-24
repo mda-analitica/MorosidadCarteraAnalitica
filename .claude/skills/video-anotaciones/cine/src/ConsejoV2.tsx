@@ -23,7 +23,7 @@ const A2:M[]=[{t:['¿Y eso es bueno o malo?'],y:122,a:600},{t:['Mejor que la mit
 const KB:K[]=[[640,213,206,2.5,4,8,-1,850],[676,213,218,2.36,2,3,0,850],[790,213,213,2.42,0,-3,0,850]];
 
 const X0=66,PASO=(1080-2*X0)/169,BASE=1010,ESC=23;
-const Ranking:React.FC<{f:number}>=({f})=>{const sal=r(f,636,652),yo=P[78],q=r(f,552,588);
+export const Ranking:React.FC<{f:number}>=({f})=>{const sal=r(f,636,652),yo=P[78],q=r(f,552,588);
  const pos=(p:number[],i:number)=>{const k=r(f,550+(i%13),586+(i%13));return[X0+((p[0]-1)*(1-k)+(p[2]-1)*k)*PASO,(p[1]*(1-k)+p[3]*k)*ESC]};
  const[yx,yh]=[X0+(78*(1-q)+44*q)*PASO,(yo[1]*(1-q)+yo[3]*q)*ESC],en=r(f,474,488,REB),n=Math.round(79+(45-79)*q),mas=169-n;
  return <AbsoluteFill style={{opacity:r(f,444,454)*(1-sal),filter:sal>0?`blur(${14*sal}px)`:undefined}}>

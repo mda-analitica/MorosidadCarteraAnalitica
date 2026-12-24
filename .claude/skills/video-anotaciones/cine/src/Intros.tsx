@@ -41,7 +41,7 @@ export const Icono:React.FC<{t:number;f:number;s?:number}>=({t,f,s=84})=>{const 
  {t==3&&[34,50,66].map((x,i)=>{const q=(f/16+i*.33)%1;return <line key={x} x1={x-q*4} y1={68+q*16} x2={x-3-q*4} y2={78+q*16} stroke="#8fd3ff" strokeWidth={5} strokeLinecap="round" opacity={1-q*.7}/>})}
  {t==4&&<path d="M53 58L38 80h12l-5 18 20-25H53z" fill="#ffd166" opacity={ray}/>}</svg>};
 const CLIMA:[string,string,number][]=[['Consumo con libranza','1,16 %',0],['Vivienda','3,78 %',1],['Comercial','5,77 %',2],['Consumo sin libranza','7,09 %',3],['Microcrédito','9,79 %',4]];
-export const Clima:React.FC<{f:number;t1?:string[]}>=({f,t1=['Hoy, el clima de','la cartera.']})=>{const t=r(f,104,118),rel=f>104&&(f<107||f>111&&f<113)?.55:0;return <>
+export const Clima:React.FC<{f:number;t1?:string[];mudo?:boolean}>=({f,mudo,t1=['Hoy, el clima de','la cartera.']})=>{const t=r(f,104,118),rel=f>104&&(f<107||f>111&&f<113)?.55:0;return <>
  <AbsoluteFill style={{background:'linear-gradient(#2f8f86,#1d6a68 45%,#143f42)'}}/><AbsoluteFill style={{background:'linear-gradient(#17262b,#1c3a3d 50%,#0d2224)',opacity:t}}/>
  {[0,1,2].map(i=><div key={i} style={{position:'absolute',left:-300+i*420+((f*(1.2+i*.5))%300),top:240+i*130,width:620,height:230,borderRadius:'50%',background:'radial-gradient(closest-side,rgba(255,255,255,.20),rgba(255,255,255,0))'}}/>)}
  {t>0&&Array.from({length:70},(_,i)=>{const q=(random('l'+i)+f*.045*(1+random('v'+i)*.5))%1;return <div key={i} style={{position:'absolute',left:random('x'+i)*1180-40-q*90,top:q*1500-80,width:3,height:64,borderRadius:3,background:'#bfe6ff',opacity:.28*t,transform:'rotate(4deg)'}}/>})}
@@ -49,8 +49,8 @@ export const Clima:React.FC<{f:number;t1?:string[]}>=({f,t1=['Hoy, el clima de',
  <div style={{position:'absolute',left:60,top:682,width:960,borderRadius:48,background:'rgba(255,255,255,.15)',boxShadow:'inset 0 0 0 2px rgba(255,255,255,.18)',padding:'10px 0'}}>
  {CLIMA.map(([n,v,ic],i)=>{const q=r(f,8+i*13,28+i*13,SAL),m=i==4?r(f,106,120,REB):0;return <div key={n} style={{display:'flex',alignItems:'center',height:106,margin:'0 14px',padding:'0 26px',borderRadius:34,opacity:q*(i<4?1-.55*t:1),transform:`translateY(${36*(1-q)}px) scale(${1+.045*m})`,background:`rgba(255,255,255,${.97*Math.min(1,m)})`,color:m>.5?C.tinta:'#fff',font:'600 44px Inter Display',letterSpacing:'-.015em'}}><Icono t={ic} f={f}/><div style={{marginLeft:30,flex:1}}>{n}</div><div style={{fontWeight:700,fontVariantNumeric:'tabular-nums'}}>{v}</div></div>})}</div>
  <AbsoluteFill style={{background:'#eaf6ff',opacity:rel}}/>
- <Titulo f={f} a={-60} b={104} t={t1} c="#fff"/><Titulo f={f} a={108} b={400} t={['Hay tormenta en','microcrédito.']} c="#fff"/>
- <Pie f={f} a={118} b={400} t="Mora por línea, septiembre de 2026"/></>};
+ {!mudo&&<><Titulo f={f} a={-60} b={104} t={t1} c="#fff"/><Titulo f={f} a={108} b={400} t={['Hay tormenta en','microcrédito.']} c="#fff"/>
+ <Pie f={f} a={118} b={400} t="Mora por línea, septiembre de 2026"/></>}</>};
 
 // 5. Iceberg: el promedio y lo que esconde
 export const Iceberg:React.FC<{f:number;cif?:boolean;fijo?:number}>=({f,cif=true,fijo})=>{const fx=fijo!==undefined,b=fx?fijo:interpolate(f,[62,112],[0,1],{...cl,easing:Easing.bezier(.6,0,.2,1)}),y=-640*b,o=Math.sin(f/16)*5;
@@ -70,7 +70,7 @@ export const Iceberg:React.FC<{f:number;cif?:boolean;fijo?:number}>=({f,cif=true
 
 // 6. Dominó: la provisión detiene la caída
 const ANG=[61,60,58,55,50,43,32,12];
-export const Domino:React.FC<{f:number;fin?:number}>=({f,fin=400})=>{const SU0=1060,h=300,t=44,s=88,x0=72,gol=74,imp=f>=gol?Math.exp(-(f-gol)/7)*Math.sin((f-gol)*1.5):0,q=r(f,84,100);
+export const Domino:React.FC<{f:number;fin?:number;mudo?:boolean}>=({f,fin=400,mudo})=>{const SU0=1060,h=300,t=44,s=88,x0=72,gol=74,imp=f>=gol?Math.exp(-(f-gol)/7)*Math.sin((f-gol)*1.5):0,q=r(f,84,100);
  return <><Noche/><div style={{position:'absolute',inset:0,transformOrigin:'780px 900px',transform:`translate(${imp*5}px,${imp*4}px) scale(${1+.05*r(f,0,74)+.03*q})`}}>
  <div style={{position:'absolute',left:-100,top:SU0,width:1300,height:500,background:'linear-gradient(#16342d,#07110f 70%)',borderTop:'3px solid #2f5a4f'}}/>
  {ANG.map((a,i)=>{const ini=8+i*8,k=interpolate(f,[ini,ini+10,gol+2],[0,Math.min(1,[.3,.32,.34,.37,.42,.5,.7,1][i]),1],{...cl,easing:Easing.in(Easing.quad)});return <div key={i} style={{position:'absolute',left:x0+i*s,top:SU0-h,width:t,height:h,borderRadius:8,background:i?'linear-gradient(90deg,#f7faf9,#c9d6d2)':'linear-gradient(90deg,#ffd98a,#e0a445)',transformOrigin:'100% 100%',transform:`rotate(${a*k}deg)`,boxShadow:'0 10px 30px rgba(0,0,0,.35)'}}><div style={{position:'absolute',left:6,right:6,top:h/2-1.5,height:3,background:'rgba(20,50,42,.28)'}}/></div>})}
@@ -79,7 +79,7 @@ export const Domino:React.FC<{f:number;fin?:number}>=({f,fin=400})=>{const SU0=1
  </div>
  <div style={{position:'absolute',left:60,top:1096,font:'600 38px Inter Display',color:'#f0bf55',opacity:1-r(f,70,84)}}>Un crédito en mora</div>
  <div style={{position:'absolute',right:24,top:1096,width:330,textAlign:'right',font:'600 38px/1.15 Inter Display',color:'#ffe3a0',opacity:r(f,84,98)*(1-r(f,fin-10,fin))}}>El ahorro de tus asociados</div>
- <Titulo f={f} a={-60} b={78} t={['Cuando un crédito','deja de pagarse…']} c="#fff"/><Titulo f={f} a={82} b={fin} t={['¿qué protege el ahorro','de tus asociados?']} c="#fff"/></>};
+ {!mudo&&<><Titulo f={f} a={-60} b={78} t={['Cuando un crédito','deja de pagarse…']} c="#fff"/><Titulo f={f} a={82} b={fin} t={['¿qué protege el ahorro','de tus asociados?']} c="#fff"/></>}</>};
 
 const LISTA=[Grupo,Monedas,Clima,Iceberg,Domino];
 export const Intro:React.FC<{n:number}>=({n})=>{const f=useCurrentFrame(),E=LISTA[n-2];return <AbsoluteFill style={{overflow:'hidden',background:C.noche}}><E f={f}/><Audio src={staticFile(`rec/intro${n}.wav`)}/></AbsoluteFill>};
